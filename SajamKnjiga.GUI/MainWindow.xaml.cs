@@ -19,6 +19,9 @@ namespace SajamKnjiga.GUI
         public MainWindow()
         {
             InitializeComponent();
+
+            Width = SystemParameters.PrimaryScreenWidth * 3 / 4;
+            Height = SystemParameters.PrimaryScreenHeight * 3 / 4;
         }
     }
 }
