@@ -5,12 +5,35 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:SajamKnjiga.GUI"
         mc:Ignorable="d"
-        Title="Sajam knjiga" WindowStartupLocation = "CenterScreen">
+        Title="Sajam knjiga" WindowStartupLocation = "CenterScreen" KeyDown="Window_KeyDown">
     <DockPanel>
         <Menu x:Name="GlavniMeni" DockPanel.Dock="Top"/>
 
-            <ToolBar x:Name="ToolBar" DockPanel.Dock="Top" />
-   
+        <DockPanel DockPanel.Dock="Top">
+            <ToolBar DockPanel.Dock="Right" ToolBarTray.IsLocked="True">
+                <TextBox x:Name="PoljePretrage" Width="200" ToolTip="Unesite kriterijum pretrage"/>
+
+                <Button Click="Pretrazi_Click" ToolTip="Pretrazi (Ctrl+F)">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="16" Text="&#xE721;" />
+                </Button>
+            </ToolBar>
+
+            <ToolBar x:Name="ToolBar" ToolBarTray.IsLocked="True">
+                <Button Click="Novi_Click" ToolTip="Novi (Ctrl+N)">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="16" Text="&#xE710;" />
+                </Button>
+
+                <Button Click="Izmjeni_Click" ToolTip="Izmjeni (Ctrl+E)">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="16" Text="&#xE70F;" />
+                </Button>
+
+                <Button Click="Obrisi_Click" ToolTip="Obrisi (Delete)">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="16" Text="&#xE74D;" />
+                </Button>
+            </ToolBar>
+        </DockPanel>
+        
+
         <StatusBar x:Name="StatusBar" DockPanel.Dock="Bottom"/>
         
         <TabControl x:Name="Tabovi">
