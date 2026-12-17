@@ -1,6 +1,10 @@
-﻿using SajamKnjiga.Core.DAO;
+﻿using SajamKnjiga.Core.Controllers;
+using SajamKnjiga.Core.DAO;
 using SajamKnjiga.Core.Models;
+using SajamKnjiga.Core.Observer;
+using SajamKnjiga.GUI.DTO;
 using SajamKnjiga.GUI.Views;
+using System.Collections.ObjectModel;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -18,20 +22,56 @@ namespace SajamKnjiga.GUI
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
-    public partial class MainWindow : Window
+    public partial class MainWindow : Window, IObserver
     {
-        private readonly AutorDAO _autorDAO = new AutorDAO();
-        private readonly KnjigaDAO _knjigaDAO = new KnjigaDAO();
+        public ObservableCollection<AutorDTO> Autori { get; set; }
+        public AutorDTO? SelectedAutor { get; set; }
+
+        public ObservableCollection<KnjigaDTO> Knjige { get; set; }
+        public KnjigaDTO? SelectedKnjiga { get; set; }
+
+        private readonly AutorController _autorController;
+        private readonly KnjigaController _knjigaController;
 
         public MainWindow()
         {
             InitializeComponent();
+            DataContext = this;
 
-            Width = SystemParameters.PrimaryScreenWidth * 3 / 4;
-            Height = SystemParameters.PrimaryScreenHeight * 3 / 4;
+            Autori = new ObservableCollection<AutorDTO>();
+            Knjige = new ObservableCollection<KnjigaDTO>();
 
-            OsvjeziTabeluAutora();
-            OsvjeziTabeluKnjiga();
+            _autorController = new AutorController();
+            _knjigaController = new KnjigaController();
+
+            _autorController.Subscribe(this);
+            _knjigaController.Subscribe(this);
+
+            Update();
+        }
+
+        public void Update()
+        {
+            Autori.Clear();
+            foreach (Autor autor in _autorController.GetAllAutori())
+            {
+                Autori.Add(new AutorDTO(autor));
+            }
+
+            Knjige.Clear();
+            foreach (Knjiga knjiga in _knjigaController.GetAllKnjige())
+            {
+                Knjige.Add(new KnjigaDTO(knjiga));
+            }
+        }
+
+        private string NazivAktivnogTaba()
+        {
+            if (Tabovi.SelectedItem is TabItem tab)
+            {
+                return tab.Header?.ToString() ?? string.Empty;
+            }
+            return string.Empty;
         }
 
         private void Novi_Click(object sender, RoutedEventArgs e)
@@ -42,68 +82,27 @@ namespace SajamKnjiga.GUI
             {
                 var dialog = new AutorWindow
                 {
-                    Owner = this
+                    Owner = this,
+                    WindowStartupLocation = WindowStartupLocation.CenterOwner
                 };
 
                 if (dialog.ShowDialog() == true)
                 {
-                    Autor noviAutor = new Autor(
-                        ime: dialog.ImeUnos,
-                        prezime: dialog.PrezimeUnos,
-                        datumRodjenja: dialog.DatumRodjenjaUnos ?? DateTime.Now,
-                        adresaId: dialog.AdresaIdUnos,
-                        telefon: dialog.TelefonUnos,
-                        email: dialog.EmailUnos,
-                        brojLicneKarte: dialog.LicnaKartaUnos,
-                        godineIskustva: dialog.GodineIskustvaUnos
-                    );
-
-                    _autorDAO.AddAutor(noviAutor);
-                    OsvjeziTabeluAutora();
-
-                    MessageBox.Show(
-                        $"Autor je uspješno dodat (ID: {noviAutor.Id}).",
-                        "Novi autor",
-                        MessageBoxButton.OK,
-                        MessageBoxImage.Information);
+                    _autorController.Add(dialog.AutorDto.ToAutor());
                 }
             }
             else if (aktivanTab.Equals("Knjige", StringComparison.OrdinalIgnoreCase))
             {
                 var dialog = new KnjigaWindow
                 {
-                    Owner = this
+                    Owner = this,
+                    WindowStartupLocation = WindowStartupLocation.CenterOwner
                 };
 
                 if (dialog.ShowDialog() == true)
                 {
-                    Knjiga novaKnjiga = new Knjiga(
-                        isbn: dialog.IsbnUnos,
-                        naziv: dialog.NazivUnos,
-                        zanr: dialog.ZanrUnos,
-                        godinaIzdanja: dialog.GodinaIzdanjaUnos,
-                        cena: dialog.CijenaUnos,
-                        brojStrana: dialog.BrojStranaUnos,
-                        izdavacId: dialog.IzdavacIdUnos
-                    );
-
-                    _knjigaDAO.AddKnjiga(novaKnjiga);
-                    OsvjeziTabeluKnjiga();
-
-                    MessageBox.Show(
-                        $"Knjiga je uspješno dodata (ID: {novaKnjiga.Id}).",
-                        "Nova knjiga",
-                        MessageBoxButton.OK,
-                        MessageBoxImage.Information);
+                    _knjigaController.Add(dialog.KnjigaDto.ToKnjiga());
                 }
-            }
-            else
-            {
-                MessageBox.Show(
-                    $"Dodavanje novog entiteta za tab '{aktivanTab}'.",
-                    "Obavještenje",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Information);
             }
         }
 
@@ -142,25 +141,5 @@ namespace SajamKnjiga.GUI
             }
         }
 
-        private string NazivAktivnogTaba()
-        {
-            if (Tabovi.SelectedItem is TabItem tab)
-            {
-                return tab.Header.ToString() ?? string.Empty;
-            }
-            return string.Empty;
-        }
-
-        private void OsvjeziTabeluAutora()
-        {
-            TabelaAutora.ItemsSource = null;
-            TabelaAutora.ItemsSource = _autorDAO.GetAllAutori();
-        }
-
-        private void OsvjeziTabeluKnjiga()
-        {
-            TabelaKnjiga.ItemsSource = null;
-            TabelaKnjiga.ItemsSource = _knjigaDAO.GetAllKnjige();
-        }
     }
 }

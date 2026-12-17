@@ -45,7 +45,9 @@
           AutoGenerateColumns="False"
           IsReadOnly="True"
           SelectionMode="Single"
-          CanUserAddRows="False">
+          CanUserAddRows="False"
+          ItemsSource="{Binding Autori, UpdateSourceTrigger=PropertyChanged}"
+          SelectedItem="{Binding SelectedAutor, UpdateSourceTrigger=PropertyChanged}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*" />
                         <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*" />
@@ -62,7 +64,9 @@
           AutoGenerateColumns="False"
           IsReadOnly="True"
           SelectionMode="Single"
-          CanUserAddRows="False">
+          CanUserAddRows="False"
+          ItemsSource="{Binding Knjige, UpdateSourceTrigger=PropertyChanged}"
+          SelectedItem="{Binding SelectedKnjiga, UpdateSourceTrigger=PropertyChanged}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn}" Width="140" />
                         <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="*" />

@@ -1,75 +1,50 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.Text;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+﻿using System.Windows;
+using SajamKnjiga.GUI.DTO;
 
 namespace SajamKnjiga.GUI.Views
 {
-    /// <summary>
-    /// Interaction logic for Knjiga.xaml
-    /// </summary>
     public partial class KnjigaWindow : Window
     {
-        public string IsbnUnos { get; private set; } = string.Empty;
-        public string NazivUnos { get; private set; } = string.Empty;
-        public decimal CijenaUnos { get; private set; }
-        public int GodinaIzdanjaUnos { get; private set; }
-        public string ZanrUnos { get; private set; } = string.Empty;
-        public int BrojStranaUnos { get; private set; }
-        public int IzdavacIdUnos { get; private set; }
-        public KnjigaWindow()
+        public KnjigaDTO KnjigaDto { get; set; }
+
+        public KnjigaWindow(KnjigaDTO? postojećaKnjiga = null)
         {
             InitializeComponent();
+
+            KnjigaDto = postojećaKnjiga != null
+                ? new KnjigaDTO
+                {
+                    Id = postojećaKnjiga.Id,
+                    Isbn = postojećaKnjiga.Isbn,
+                    Naziv = postojećaKnjiga.Naziv,
+                    Cena = postojećaKnjiga.Cena,
+                    GodinaIzdanja = postojećaKnjiga.GodinaIzdanja,
+                    Zanr = postojećaKnjiga.Zanr,
+                    BrojStrana = postojećaKnjiga.BrojStrana,
+                    IzdavacId = postojećaKnjiga.IzdavacId
+                }
+                : new KnjigaDTO();
+
+            DataContext = this;
         }
 
         private void Sacuvaj_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(IsbnBox.Text) || string.IsNullOrWhiteSpace(NazivBox.Text))
+            if (string.IsNullOrWhiteSpace(KnjigaDto.Naziv))
             {
-                MessageBox.Show(
-                    "Popuni obavezna polja: ISBN i Naziv.",
-                    "Greška pri unosu",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning);
+                MessageBox.Show("Naziv knjige je obavezan.", "Greška",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
-
-            string cijenaTekst = CijenaBox.Text.Trim().Replace(',', '.');
-            if (!decimal.TryParse(cijenaTekst, NumberStyles.Any, CultureInfo.InvariantCulture, out decimal cijena) || cijena < 0)
-            {
-                MessageBox.Show(
-                    "Unesi ispravnu cijeenu (nenegativan broj).",
-                    "Greška pri unosu",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning);
-                return;
-            }
-
-            if (!int.TryParse(GodinaBox.Text.Trim(), out int godina) || godina <= 0)
-            {
-                MessageBox.Show(
-                    "Unesi ispravnu godinu izdanja.",
-                    "Greška pri unosu",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning);
-                return;
-            }
-
-            IsbnUnos = IsbnBox.Text.Trim();
-            NazivUnos = NazivBox.Text.Trim();
-            CijenaUnos = cijena;
-            GodinaIzdanjaUnos = godina;
-            ZanrUnos = ZanrBox.Text.Trim();
 
             DialogResult = true;
+            Close();
+        }
+
+        private void Odustani_Click(object sender, RoutedEventArgs e)
+        {
+            DialogResult = false;
+            Close();
         }
     }
 }

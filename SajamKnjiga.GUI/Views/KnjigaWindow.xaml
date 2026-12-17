@@ -23,20 +23,25 @@
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
-        <TextBlock Grid.Row="0" Grid.Column="0" Margin="0,4" VerticalAlignment="Center" Text="ISBN:" />
-        <TextBox x:Name="IsbnBox" Grid.Row="0" Grid.Column="1" Margin="0,4" />
+        <Label Grid.Row="0" Grid.Column="0" Content="ISBN:" />
+        <TextBox Grid.Row="0" Grid.Column="1" Margin="0,2"
+                 Text="{Binding Path=KnjigaDto.Isbn, UpdateSourceTrigger=PropertyChanged}" />
 
-        <TextBlock Grid.Row="1" Grid.Column="0" Margin="0,4" VerticalAlignment="Center" Text="Naziv:" />
-        <TextBox x:Name="NazivBox" Grid.Row="1" Grid.Column="1" Margin="0,4" />
+        <Label Grid.Row="1" Grid.Column="0" Content="Naziv:" />
+        <TextBox Grid.Row="1" Grid.Column="1" Margin="0,2"
+                 Text="{Binding Path=KnjigaDto.Naziv, UpdateSourceTrigger=PropertyChanged}" />
 
-        <TextBlock Grid.Row="2" Grid.Column="0" Margin="0,4" VerticalAlignment="Center" Text="Cijena:" />
-        <TextBox x:Name="CijenaBox" Grid.Row="2" Grid.Column="1" Margin="0,4" />
+        <Label Grid.Row="2" Grid.Column="0" Content="Cena:" />
+        <TextBox Grid.Row="2" Grid.Column="1" Margin="0,2"
+                 Text="{Binding Path=KnjigaDto.Cena, UpdateSourceTrigger=PropertyChanged}" />
 
-        <TextBlock Grid.Row="3" Grid.Column="0" Margin="0,4" VerticalAlignment="Center" Text="Godina izdanja:" />
-        <TextBox x:Name="GodinaBox" Grid.Row="3" Grid.Column="1" Margin="0,4" />
+        <Label Grid.Row="3" Grid.Column="0" Content="Godina izdanja:" />
+        <TextBox Grid.Row="3" Grid.Column="1" Margin="0,2"
+                 Text="{Binding Path=KnjigaDto.GodinaIzdanja, UpdateSourceTrigger=PropertyChanged}" />
 
-        <TextBlock Grid.Row="4" Grid.Column="0" Margin="0,4" VerticalAlignment="Center" Text="Žanr:" />
-        <TextBox x:Name="ZanrBox" Grid.Row="4" Grid.Column="1" Margin="0,4" />
+        <Label Grid.Row="4" Grid.Column="0" Content="Žanr:" />
+        <TextBox Grid.Row="4" Grid.Column="1" Margin="0,2"
+                 Text="{Binding Path=KnjigaDto.Zanr, UpdateSourceTrigger=PropertyChanged}" />
 
         <StackPanel Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
             <Button Content="Odusatni" Width="85" IsCancel="True" />

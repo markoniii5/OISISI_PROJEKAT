@@ -1,0 +1,46 @@
+﻿//Napravljeno po uzoru na vježbe: Termin 7 - MVC, primjer CRUDExample (Controller/VechilesController.cs)
+
+using SajamKnjiga.Core.DAO;
+using SajamKnjiga.Core.Models;
+using SajamKnjiga.Core.Observer;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace SajamKnjiga.Core.Controllers
+{
+    public class KnjigaController
+    {
+        private readonly KnjigaDAO _knjigaDAO;
+
+        public KnjigaController()
+        {
+            _knjigaDAO = new KnjigaDAO();
+        }
+
+        public List<Knjiga> GetAllKnjige()
+        {
+            return _knjigaDAO.GetAllKnjige();
+        }
+
+        public void Add(Knjiga knjiga)
+        {
+            _knjigaDAO.AddKnjiga(knjiga);
+        }
+
+        public void Update(Knjiga knjiga)
+        {
+            _knjigaDAO.UpdateKnjiga(knjiga);
+        }
+
+        public void Delete(int knjigaId)
+        {
+            _knjigaDAO.RemoveKnjiga(knjigaId);
+        }
+
+        public void Subscribe(IObserver observer)
+        {
+            _knjigaDAO.KnjigaSubject.Subscribe(observer);
+        }
+    }
+}

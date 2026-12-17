@@ -1,7 +1,7 @@
 ﻿//Napravljeno po uzoru na vježbe: Termin 3 - Kolekcije i serijalizacija, primjer CRUDExample (DAO/VechilesDAO.cs)
 using SajamKnjiga.Core.Models;
 using SajamKnjiga.Core.Storage;
-
+using SajamKnjiga.Core.Observer;
 namespace SajamKnjiga.Core.DAO;
 
 public class KnjigaDAO
@@ -9,11 +9,12 @@ public class KnjigaDAO
     private readonly List<Knjiga> _knjige;
     private readonly Storage<Knjiga> _storage;
 
-
+    public Subject KnjigaSubject;
     public KnjigaDAO()
     {
         _storage = new Storage<Knjiga>("knjige.txt");
         _knjige = _storage.Load();
+        KnjigaSubject = new Subject();
     }
 
     private int GenerateId()
@@ -27,6 +28,7 @@ public class KnjigaDAO
         knjiga.Id = GenerateId();
         _knjige.Add(knjiga);
         _storage.Save(_knjige);
+        KnjigaSubject.NotifyObservers();
         return knjiga;
     }
 
@@ -44,6 +46,7 @@ public class KnjigaDAO
         oldKnjiga.IzdavacId = knjiga.IzdavacId;
 
         _storage.Save(_knjige);
+        KnjigaSubject.NotifyObservers();
         return oldKnjiga;
     }
 
@@ -54,6 +57,7 @@ public class KnjigaDAO
 
         _knjige.Remove(knjiga);
         _storage.Save(_knjige);
+        KnjigaSubject.NotifyObservers();
         return knjiga;
     }
 
