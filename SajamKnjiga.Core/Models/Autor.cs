@@ -1,31 +1,33 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Globalization;
+using SajamKnjiga.Core.Serialization;
 
 namespace SajamKnjiga.Core.Models
 {
-    public class Autor
+    public class Autor : ISerializable
     {
         public int Id { get; set; }
         public string Ime { get; set; } = string.Empty;
         public string Prezime { get; set; } = string.Empty;
         public DateTime DatumRodjenja { get; set; }
-        public Adresa Adresa { get; set; } = new Adresa();
+        public int AdresaId { get; set; }
+        public Adresa? Adresa { get; set; }
         public string Telefon { get; set; } = string.Empty;
         public string Email {  get; set; } = string.Empty;
         public string BrojLicneKarte { get; set; } = string.Empty;
         public int GodineIskustva { get; set; }
-        public List<int> KnjigeIds { get; set; } = new List<int>();
+        public List<Knjiga> Knjige { get; set; } = new List<Knjiga>();
 
         public Autor() { }
 
-        public Autor(int id, string ime, string prezime, DateTime datumRodjenja, Adresa adresa, string telefon, string email, string brojLicneKarte, int godineIskustva)
+        public Autor(string ime, string prezime, DateTime datumRodjenja, int adresaId, string telefon, string email, string brojLicneKarte, int godineIskustva)
         {
-            Id = id;
             Ime = ime;
             Prezime = prezime;
             DatumRodjenja = datumRodjenja;
-            Adresa = adresa;
+            AdresaId = adresaId;
             Telefon = telefon;
             Email = email;
             BrojLicneKarte = brojLicneKarte;
@@ -34,7 +36,37 @@ namespace SajamKnjiga.Core.Models
 
         public override string ToString()
         {
-            return $"{Id} | {Ime} {Prezime} | LK: {BrojLicneKarte} | {DatumRodjenja:dd.MM.yyyy} | {Email}";
+            return $"{Id} | {Ime} {Prezime}, {DatumRodjenja:dd.MM.yyyy}, {AdresaId}, {Telefon}, {Email}, {BrojLicneKarte}, {GodineIskustva}";
+        }
+
+        public string[] ToCSV()
+        {
+            string[] csvValues =
+            {
+                Id.ToString(),
+                Ime,
+                Prezime,
+                DatumRodjenja.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture),
+                AdresaId.ToString(),
+                Telefon,
+                Email,
+                BrojLicneKarte,
+                GodineIskustva.ToString()
+            };
+            return csvValues;
+        }
+
+        public void FromCSV(string[] values)
+        {
+            Id = int.Parse(values[0]);
+            Ime = values[1];
+            Prezime = values[2];
+            DatumRodjenja = DateTime.ParseExact(values[3], "dd.MM.yyyy", CultureInfo.InvariantCulture);
+            AdresaId = int.Parse(values[4]);
+            Telefon = values[5];
+            Email = values[6];
+            BrojLicneKarte = values[7];
+            GodineIskustva = int.Parse(values[8]);
         }
     }
 }
