@@ -1,0 +1,46 @@
+﻿<Window x:Class="SajamKnjiga.GUI.Views.KnjigaWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SajamKnjiga.GUI.Views"
+        mc:Ignorable="d"
+        Title="Dodavanje knjige" Height="320" Width="380"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="125" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.Column="0" Margin="0,4" VerticalAlignment="Center" Text="ISBN:" />
+        <TextBox x:Name="IsbnBox" Grid.Row="0" Grid.Column="1" Margin="0,4" />
+
+        <TextBlock Grid.Row="1" Grid.Column="0" Margin="0,4" VerticalAlignment="Center" Text="Naziv:" />
+        <TextBox x:Name="NazivBox" Grid.Row="1" Grid.Column="1" Margin="0,4" />
+
+        <TextBlock Grid.Row="2" Grid.Column="0" Margin="0,4" VerticalAlignment="Center" Text="Cijena:" />
+        <TextBox x:Name="CijenaBox" Grid.Row="2" Grid.Column="1" Margin="0,4" />
+
+        <TextBlock Grid.Row="3" Grid.Column="0" Margin="0,4" VerticalAlignment="Center" Text="Godina izdanja:" />
+        <TextBox x:Name="GodinaBox" Grid.Row="3" Grid.Column="1" Margin="0,4" />
+
+        <TextBlock Grid.Row="4" Grid.Column="0" Margin="0,4" VerticalAlignment="Center" Text="Žanr:" />
+        <TextBox x:Name="ZanrBox" Grid.Row="4" Grid.Column="1" Margin="0,4" />
+
+        <StackPanel Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="Odusatni" Width="85" IsCancel="True" />
+            <Button Content="Potvrdi" Width="85" Margin="8,0,0,0" IsDefault="True" Click="Sacuvaj_Click" />
+        </StackPanel>
+    </Grid>
+</Window>
