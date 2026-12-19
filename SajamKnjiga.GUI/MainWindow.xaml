@@ -32,10 +32,26 @@
                 </Button>
             </ToolBar>
         </DockPanel>
-        
 
-        <StatusBar x:Name="StatusBar" DockPanel.Dock="Bottom"/>
-        
+
+        <StatusBar x:Name="StatusBar" DockPanel.Dock="Bottom">
+            <StatusBarItem>
+                <TextBlock Text="Sajam knjiga"/>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem>
+                <TextBlock x:Name="AktivniTabStatus"/>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem>
+                <TextBlock x:Name="DatumStatus"/>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem>
+                <TextBlock x:Name="VrijemeStatus"/>
+            </StatusBarItem>
+        </StatusBar>
+
         <TabControl x:Name="Tabovi">
             <TabItem Header="Posjetioci">
                 <DataGrid x:Name="TabelaPosjetilaca"

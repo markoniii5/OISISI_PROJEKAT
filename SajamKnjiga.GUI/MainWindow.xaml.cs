@@ -16,6 +16,8 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Xml.Serialization;
+using System.Windows.Threading;
+
 
 namespace SajamKnjiga.GUI
 {
@@ -35,11 +37,23 @@ namespace SajamKnjiga.GUI
         private readonly AutorController _autorController;
         private readonly KnjigaController _knjigaController;
         private readonly PosjetilacController _posjetilacController;
+        private readonly DispatcherTimer _statusTimer;
 
 
         public MainWindow()
         {
             InitializeComponent();
+
+            _statusTimer = new DispatcherTimer
+            {
+                Interval = TimeSpan.FromSeconds(1)
+            };
+            _statusTimer.Tick += (_, _) => AzurirajSat();
+            _statusTimer.Start();
+            Closed += (_, _) => _statusTimer.Stop();
+
+            AzurirajStatusBar();
+
 
             Autori = new ObservableCollection<AutorDTO>();
             Knjige = new ObservableCollection<KnjigaDTO>();
@@ -385,6 +399,27 @@ namespace SajamKnjiga.GUI
                 Pretrazi_Click(sender, e);
             }
         }
+        private void AzurirajSat()
+        {
+            DatumStatus.Text = DateTime.Now.ToString("dd.MM.yyyy");
+            VrijemeStatus.Text = DateTime.Now.ToString("HH:mm:ss");
+        }
+
+        private void AzurirajStatusBar()
+        {
+            AktivniTabStatus.Text = NazivAktivnogTaba();
+            AzurirajSat();
+        }
+
+        private void Tabovi_SelectionChanged(
+            object sender,
+            SelectionChangedEventArgs e)
+        {
+            if (e.OriginalSource == Tabovi)
+                AzurirajStatusBar();
+        }
+
 
     }
+
 }
