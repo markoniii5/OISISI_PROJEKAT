@@ -154,7 +154,74 @@ namespace SajamKnjiga.GUI
 
         private void Obrisi_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show($"Brisanje entiteta: {NazivAktivnogTaba()}");
+            string aktivanTab = NazivAktivnogTaba();
+
+            if (aktivanTab.Equals("Autori", StringComparison.OrdinalIgnoreCase))
+            {
+                if (SelectedAutor == null)
+                {
+                    MessageBox.Show(
+                        "Izaberi autora iz tabele za brisanje.",
+                        "Obavještenje",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information);
+                    return;
+                }
+
+                MessageBoxResult potvrda = MessageBox.Show(
+                    $"Da li ste sigurni da želite da obrišete autora \"{SelectedAutor.Ime} {SelectedAutor.Prezime}\"?",
+                    "Potvrda brisanja",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Question);
+
+                if (potvrda != MessageBoxResult.Yes)
+                    return;
+
+                if (_autorController.HasRelatedBooks(SelectedAutor.Id))
+                {
+                    MessageBox.Show(
+                        "Nije moguće obrisati autora jer postoje knjige povezane sa njim.",
+                        "Referencijalna zavisnost",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
+                    return;
+                }
+
+                _autorController.Delete(SelectedAutor.Id);
+            }
+            else if (aktivanTab.Equals("Knjige", StringComparison.OrdinalIgnoreCase))
+            {
+                if (SelectedKnjiga == null)
+                {
+                    MessageBox.Show(
+                        "Izaberi knjigu iz tabele za brisanje.",
+                        "Obavještenje",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information);
+                    return;
+                }
+
+                MessageBoxResult potvrda = MessageBox.Show(
+                    $"Da li ste sigurni da želite da obrišete knjigu \"{SelectedKnjiga.Naziv}\"?",
+                    "Potvrda brisanja",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Question);
+
+                if (potvrda != MessageBoxResult.Yes)
+                    return;
+
+                if (_knjigaController.HasDependencies(SelectedKnjiga.Id))
+                {
+                    MessageBox.Show(
+                        "Nije moguće obrisati knjigu jer je povezana sa autorom, kupovinom ili listom želja.",
+                        "Referencijalna zavisnost",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
+                    return;
+                }
+
+                _knjigaController.Delete(SelectedKnjiga.Id);
+            }
         }
 
         private void Pretrazi_Click(object sender, RoutedEventArgs e)

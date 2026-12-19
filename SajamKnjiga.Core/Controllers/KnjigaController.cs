@@ -42,5 +42,10 @@ namespace SajamKnjiga.Core.Controllers
         {
             _knjigaDAO.KnjigaSubject.Subscribe(observer);
         }
+
+        public bool HasDependencies(int knjigaId)
+        {
+            return _knjigaDAO.ImaZavisnosti(knjigaId);
+        }
     }
 }

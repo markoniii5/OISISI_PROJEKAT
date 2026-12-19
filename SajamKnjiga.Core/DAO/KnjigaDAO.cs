@@ -2,6 +2,7 @@
 using SajamKnjiga.Core.Models;
 using SajamKnjiga.Core.Storage;
 using SajamKnjiga.Core.Observer;
+using System.Linq;
 namespace SajamKnjiga.Core.DAO;
 
 public class KnjigaDAO
@@ -71,4 +72,21 @@ public class KnjigaDAO
         return _knjige;
     }
 
+    public bool ImaKnjigeAutora(int autorId)
+    {
+        return _knjige.Any(k => k.Autori.Any(a => a.Id == autorId));
+    }
+
+    public bool ImaZavisnosti(int knjigaId)
+    {
+        Knjiga? knjiga = GetKnjigaById(knjigaId);
+        if (knjiga == null)
+            return false;
+
+        bool imaAutore = knjiga.Autori.Count > 0;
+        bool imaKupce = knjiga.Kupci.Count > 0;
+        bool imaListuZelja = knjiga.ListaZelja.Count > 0;
+
+        return imaAutore || imaKupce || imaListuZelja;
+    }
 }

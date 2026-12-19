@@ -11,10 +11,11 @@ namespace SajamKnjiga.Core.Controllers
     public class AutorController
     {
         private readonly AutorDAO _autorDAO;
-
+        private readonly KnjigaDAO _knjigaDAO;
         public AutorController()
         {
             _autorDAO = new AutorDAO();
+            _knjigaDAO = new KnjigaDAO();
         }
 
         public List<Autor> GetAllAutori()
@@ -40,6 +41,11 @@ namespace SajamKnjiga.Core.Controllers
         public void Subscribe(IObserver observer)
         {
             _autorDAO.AutorSubject.Subscribe(observer);
+        }
+
+        public bool HasRelatedBooks(int autorId)
+        {
+            return _knjigaDAO.ImaKnjigeAutora(autorId);
         }
     }
 }
