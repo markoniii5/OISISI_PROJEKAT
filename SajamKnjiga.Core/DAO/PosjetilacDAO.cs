@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using SajamKnjiga.Core.Observer;
+
 
 using SajamKnjiga.Core.Models;
 using SajamKnjiga.Core.Storage;
@@ -11,11 +13,13 @@ namespace SajamKnjiga.Core.DAO
     {
         private readonly List<Posjetilac> _posjetioci;
         private readonly Storage<Posjetilac> _storage;
+        public Subject PosjetilacSubject;
 
         public PosjetilacDAO()
         {
             _storage = new Storage<Posjetilac>("posjetioci.txt");
             _posjetioci = _storage.Load();
+            PosjetilacSubject = new Subject();
         }
 
         private int GenerateId()
@@ -29,6 +33,8 @@ namespace SajamKnjiga.Core.DAO
             posjetilac.Id = GenerateId();
             _posjetioci.Add(posjetilac);
             _storage.Save(_posjetioci);
+            PosjetilacSubject.NotifyObservers();
+
             return posjetilac;
         }
 
@@ -50,6 +56,8 @@ namespace SajamKnjiga.Core.DAO
             postojeci.ProsecnaOcenaRecenzija = posjetilac.ProsecnaOcenaRecenzija;
 
             _storage.Save(_posjetioci);
+            PosjetilacSubject.NotifyObservers();
+
             return postojeci;
         }
 
@@ -60,6 +68,8 @@ namespace SajamKnjiga.Core.DAO
 
             _posjetioci.Remove(posjetilac);
             _storage.Save(_posjetioci);
+            PosjetilacSubject.NotifyObservers();
+
             return posjetilac;
         }
 

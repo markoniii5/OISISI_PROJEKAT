@@ -1,0 +1,91 @@
+﻿<Window x:Class="SajamKnjiga.GUI.Views.PosjetilacWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Posjetilac"
+        Height="570"
+        Width="540"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Loaded="Window_Loaded">
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="175"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Label Grid.Row="0" Content="Ime:"/>
+        <TextBox Grid.Row="0" Grid.Column="1" Margin="0,3"
+                 Text="{Binding PosjetilacDto.Ime, UpdateSourceTrigger=PropertyChanged}"/>
+
+        <Label Grid.Row="1" Content="Prezime:"/>
+        <TextBox Grid.Row="1" Grid.Column="1" Margin="0,3"
+                 Text="{Binding PosjetilacDto.Prezime, UpdateSourceTrigger=PropertyChanged}"/>
+
+        <Label Grid.Row="2" Content="Datum rođenja:"/>
+        <DatePicker Grid.Row="2" Grid.Column="1" Margin="0,3"
+                    SelectedDate="{Binding PosjetilacDto.DatumRodjenja, UpdateSourceTrigger=PropertyChanged}"/>
+
+        <Label Grid.Row="3" Content="Adresa:"/>
+        <ComboBox x:Name="AdresaComboBox"
+                  Grid.Row="3" Grid.Column="1" Margin="0,3"
+                  ItemsSource="{Binding Adrese}"
+                  SelectedValuePath="Id"
+                  SelectedValue="{Binding PosjetilacDto.AdresaId, UpdateSourceTrigger=PropertyChanged}"
+                  SelectionChanged="Adresa_SelectionChanged"/>
+
+        <Label Grid.Row="4" Content="Kontakt telefon:"/>
+        <TextBox Grid.Row="4" Grid.Column="1" Margin="0,3"
+                 Text="{Binding PosjetilacDto.KontaktTelefon, UpdateSourceTrigger=PropertyChanged}"/>
+
+        <Label Grid.Row="5" Content="E-mejl:"/>
+        <TextBox Grid.Row="5" Grid.Column="1" Margin="0,3"
+                 Text="{Binding PosjetilacDto.Email, UpdateSourceTrigger=PropertyChanged}"/>
+
+        <Label Grid.Row="6" Content="Broj članske karte:"/>
+        <TextBox Grid.Row="6" Grid.Column="1" Margin="0,3"
+                 Text="{Binding PosjetilacDto.BrojClanskeKarte, UpdateSourceTrigger=PropertyChanged}"/>
+
+        <Label Grid.Row="7" Content="Godina članstva:"/>
+        <TextBox Grid.Row="7" Grid.Column="1" Margin="0,3"
+                 Text="{Binding PosjetilacDto.TrenutnaGodinaClanstva, UpdateSourceTrigger=PropertyChanged}"/>
+
+        <Label Grid.Row="8" Content="Status:"/>
+        <ComboBox Grid.Row="8" Grid.Column="1" Margin="0,3"
+                  ItemsSource="{Binding Statusi}"
+                  SelectedItem="{Binding PosjetilacDto.Status, UpdateSourceTrigger=PropertyChanged}"/>
+
+        <Label Grid.Row="9" Content="Prosječna ocjena:"/>
+        <TextBox Grid.Row="9" Grid.Column="1" Margin="0,3"
+                 Text="{Binding PosjetilacDto.ProsecnaOcenaRecenzija, UpdateSourceTrigger=PropertyChanged}"/>
+
+        <StackPanel Grid.Row="11" Grid.ColumnSpan="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,14,0,0">
+            <Button Content="Odustani" Width="90" IsCancel="True"/>
+            <Button x:Name="PotvrdiDugme"
+                    Content="Potvrdi"
+                    Width="90"
+                    Margin="8,0,0,0"
+                    IsDefault="True"
+                    Click="Sacuvaj_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
+
