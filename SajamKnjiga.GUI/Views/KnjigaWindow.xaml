@@ -45,7 +45,7 @@
 
         <StackPanel Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
             <Button Content="Odusatni" Width="85" IsCancel="True" />
-            <Button Content="Potvrdi" Width="85" Margin="8,0,0,0" IsDefault="True" Click="Sacuvaj_Click" />
+            <Button x:Name="PotvrdiDugme" Content="Potvrdi" Width="85" Margin="8,0,0,0" IsDefault="True" Click="Sacuvaj_Click" />
         </StackPanel>
     </Grid>
 </Window>

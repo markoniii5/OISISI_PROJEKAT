@@ -108,7 +108,48 @@ namespace SajamKnjiga.GUI
 
         private void Izmjeni_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show($"Izmjena entiteta: {NazivAktivnogTaba()}");
+            string aktivanTab = NazivAktivnogTaba();
+
+            if (aktivanTab.Equals("Autori", StringComparison.OrdinalIgnoreCase))
+            {
+                if (SelectedAutor == null)
+                {
+                    MessageBox.Show("Izaberi autora iz tabele za izmjenu.", "Obavještenje",
+                        MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
+                }
+
+                var dialog = new AutorWindow(SelectedAutor)
+                {
+                    Owner = this,
+                    WindowStartupLocation = WindowStartupLocation.CenterOwner
+                };
+
+                if (dialog.ShowDialog() == true)
+                {
+                    _autorController.Update(dialog.AutorDto.ToAutor());
+                }
+            }
+            else if (aktivanTab.Equals("Knjige", StringComparison.OrdinalIgnoreCase))
+            {
+                if (SelectedKnjiga == null)
+                {
+                    MessageBox.Show("Izaberi knjigu iz tabele za izmjenu.", "Obavještenje",
+                        MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
+                }
+
+                var dialog = new KnjigaWindow(SelectedKnjiga)
+                {
+                    Owner = this,
+                    WindowStartupLocation = WindowStartupLocation.CenterOwner
+                };
+
+                if (dialog.ShowDialog() == true)
+                {
+                    _knjigaController.Update(dialog.KnjigaDto.ToKnjiga());
+                }
+            }
         }
 
         private void Obrisi_Click(object sender, RoutedEventArgs e)

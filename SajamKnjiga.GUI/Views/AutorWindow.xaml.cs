@@ -1,6 +1,7 @@
-﻿using System;
+﻿using SajamKnjiga.GUI.DTO;
+using System;
+using System.ComponentModel;
 using System.Windows;
-using SajamKnjiga.GUI.DTO;
 
 namespace SajamKnjiga.GUI.Views
 {
@@ -28,17 +29,27 @@ namespace SajamKnjiga.GUI.Views
                 : new AutorDTO();
 
             DataContext = this;
+            AutorDto.PropertyChanged += AutorDto_PropertyChanged;
+            ProvjeriValidnost();
         }
 
+        private void AutorDto_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            ProvjeriValidnost();
+        }
+
+        private void ProvjeriValidnost()
+        {
+            if (PotvrdiDugme == null) return;
+
+            PotvrdiDugme.IsEnabled =
+                !string.IsNullOrWhiteSpace(AutorDto.Ime) &&
+                !string.IsNullOrWhiteSpace(AutorDto.Prezime) &&
+                !string.IsNullOrWhiteSpace(AutorDto.BrojLicneKarte) &&
+                !string.IsNullOrWhiteSpace(AutorDto.Email);
+        }
         private void Sacuvaj_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(AutorDto.Ime) || string.IsNullOrWhiteSpace(AutorDto.Prezime))
-            {
-                MessageBox.Show("Ime i prezime su obavezni.", "Greška",
-                    MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
-            }
-
             DialogResult = true;
             Close();
         }
