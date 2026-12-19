@@ -53,6 +53,8 @@ namespace SajamKnjiga.GUI.DTO
         }
 
         private int _adresaId;
+        public string AdresaPrikaz { get; set; } = string.Empty;
+
         public int AdresaId
         {
             get => _adresaId;

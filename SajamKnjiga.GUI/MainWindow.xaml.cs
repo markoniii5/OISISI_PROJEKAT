@@ -16,6 +16,8 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Xml.Serialization;
+using System.Windows.Threading;
+
 
 namespace SajamKnjiga.GUI
 {
@@ -29,29 +31,63 @@ namespace SajamKnjiga.GUI
 
         public ObservableCollection<KnjigaDTO> Knjige { get; set; }
         public KnjigaDTO? SelectedKnjiga { get; set; }
+        public ObservableCollection<PosjetilacDTO> Posjetioci { get; set; }
+        public PosjetilacDTO? SelectedPosjetilac { get; set; }
 
         private readonly AutorController _autorController;
         private readonly KnjigaController _knjigaController;
+        private readonly PosjetilacController _posjetilacController;
+        private readonly DispatcherTimer _statusTimer;
+
 
         public MainWindow()
         {
             InitializeComponent();
-            DataContext = this;
+
+            _statusTimer = new DispatcherTimer
+            {
+                Interval = TimeSpan.FromSeconds(1)
+            };
+            _statusTimer.Tick += (_, _) => AzurirajSat();
+            _statusTimer.Start();
+            Closed += (_, _) => _statusTimer.Stop();
+
+            AzurirajStatusBar();
+
 
             Autori = new ObservableCollection<AutorDTO>();
             Knjige = new ObservableCollection<KnjigaDTO>();
+            Posjetioci = new ObservableCollection<PosjetilacDTO>();
 
             _autorController = new AutorController();
             _knjigaController = new KnjigaController();
+            _posjetilacController = new PosjetilacController();
 
             _autorController.Subscribe(this);
             _knjigaController.Subscribe(this);
+            _posjetilacController.Subscribe(this);
 
+            DataContext = this;
             Update();
         }
 
+
         public void Update()
         {
+            Posjetioci.Clear();
+
+            var adrese = _posjetilacController.GetAllAdrese();
+
+            foreach (Posjetilac posjetilac in _posjetilacController.GetAllPosjetioci())
+            {
+                PosjetilacDTO dto = new PosjetilacDTO(posjetilac);
+                Adresa? adresa = adrese.Find(a => a.Id == posjetilac.AdresaId);
+
+                dto.AdresaPrikaz = adresa?.ToString() ?? string.Empty;
+                Posjetioci.Add(dto);
+            }
+
+
             Autori.Clear();
             foreach (Autor autor in _autorController.GetAllAutori())
             {
@@ -104,6 +140,46 @@ namespace SajamKnjiga.GUI
                     _knjigaController.Add(dialog.KnjigaDto.ToKnjiga());
                 }
             }
+            else if (aktivanTab.Equals("Posjetioci", StringComparison.OrdinalIgnoreCase))
+            {
+                var adrese = _posjetilacController.GetAllAdrese();
+
+                if (adrese.Count == 0)
+                {
+                    MessageBox.Show(
+                        "Nema unijetih adresa. Prvo dodaj adresu.",
+                        "Obavještenje",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information);
+                    return;
+                }
+
+                var dialog = new PosjetilacWindow(adrese)
+                {
+                    Owner = this,
+                    WindowStartupLocation = WindowStartupLocation.CenterOwner
+                };
+
+                if (dialog.ShowDialog() == true)
+                {
+                    Adresa? adresa = adrese.Find(
+                        a => a.Id == dialog.PosjetilacDto.AdresaId);
+
+                    if (adresa == null)
+                    {
+                        MessageBox.Show(
+                            "Izabrana adresa nije pronađena.",
+                            "Greška",
+                            MessageBoxButton.OK,
+                            MessageBoxImage.Error);
+                        return;
+                    }
+
+                    _posjetilacController.Add(
+                        dialog.PosjetilacDto.ToPosjetilac(adresa));
+                }
+            }
+
         }
 
         private void Izmjeni_Click(object sender, RoutedEventArgs e)
@@ -150,6 +226,46 @@ namespace SajamKnjiga.GUI
                     _knjigaController.Update(dialog.KnjigaDto.ToKnjiga());
                 }
             }
+            else if (aktivanTab.Equals("Posjetioci", StringComparison.OrdinalIgnoreCase))
+            {
+                if (SelectedPosjetilac == null)
+                {
+                    MessageBox.Show(
+                        "Izaberi posjetioca iz tabele za izmjenu.",
+                        "Obavještenje",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information);
+                    return;
+                }
+
+                var adrese = _posjetilacController.GetAllAdrese();
+
+                var dialog = new PosjetilacWindow(adrese, SelectedPosjetilac)
+                {
+                    Owner = this,
+                    WindowStartupLocation = WindowStartupLocation.CenterOwner
+                };
+
+                if (dialog.ShowDialog() == true)
+                {
+                    Adresa? adresa = adrese.Find(
+                        a => a.Id == dialog.PosjetilacDto.AdresaId);
+
+                    if (adresa == null)
+                    {
+                        MessageBox.Show(
+                            "Izabrana adresa nije pronađena.",
+                            "Greška",
+                            MessageBoxButton.OK,
+                            MessageBoxImage.Error);
+                        return;
+                    }
+
+                    _posjetilacController.Update(
+                        dialog.PosjetilacDto.ToPosjetilac(adresa));
+                }
+            }
+
         }
 
         private void Obrisi_Click(object sender, RoutedEventArgs e)
@@ -222,6 +338,41 @@ namespace SajamKnjiga.GUI
 
                 _knjigaController.Delete(SelectedKnjiga.Id);
             }
+            else if (aktivanTab.Equals("Posjetioci", StringComparison.OrdinalIgnoreCase))
+            {
+                if (SelectedPosjetilac == null)
+                {
+                    MessageBox.Show(
+                        "Izaberi posjetioca iz tabele za brisanje.",
+                        "Obavještenje",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information);
+                    return;
+                }
+
+                MessageBoxResult potvrda = MessageBox.Show(
+                    $"Da li ste sigurni da želite da obrišete posjetioca " +
+                    $"\"{SelectedPosjetilac.Ime} {SelectedPosjetilac.Prezime}\"?",
+                    "Potvrda brisanja",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Question);
+
+                if (potvrda != MessageBoxResult.Yes)
+                    return;
+
+                if (_posjetilacController.HasRelatedPurchases(SelectedPosjetilac.Id))
+                {
+                    MessageBox.Show(
+                        "Nije moguće obrisati posjetioca jer ima evidentirane kupovine.",
+                        "Referencijalna zavisnost",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
+                    return;
+                }
+
+                _posjetilacController.Delete(SelectedPosjetilac.Id);
+            }
+
         }
 
         private void Pretrazi_Click(object sender, RoutedEventArgs e)
@@ -248,6 +399,27 @@ namespace SajamKnjiga.GUI
                 Pretrazi_Click(sender, e);
             }
         }
+        private void AzurirajSat()
+        {
+            DatumStatus.Text = DateTime.Now.ToString("dd.MM.yyyy");
+            VrijemeStatus.Text = DateTime.Now.ToString("HH:mm:ss");
+        }
+
+        private void AzurirajStatusBar()
+        {
+            AktivniTabStatus.Text = NazivAktivnogTaba();
+            AzurirajSat();
+        }
+
+        private void Tabovi_SelectionChanged(
+            object sender,
+            SelectionChangedEventArgs e)
+        {
+            if (e.OriginalSource == Tabovi)
+                AzurirajStatusBar();
+        }
+
 
     }
+
 }
