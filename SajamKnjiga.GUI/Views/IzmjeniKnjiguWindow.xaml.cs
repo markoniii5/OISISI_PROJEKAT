@@ -72,15 +72,6 @@ namespace SajamKnjiga.GUI.Views
             }
         }
 
-        private void UkloniAutora_Click(object sender, RoutedEventArgs e)
-        {
-            if (IzabraniAutor == null) return;
-
-            IzabraniAutor = null;
-            AutorPromijenjen = true;
-            OsveziAutorStanje();
-        }
-
         private void Potvrdi_Click(object sender, RoutedEventArgs e)
         {
             if (string.IsNullOrWhiteSpace(Isbn) ||
@@ -137,5 +128,26 @@ namespace SajamKnjiga.GUI.Views
         public event PropertyChangedEventHandler? PropertyChanged;
         private void OnPropertyChanged([CallerMemberName] string? name = null)
             => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+
+
+        private void UkloniAutora_Click(object sender, RoutedEventArgs e)
+        {
+            if (IzabraniAutor == null) return;
+
+            var potvrda = new PotvrdaWindow(
+                TranslationSource.Instance["RemoveAuthorTitle"],
+                TranslationSource.Instance["MsgConfirmRemoveAuthor"])
+            {
+                Owner = this
+            };
+
+            if (potvrda.ShowDialog() == true)
+            {
+                IzabraniAutor = null;
+                AutorPromijenjen = true;
+                OsveziAutorStanje();
+            }
+        }
     }
+
 }

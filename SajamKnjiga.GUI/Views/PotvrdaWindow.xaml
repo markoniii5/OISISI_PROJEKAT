@@ -1,0 +1,28 @@
+﻿<Window x:Class="SajamKnjiga.GUI.Views.PotvrdaWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:SajamKnjiga.GUI.Localization"
+        Width="330"
+        Height="185"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="16"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="{Binding Poruka}"
+                   TextWrapping="Wrap"
+                   TextAlignment="Center"
+                   VerticalAlignment="Center"/>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Width="95" Padding="8,5" IsCancel="True" Content="{loc:Loc BtnCancel}" Click="Odustani_Click"/>
+            <Button Width="95" Padding="8,5" Margin="12,0,0,0" IsDefault="True" Content="{loc:Loc BtnConfirm}" Click="Potvrdi_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

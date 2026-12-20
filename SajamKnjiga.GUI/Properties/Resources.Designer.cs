@@ -774,6 +774,15 @@ namespace SajamKnjiga.GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Da li ste sigurni da želite da uklonite autora?.
+        /// </summary>
+        internal static string MsgConfirmRemoveAuthor {
+            get {
+                return ResourceManager.GetString("MsgConfirmRemoveAuthor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Referencijalna zavisnost.
         /// </summary>
         internal static string MsgDependencyTitle {
@@ -1049,6 +1058,15 @@ namespace SajamKnjiga.GUI.Properties {
         internal static string RefVisitorPurchases {
             get {
                 return ResourceManager.GetString("RefVisitorPurchases", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ukloni autora.
+        /// </summary>
+        internal static string RemoveAuthorTitle {
+            get {
+                return ResourceManager.GetString("RemoveAuthorTitle", resourceCulture);
             }
         }
         

@@ -472,4 +472,7 @@ Team members: Marko Nikolić and Nikola Marčeta.</value>
 	<data name="MsgNoAddresses" xml:space="preserve"><value>No addresses found. Please add an address first.</value></data>
 	<data name="MsgAddressNotFound" xml:space="preserve"><value>Selected address was not found.</value></data>
 	<data name="MsgAutoSaveInfo" xml:space="preserve"><value>Data is saved automatically after every change.</value></data>
+
+	<data name="RemoveAuthorTitle" xml:space="preserve"><value>Remove Author</value></data>
+	<data name="MsgConfirmRemoveAuthor" xml:space="preserve"><value>Are you sure you want to remove the author?</value></data>
 </root>

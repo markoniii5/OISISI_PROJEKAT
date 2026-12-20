@@ -344,4 +344,7 @@ Verzija 1.0
 	<data name="MsgNoAddresses" xml:space="preserve"><value>Nema unijetih adresa. Prvo dodaj adresu.</value></data>
 	<data name="MsgAddressNotFound" xml:space="preserve"><value>Izabrana adresa nije pronađena.</value></data>
 	<data name="MsgAutoSaveInfo" xml:space="preserve"><value>Podaci se automatski čuvaju nakon svake izmjene.</value></data>
+
+	<data name="RemoveAuthorTitle" xml:space="preserve"><value>Ukloni autora</value></data>
+	<data name="MsgConfirmRemoveAuthor" xml:space="preserve"><value>Da li ste sigurni da želite da uklonite autora?</value></data>
 </root>
