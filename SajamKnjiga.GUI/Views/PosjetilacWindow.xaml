@@ -15,7 +15,6 @@
         </Grid.RowDefinitions>
 
         <TabControl x:Name="PosjetilacTabControl" Grid.Row="0">
-            <!-- Tab 1: Informacije (defaultni) -->
             <TabItem Header="Informacije">
                 <Grid Margin="12">
                     <Grid.RowDefinitions>
@@ -50,19 +49,12 @@
                                 SelectedDate="{Binding PosjetilacDto.DatumRodjenja, UpdateSourceTrigger=PropertyChanged}"/>
 
                     <Label Grid.Row="3" Content="Adresa:"/>
-                    <StackPanel Grid.Row="3" Grid.Column="1"
-                                Orientation="Horizontal" Margin="0,3">
-                        <ComboBox x:Name="AdresaComboBox"
-                                  Width="280"
-                                  ItemsSource="{Binding Adrese}"
-                                  SelectedValuePath="Id"
-                                  SelectedValue="{Binding PosjetilacDto.AdresaId, UpdateSourceTrigger=PropertyChanged}"
-                                  SelectionChanged="Adresa_SelectionChanged"/>
-                        <Button Content="Dodaj adresu"
-                                Margin="6,0,0,0"
-                                Padding="8,2"
-                                Click="DodajAdresu_Click"/>
-                    </StackPanel>
+                    <TextBox x:Name="AdresaTextBox"
+                             Grid.Row="3"
+                             Grid.Column="1"
+                             Margin="0,3"
+                             ToolTip="Unos: Ulica i broj, Grad, Država"
+                             Text="{Binding PosjetilacDto.AdresaTekst, UpdateSourceTrigger=PropertyChanged}"/>
 
                     <Label Grid.Row="4" Content="Kontakt telefon:"/>
                     <TextBox Grid.Row="4" Grid.Column="1" Margin="0,3"
@@ -91,7 +83,6 @@
                 </Grid>
             </TabItem>
 
-            <!-- Tab 2: Kupljene -->
             <TabItem Header="Kupljene">
                 <Grid Margin="12">
                     <DataGrid x:Name="KupljeneGrid"
@@ -101,7 +92,6 @@
                 </Grid>
             </TabItem>
 
-            <!-- Tab 3: Želje -->
             <TabItem Header="Želje">
                 <Grid Margin="12">
                     <Grid.RowDefinitions>

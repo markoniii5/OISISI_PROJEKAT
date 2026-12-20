@@ -166,9 +166,7 @@ namespace SajamKnjiga.GUI
                 };
 
                 if (dialog.ShowDialog() == true)
-                {
                     _autorController.Add(dialog.AutorDto.ToAutor());
-                }
             }
             else if (aktivanTab.Equals("Knjige", StringComparison.OrdinalIgnoreCase))
             {
@@ -179,25 +177,13 @@ namespace SajamKnjiga.GUI
                 };
 
                 if (dialog.ShowDialog() == true)
-                {
                     _knjigaController.Add(dialog.KnjigaDto.ToKnjiga());
-                }
             }
             else if (aktivanTab.Equals("Posjetioci", StringComparison.OrdinalIgnoreCase))
             {
-                var adrese = _posjetilacController.GetAllAdrese();
-
-                if (adrese.Count == 0)
-                {
-                    MessageBox.Show(
-                        Loc("MsgNoAddresses"),
-                        Loc("MsgInfoTitle"),
-                        MessageBoxButton.OK,
-                        MessageBoxImage.Information);
-                    return;
-                }
-
-                var dialog = new PosjetilacWindow(_posjetilacController, adrese)
+                var dialog = new PosjetilacWindow(
+                    _posjetilacController,
+                    _posjetilacController.GetAllAdrese())
                 {
                     Owner = this,
                     WindowStartupLocation = WindowStartupLocation.CenterOwner
@@ -205,7 +191,8 @@ namespace SajamKnjiga.GUI
 
                 if (dialog.ShowDialog() == true)
                 {
-                    Adresa? adresa = adrese.Find(a => a.Id == dialog.PosjetilacDto.AdresaId);
+                    Adresa? adresa = _posjetilacController.GetAllAdrese()
+                        .Find(a => a.Id == dialog.PosjetilacDto.AdresaId);
 
                     if (adresa == null)
                     {
@@ -217,10 +204,14 @@ namespace SajamKnjiga.GUI
                         return;
                     }
 
-                    _posjetilacController.Add(dialog.PosjetilacDto.ToPosjetilac(adresa));
+                    _posjetilacController.Add(
+                        dialog.PosjetilacDto.ToPosjetilac(adresa));
                 }
             }
+
         }
+
+
 
         private void Izmjeni_Click(object sender, RoutedEventArgs e)
         {
@@ -282,8 +273,8 @@ namespace SajamKnjiga.GUI
 
                 if (dialog.ShowDialog() == true)
                 {
-                    Adresa? adresa = adrese.Find(a => a.Id == dialog.PosjetilacDto.AdresaId);
-
+                    Adresa? adresa = _posjetilacController.GetAllAdrese()
+                                           .Find(a => a.Id == dialog.PosjetilacDto.AdresaId);
                     if (adresa == null)
                     {
                         MessageBox.Show(Loc("MsgAddressNotFound"), Loc("MsgErrorTitle"),
