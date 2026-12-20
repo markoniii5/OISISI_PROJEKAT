@@ -42,13 +42,20 @@
                     SelectedDate="{Binding PosjetilacDto.DatumRodjenja, UpdateSourceTrigger=PropertyChanged}"/>
 
         <Label Grid.Row="3" Content="Adresa:"/>
-        <ComboBox x:Name="AdresaComboBox"
-                  Grid.Row="3" Grid.Column="1" Margin="0,3"
-                  ItemsSource="{Binding Adrese}"
-                  SelectedValuePath="Id"
-                  SelectedValue="{Binding PosjetilacDto.AdresaId, UpdateSourceTrigger=PropertyChanged}"
-                  SelectionChanged="Adresa_SelectionChanged"/>
-
+        <StackPanel Grid.Row="3" Grid.Column="1"
+            Orientation="Horizontal" Margin="0,3">
+            <ComboBox x:Name="AdresaComboBox"
+              Width="280"
+              ItemsSource="{Binding Adrese}"
+              SelectedValuePath="Id"
+              SelectedValue="{Binding PosjetilacDto.AdresaId, UpdateSourceTrigger=PropertyChanged}"
+              SelectionChanged="Adresa_SelectionChanged"/>
+            <Button Content="Dodaj adresu"
+            Margin="6,0,0,0"
+            Padding="8,2"
+            Click="DodajAdresu_Click"/>
+        </StackPanel>
+        
         <Label Grid.Row="4" Content="Kontakt telefon:"/>
         <TextBox Grid.Row="4" Grid.Column="1" Margin="0,3"
                  Text="{Binding PosjetilacDto.KontaktTelefon, UpdateSourceTrigger=PropertyChanged}"/>
