@@ -475,4 +475,12 @@ Team members: Marko Nikolić and Nikola Marčeta.</value>
 
 	<data name="RemoveAuthorTitle" xml:space="preserve"><value>Remove Author</value></data>
 	<data name="MsgConfirmRemoveAuthor" xml:space="preserve"><value>Are you sure you want to remove the author?</value></data>
+
+	<data name="TabPublishers" xml:space="preserve"><value>Publishers</value></data>
+	<data name="BtnPublisherBooks" xml:space="preserve"><value>Publisher Books</value></data>
+	<data name="PublisherBooksTitle" xml:space="preserve"><value>Publisher Books — {0}</value></data>
+	<data name="MsgSelectPublisherFirst" xml:space="preserve"><value>Select a publisher from the table.</value></data>
+	<data name="ColCode" xml:space="preserve"><value>Code</value></data>
+	<data name="ColName" xml:space="preserve"><value>Name</value></data>
+	<data name="ColChiefEditor" xml:space="preserve"><value>Chief Editor</value></data>
 </root>

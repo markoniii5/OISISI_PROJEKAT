@@ -14,6 +14,9 @@
     <Compile Update="Views\KnjigaWindow.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Update="Views\KnjigeIzdavacaWindow.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Update="Views\KupovinaKnjige.xaml.cs">
       <SubType>Code</SubType>
     </Compile>

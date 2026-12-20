@@ -347,4 +347,12 @@ Verzija 1.0
 
 	<data name="RemoveAuthorTitle" xml:space="preserve"><value>Ukloni autora</value></data>
 	<data name="MsgConfirmRemoveAuthor" xml:space="preserve"><value>Da li ste sigurni da želite da uklonite autora?</value></data>
+
+	<data name="TabPublishers" xml:space="preserve"><value>Izdavači</value></data>
+	<data name="BtnPublisherBooks" xml:space="preserve"><value>Knjige izdavača</value></data>
+	<data name="PublisherBooksTitle" xml:space="preserve"><value>Knjige izdavača — {0}</value></data>
+	<data name="MsgSelectPublisherFirst" xml:space="preserve"><value>Izaberite izdavača iz tabele.</value></data>
+	<data name="ColCode" xml:space="preserve"><value>Šifra</value></data>
+	<data name="ColName" xml:space="preserve"><value>Naziv</value></data>
+	<data name="ColChiefEditor" xml:space="preserve"><value>Šef izdavača</value></data>
 </root>

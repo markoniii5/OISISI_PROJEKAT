@@ -59,6 +59,10 @@ namespace SajamKnjiga.GUI
         private const string ENG = "en-US";
         private readonly App _app;
         private static string Loc(string key) => TranslationSource.Instance[key];
+        public ObservableCollection<IzdavacDTO> Izdavaci { get; set; }
+        public IzdavacDTO? SelectedIzdavac { get; set; }
+
+        private readonly IzdavacController _izdavacController;
         public MainWindow()
         {
             InitializeComponent();
@@ -85,15 +89,18 @@ namespace SajamKnjiga.GUI
             Autori = new ObservableCollection<AutorDTO>();
             Knjige = new ObservableCollection<KnjigaDTO>();
             Posjetioci = new ObservableCollection<PosjetilacDTO>();
-
+            Izdavaci = new ObservableCollection<IzdavacDTO>();
+            
+            
             _autorController = new AutorController();
             _knjigaController = new KnjigaController();
             _posjetilacController = new PosjetilacController();
+            _izdavacController = new IzdavacController();
 
             _autorController.Subscribe(this);
             _knjigaController.Subscribe(this);
             _posjetilacController.Subscribe(this);
-
+            _izdavacController.Subscribe(this);
 
             DataContext = this;
             Update();
@@ -122,6 +129,13 @@ namespace SajamKnjiga.GUI
                 dto.AdresaPrikaz = adresa?.ToString() ?? string.Empty;
                 Posjetioci.Add(dto);
             }
+
+            Izdavaci.Clear();
+            var sviAutori = _autorController.SearchAutori(string.Empty).ToList();
+            foreach (var izdavac in _izdavacController.GetAllIzdavaci())
+            {
+                Izdavaci.Add(new IzdavacDTO(izdavac, sviAutori));
+            }
         }
 
         private string NazivAktivnogTaba()
@@ -134,6 +148,7 @@ namespace SajamKnjiga.GUI
                 0 => "Posjetioci",
                 1 => "Autori",
                 2 => "Knjige",
+                3 => "Izdavaci",
                 _ => string.Empty
             };
         }
@@ -429,6 +444,7 @@ namespace SajamKnjiga.GUI
                 0 => TranslationSource.Instance["TabVisitors"],
                 1 => TranslationSource.Instance["TabAuthors"],
                 2 => TranslationSource.Instance["TabBooks"],
+                3 => TranslationSource.Instance["TabPublishers"],
                 _ => string.Empty
             };
         }
@@ -713,6 +729,31 @@ namespace SajamKnjiga.GUI
 
                 Update();
             }
+        }
+
+        private void KnjigeIzdavaca_Click(object sender, RoutedEventArgs e)
+        {
+            if (SelectedIzdavac == null)
+            {
+                MessageBox.Show(
+                    this,
+                    TranslationSource.Instance["MsgSelectPublisherFirst"],
+                    TranslationSource.Instance["MsgWarningTitle"],
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                return;
+            }
+
+            var sveKnjige = _knjigaController.SearchKnjige(string.Empty);
+            var knjigeIzdavaca = _izdavacController.GetKnjigeIzdavaca(SelectedIzdavac.Model, sveKnjige);
+
+            var dialog = new KnjigeIzdavacaWindow(SelectedIzdavac.Naziv, knjigeIzdavaca)
+            {
+                Owner = this,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+
+            dialog.ShowDialog();
         }
     }
 
