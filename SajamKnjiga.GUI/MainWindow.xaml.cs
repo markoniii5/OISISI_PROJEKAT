@@ -3,6 +3,7 @@ using SajamKnjiga.Core.DAO;
 using SajamKnjiga.Core.Models;
 using SajamKnjiga.Core.Observer;
 using SajamKnjiga.GUI.DTO;
+using SajamKnjiga.GUI.Localization;
 using SajamKnjiga.GUI.Views;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -54,9 +55,20 @@ namespace SajamKnjiga.GUI
         private bool _knjigaSortAktivno = false;
         private int _autorUkupnoStrana = 1;
         private int _knjigaUkupnoStrana = 1;
+        private const string SRB = "sr-RS";
+        private const string ENG = "en-US";
+        private readonly App _app;
         public MainWindow()
         {
             InitializeComponent();
+
+            _app = (App)Application.Current;
+            _app.ChangeLanguage(SRB);
+            TranslationSource.Instance.PropertyChanged += (_, _) =>
+            {
+                AzurirajStatusBar();
+                OsvjeziPrikaz();
+            };
 
             _statusTimer = new DispatcherTimer
             {
@@ -113,11 +125,16 @@ namespace SajamKnjiga.GUI
 
         private string NazivAktivnogTaba()
         {
-            if (Tabovi.SelectedItem is TabItem tab)
+            if (Tabovi.SelectedItem is TabItem tab && tab.Tag is string tag)
+                return tag;
+
+            return Tabovi.SelectedIndex switch
             {
-                return tab.Header?.ToString() ?? string.Empty;
-            }
-            return string.Empty;
+                0 => "Posjetioci",
+                1 => "Autori",
+                2 => "Knjige",
+                _ => string.Empty
+            };
         }
 
         private void Novi_Click(object sender, RoutedEventArgs e)
@@ -427,16 +444,33 @@ namespace SajamKnjiga.GUI
             {
                 Sacuvaj_Click(sender, e);
             }
+            else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.R)
+            {
+                JezikSrpski_Click(sender, e);
+            }
+            else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.L)
+            {
+                JezikEngleski_Click(sender, e);
+            }
         }
         private void AzurirajSat()
         {
             DatumStatus.Text = DateTime.Now.ToString("dd.MM.yyyy");
             VrijemeStatus.Text = DateTime.Now.ToString("HH:mm:ss");
         }
-
+        private string NazivAktivnogTabaLokalizovan()
+        {
+            return Tabovi.SelectedIndex switch
+            {
+                0 => TranslationSource.Instance["TabVisitors"],
+                1 => TranslationSource.Instance["TabAuthors"],
+                2 => TranslationSource.Instance["TabBooks"],
+                _ => string.Empty
+            };
+        }
         private void AzurirajStatusBar()
         {
-            AktivniTabStatus.Text = NazivAktivnogTaba();
+            AktivniTabStatus.Text = NazivAktivnogTabaLokalizovan();
             AzurirajSat();
         }
 
@@ -596,25 +630,26 @@ namespace SajamKnjiga.GUI
                 Knjige.Add(new KnjigaDTO(k));
 
             // Dugmad i tekst za aktivni tab
+            string format = TranslationSource.Instance["PageFormat"];
             string aktivanTab = NazivAktivnogTaba();
 
             if (aktivanTab.Equals("Knjige", StringComparison.OrdinalIgnoreCase))
             {
-                TxtStranica.Text = $"Stranica {_knjigaStranica} / {_knjigaUkupnoStrana}";
+                TxtStranica.Text = string.Format(format, _knjigaStranica, _knjigaUkupnoStrana);
                 bool mozePaginirati = _knjigaSortAktivno && _knjigaUkupnoStrana > 1;
                 BtnPrethodna.IsEnabled = mozePaginirati && _knjigaStranica > 1;
                 BtnSljedeca.IsEnabled = mozePaginirati && _knjigaStranica < _knjigaUkupnoStrana;
             }
             else if (aktivanTab.Equals("Autori", StringComparison.OrdinalIgnoreCase))
             {
-                TxtStranica.Text = $"Stranica {_autorStranica} / {_autorUkupnoStrana}";
+                TxtStranica.Text = string.Format(format, _autorStranica, _autorUkupnoStrana);
                 bool mozePaginirati = _autorSortAktivno && _autorUkupnoStrana > 1;
                 BtnPrethodna.IsEnabled = mozePaginirati && _autorStranica > 1;
                 BtnSljedeca.IsEnabled = mozePaginirati && _autorStranica < _autorUkupnoStrana;
             }
             else
             {
-                TxtStranica.Text = "Stranica 1 / 1";
+                TxtStranica.Text = string.Format(format, 1, 1);
                 BtnPrethodna.IsEnabled = false;
                 BtnSljedeca.IsEnabled = false;
             }
@@ -639,6 +674,9 @@ namespace SajamKnjiga.GUI
 
             OsvjeziPrikaz();
         }
+
+        private void JezikSrpski_Click(object sender, RoutedEventArgs e) => _app.ChangeLanguage(SRB);
+        private void JezikEngleski_Click(object sender, RoutedEventArgs e) => _app.ChangeLanguage(ENG);
     }
 
 }

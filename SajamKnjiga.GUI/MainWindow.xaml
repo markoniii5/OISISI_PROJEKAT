@@ -4,60 +4,59 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:SajamKnjiga.GUI"
+        xmlns:loc="clr-namespace:SajamKnjiga.GUI.Localization"
         mc:Ignorable="d"
-        Title="Sajam knjiga" WindowStartupLocation = "CenterScreen" KeyDown="Window_KeyDown">
+        Title="{loc:Loc AppTitle}"
+        WindowStartupLocation="CenterScreen"
+        KeyDown="Window_KeyDown">
     <DockPanel>
         <Menu x:Name="GlavniMeni" DockPanel.Dock="Top">
-            <MenuItem Header="_File">
-                <MenuItem Header="_New" InputGestureText="Ctrl+N" Click="Novi_Click"/>
-                <MenuItem Header="_Save" InputGestureText="Ctrl+S" Click="Sacuvaj_Click"/>
-                <MenuItem Header="_Open">
-                    <MenuItem Header="_Visitors" Click="OtvoriPosjetioce_Click"/>
-                    <MenuItem Header="_Authors" Click="OtvoriAutore_Click"/>
-                    <MenuItem Header="_Books" Click="OtvoriKnjige_Click"/>
-                </MenuItem>
+            <MenuItem Header="{loc:Loc MenuFile}">
+                <MenuItem Header="{loc:Loc New}" Click="Novi_Click" InputGestureText="Ctrl+N"/>
+                <MenuItem Header="{loc:Loc Save}" Click="Sacuvaj_Click" InputGestureText="Ctrl+S"/>
                 <Separator/>
-                <MenuItem Header="E_xit" InputGestureText="Alt+F4" Click="Zatvori_Click"/>
+                <MenuItem Header="{loc:Loc Close}" Click="Zatvori_Click"/>
             </MenuItem>
-
-            <MenuItem Header="_Edit">
-                <MenuItem Header="Edit selected" InputGestureText="Ctrl+E" Click="Izmjeni_Click"/>
-                <MenuItem Header="Delete selected" InputGestureText="Delete" Click="Obrisi_Click"/>
+            <MenuItem Header="{loc:Loc MenuEdit}">
+                <MenuItem Header="{loc:Loc Edit}" Click="Izmjeni_Click" InputGestureText="Ctrl+E"/>
+                <MenuItem Header="{loc:Loc Delete}" Click="Obrisi_Click" InputGestureText="Delete"/>
             </MenuItem>
-
-            <MenuItem Header="_Help">
-                <MenuItem Header="_About" Click="OProgramu_Click"/>
+            <MenuItem Header="{loc:Loc MenuView}">
+                <MenuItem Header="{loc:Loc TabVisitors}" Click="OtvoriPosjetioce_Click"/>
+                <MenuItem Header="{loc:Loc TabAuthors}" Click="OtvoriAutore_Click"/>
+                <MenuItem Header="{loc:Loc TabBooks}" Click="OtvoriKnjige_Click"/>
             </MenuItem>
+            <MenuItem Header="{loc:Loc MenuLanguage}">
+                <MenuItem Header="{loc:Loc LangSerbian}" Click="JezikSrpski_Click" InputGestureText="Ctrl+R"/>
+                <MenuItem Header="{loc:Loc LangEnglish}" Click="JezikEngleski_Click" InputGestureText="Ctrl+L"/>
+            </MenuItem>
+            <MenuItem Header="{loc:Loc About}" Click="OProgramu_Click"/>
         </Menu>
 
         <DockPanel DockPanel.Dock="Top">
             <ToolBar DockPanel.Dock="Right" ToolBarTray.IsLocked="True">
-                <TextBox x:Name="PoljePretrage" Width="200" ToolTip="Unesite kriterijum pretrage"/>
-
-                <Button Click="Pretrazi_Click" ToolTip="Pretrazi (Ctrl+F)">
+                <TextBox x:Name="PoljePretrage" Width="200" ToolTip="{loc:Loc SearchTooltip}"/>
+                <Button Click="Pretrazi_Click" ToolTip="{loc:Loc SearchBtnTooltip}">
                     <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="16" Text="&#xE721;" />
                 </Button>
             </ToolBar>
 
             <ToolBar x:Name="ToolBar" ToolBarTray.IsLocked="True">
-                <Button Click="Novi_Click" ToolTip="Novi (Ctrl+N)">
+                <Button Click="Novi_Click" ToolTip="{loc:Loc NewTooltip}">
                     <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="16" Text="&#xE710;" />
                 </Button>
-
-                <Button Click="Izmjeni_Click" ToolTip="Izmjeni (Ctrl+E)">
+                <Button Click="Izmjeni_Click" ToolTip="{loc:Loc EditTooltip}">
                     <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="16" Text="&#xE70F;" />
                 </Button>
-
-                <Button Click="Obrisi_Click" ToolTip="Obrisi (Delete)">
+                <Button Click="Obrisi_Click" ToolTip="{loc:Loc DeleteTooltip}">
                     <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="16" Text="&#xE74D;" />
                 </Button>
             </ToolBar>
         </DockPanel>
 
-
         <StatusBar x:Name="StatusBar" DockPanel.Dock="Bottom">
             <StatusBarItem>
-                <TextBlock Text="Sajam knjiga"/>
+                <TextBlock Text="{loc:Loc AppTitle}"/>
             </StatusBarItem>
             <Separator/>
             <StatusBarItem>
@@ -74,72 +73,65 @@
         </StatusBar>
 
         <StackPanel DockPanel.Dock="Bottom"
-            Orientation="Horizontal"
-            HorizontalAlignment="Center"
-            Margin="0,6,0,6">
-            <Button x:Name="BtnPrethodna" Content="Prethodna" Width="90" Click="PrethodnaStrana_Click" />
-            <TextBlock x:Name="TxtStranica" VerticalAlignment="Center" Margin="12,0" Text="Stranica 1 / 1" />
-            <Button x:Name="BtnSljedeca" Content="Sljedeća" Width="90" Click="SljedecaStrana_Click" />
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Margin="0,6,0,6">
+            <Button x:Name="BtnPrethodna" Content="{loc:Loc PrevPage}" Width="90" Click="PrethodnaStrana_Click" />
+            <TextBlock x:Name="TxtStranica" VerticalAlignment="Center" Margin="12,0" />
+            <Button x:Name="BtnSljedeca" Content="{loc:Loc NextPage}" Width="90" Click="SljedecaStrana_Click" />
         </StackPanel>
-        
+
         <TabControl x:Name="Tabovi" SelectionChanged="Tabovi_SelectionChanged">
-            <TabItem Header="Posjetioci">
+            <TabItem Tag="Posjetioci" Header="{loc:Loc TabVisitors}">
                 <DataGrid x:Name="TabelaPosjetilaca"
-              AutoGenerateColumns="False"
-              IsReadOnly="True"
-              SelectionMode="Single"
-              CanUserAddRows="False"
-              ItemsSource="{Binding Posjetioci}"
-              SelectedItem="{Binding SelectedPosjetilac}">
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          SelectionMode="Single"
+                          CanUserAddRows="False"
+                          ItemsSource="{Binding Posjetioci}"
+                          SelectedItem="{Binding SelectedPosjetilac}">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="Broj članske karte"
-                                Binding="{Binding BrojClanskeKarte}"
-                                Width="150"/>
-                        <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*"/>
-                        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*"/>
-                        <DataGridTextColumn Header="Adresa" Binding="{Binding AdresaPrikaz}" Width="2*"/>
-                        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="100"/>
+                        <DataGridTextColumn Header="{loc:Loc ColMembershipCard}" Binding="{Binding BrojClanskeKarte}" Width="150"/>
+                        <DataGridTextColumn Header="{loc:Loc ColFirstName}" Binding="{Binding Ime}" Width="*"/>
+                        <DataGridTextColumn Header="{loc:Loc ColLastName}" Binding="{Binding Prezime}" Width="*"/>
+                        <DataGridTextColumn Header="{loc:Loc ColAddress}" Binding="{Binding AdresaPrikaz}" Width="2*"/>
+                        <DataGridTextColumn Header="{loc:Loc ColStatus}" Binding="{Binding Status}" Width="100"/>
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>
-            <TabItem Header="Autori">
+            <TabItem Tag="Autori" Header="{loc:Loc TabAuthors}">
                 <DataGrid x:Name="TabelaAutora"
-          AutoGenerateColumns="False"
-          IsReadOnly="True"
-          SelectionMode="Single"
-          CanUserAddRows="False"
-          Sorting="TabelaAutora_Sorting"
-          ItemsSource="{Binding Autori, UpdateSourceTrigger=PropertyChanged}"
-          SelectedItem="{Binding SelectedAutor, UpdateSourceTrigger=PropertyChanged}">
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          SelectionMode="Single"
+                          CanUserAddRows="False"
+                          Sorting="TabelaAutora_Sorting"
+                          ItemsSource="{Binding Autori, UpdateSourceTrigger=PropertyChanged}"
+                          SelectedItem="{Binding SelectedAutor, UpdateSourceTrigger=PropertyChanged}">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" SortMemberPath="Ime" Width="*" />
-                        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" SortMemberPath="Prezime" Width="*" />
-                        <DataGridTextColumn Header="Broj lične karte" Binding="{Binding BrojLicneKarte}" Width="140" />
-                        <DataGridTextColumn Header="Datum rođenja"
-                              Binding="{Binding DatumRodjenja, StringFormat=dd.MM.yyyy}"
-                              Width="130" />
-                        <DataGridTextColumn Header="E-mail adresa" Binding="{Binding Email}" SortMemberPath="Email" Width="180" />
+                        <DataGridTextColumn Header="{loc:Loc ColFirstName}" Binding="{Binding Ime}" SortMemberPath="Ime" Width="*" />
+                        <DataGridTextColumn Header="{loc:Loc ColLastName}" Binding="{Binding Prezime}" SortMemberPath="Prezime" Width="*" />
+                        <DataGridTextColumn Header="{loc:Loc ColIdCard}" Binding="{Binding BrojLicneKarte}" Width="140" />
+                        <DataGridTextColumn Header="{loc:Loc ColBirthDate}" Binding="{Binding DatumRodjenja, StringFormat=dd.MM.yyyy}" Width="130" />
+                        <DataGridTextColumn Header="{loc:Loc ColEmail}" Binding="{Binding Email}" SortMemberPath="Email" Width="180" />
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>
-            <TabItem Header="Knjige">
+            <TabItem Tag="Knjige" Header="{loc:Loc TabBooks}">
                 <DataGrid x:Name="TabelaKnjiga"
-          AutoGenerateColumns="False"
-          IsReadOnly="True"
-          SelectionMode="Single"
-          CanUserAddRows="False"
-          Sorting="TabelaKnjiga_Sorting"
-          ItemsSource="{Binding Knjige, UpdateSourceTrigger=PropertyChanged}"
-          SelectedItem="{Binding SelectedKnjiga, UpdateSourceTrigger=PropertyChanged}">
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          SelectionMode="Single"
+                          CanUserAddRows="False"
+                          Sorting="TabelaKnjiga_Sorting"
+                          ItemsSource="{Binding Knjige, UpdateSourceTrigger=PropertyChanged}"
+                          SelectedItem="{Binding SelectedKnjiga, UpdateSourceTrigger=PropertyChanged}">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn}" SortMemberPath="Isbn" Width="140" />
-                        <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" SortMemberPath="Naziv" Width="*" />
-                        <DataGridTextColumn Header="Cijena"
-                              Binding="{Binding Cena, StringFormat=0.00}"
-                              SortMemberPath="Cena"
-                              Width="100" />
-                        <DataGridTextColumn Header="Godina izdanja" Binding="{Binding GodinaIzdanja}" SortMemberPath="GodinaIzdanja" Width="120" />
-                        <DataGridTextColumn Header="Žanr" Binding="{Binding Zanr}" SortMemberPath="Zanr" Width="140" />
+                        <DataGridTextColumn Header="{loc:Loc ColIsbn}" Binding="{Binding Isbn}" SortMemberPath="Isbn" Width="140" />
+                        <DataGridTextColumn Header="{loc:Loc ColTitle}" Binding="{Binding Naziv}" SortMemberPath="Naziv" Width="*" />
+                        <DataGridTextColumn Header="{loc:Loc ColPrice}" Binding="{Binding Cena, StringFormat=0.00}" SortMemberPath="Cena" Width="100" />
+                        <DataGridTextColumn Header="{loc:Loc ColYear}" Binding="{Binding GodinaIzdanja}" SortMemberPath="GodinaIzdanja" Width="120" />
+                        <DataGridTextColumn Header="{loc:Loc ColGenre}" Binding="{Binding Zanr}" SortMemberPath="Zanr" Width="140" />
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>
