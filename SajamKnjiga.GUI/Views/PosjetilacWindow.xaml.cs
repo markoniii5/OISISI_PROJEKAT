@@ -4,10 +4,9 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
+using SajamKnjiga.Core.Controllers;
 using SajamKnjiga.Core.Models;
 using SajamKnjiga.GUI.DTO;
-using SajamKnjiga.Core.Controllers;
-
 
 namespace SajamKnjiga.GUI.Views
 {
@@ -15,10 +14,11 @@ namespace SajamKnjiga.GUI.Views
     {
         public PosjetilacDTO PosjetilacDto { get; }
         public ObservableCollection<Adresa> Adrese { get; }
+        public ObservableCollection<Knjiga> ZeljeKnjige { get; } = new();
+        public ObservableCollection<Kupovina> KupljeneKnjige { get; } = new();
         public Array Statusi { get; }
 
         private readonly PosjetilacController _posjetilacController;
-
 
         public PosjetilacWindow(
               PosjetilacController posjetilacController,
@@ -60,16 +60,12 @@ namespace SajamKnjiga.GUI.Views
             ProvjeriValidnost();
         }
 
-        private void PosjetilacDto_PropertyChanged(
-            object? sender,
-            PropertyChangedEventArgs e)
+        private void PosjetilacDto_PropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
             ProvjeriValidnost();
         }
 
-        private void Adresa_SelectionChanged(
-            object sender,
-            SelectionChangedEventArgs e)
+        private void Adresa_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             ProvjeriValidnost();
         }
@@ -126,6 +122,19 @@ namespace SajamKnjiga.GUI.Views
             ProvjeriValidnost();
         }
 
+        private void DodajZelju_Click(object sender, RoutedEventArgs e)
+        {
+            
+        }
+
+        private void ObrisiZelju_Click(object sender, RoutedEventArgs e)
+        {
+            
+        }
+
+        private void KupovinaZelje_Click(object sender, RoutedEventArgs e)
+        {
+            
+        }
     }
 }
-

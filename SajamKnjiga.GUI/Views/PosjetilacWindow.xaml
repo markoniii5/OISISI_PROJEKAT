@@ -3,85 +3,150 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Posjetilac"
         Height="570"
-        Width="540"
+        Width="620"
         WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize"
         Loaded="Window_Loaded">
 
     <Grid Margin="16">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="175"/>
-            <ColumnDefinition Width="*"/>
-        </Grid.ColumnDefinitions>
+        <TabControl x:Name="PosjetilacTabControl" Grid.Row="0">
+            <!-- Tab 1: Informacije (defaultni) -->
+            <TabItem Header="Informacije">
+                <Grid Margin="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
 
-        <Label Grid.Row="0" Content="Ime:"/>
-        <TextBox Grid.Row="0" Grid.Column="1" Margin="0,3"
-                 Text="{Binding PosjetilacDto.Ime, UpdateSourceTrigger=PropertyChanged}"/>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="175"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
 
-        <Label Grid.Row="1" Content="Prezime:"/>
-        <TextBox Grid.Row="1" Grid.Column="1" Margin="0,3"
-                 Text="{Binding PosjetilacDto.Prezime, UpdateSourceTrigger=PropertyChanged}"/>
+                    <Label Grid.Row="0" Content="Ime:"/>
+                    <TextBox Grid.Row="0" Grid.Column="1" Margin="0,3"
+                             Text="{Binding PosjetilacDto.Ime, UpdateSourceTrigger=PropertyChanged}"/>
 
-        <Label Grid.Row="2" Content="Datum rođenja:"/>
-        <DatePicker Grid.Row="2" Grid.Column="1" Margin="0,3"
-                    SelectedDate="{Binding PosjetilacDto.DatumRodjenja, UpdateSourceTrigger=PropertyChanged}"/>
+                    <Label Grid.Row="1" Content="Prezime:"/>
+                    <TextBox Grid.Row="1" Grid.Column="1" Margin="0,3"
+                             Text="{Binding PosjetilacDto.Prezime, UpdateSourceTrigger=PropertyChanged}"/>
 
-        <Label Grid.Row="3" Content="Adresa:"/>
-        <StackPanel Grid.Row="3" Grid.Column="1"
-            Orientation="Horizontal" Margin="0,3">
-            <ComboBox x:Name="AdresaComboBox"
-              Width="280"
-              ItemsSource="{Binding Adrese}"
-              SelectedValuePath="Id"
-              SelectedValue="{Binding PosjetilacDto.AdresaId, UpdateSourceTrigger=PropertyChanged}"
-              SelectionChanged="Adresa_SelectionChanged"/>
-            <Button Content="Dodaj adresu"
-            Margin="6,0,0,0"
-            Padding="8,2"
-            Click="DodajAdresu_Click"/>
-        </StackPanel>
-        
-        <Label Grid.Row="4" Content="Kontakt telefon:"/>
-        <TextBox Grid.Row="4" Grid.Column="1" Margin="0,3"
-                 Text="{Binding PosjetilacDto.KontaktTelefon, UpdateSourceTrigger=PropertyChanged}"/>
+                    <Label Grid.Row="2" Content="Datum rođenja:"/>
+                    <DatePicker Grid.Row="2" Grid.Column="1" Margin="0,3"
+                                SelectedDate="{Binding PosjetilacDto.DatumRodjenja, UpdateSourceTrigger=PropertyChanged}"/>
 
-        <Label Grid.Row="5" Content="E-mejl:"/>
-        <TextBox Grid.Row="5" Grid.Column="1" Margin="0,3"
-                 Text="{Binding PosjetilacDto.Email, UpdateSourceTrigger=PropertyChanged}"/>
+                    <Label Grid.Row="3" Content="Adresa:"/>
+                    <StackPanel Grid.Row="3" Grid.Column="1"
+                                Orientation="Horizontal" Margin="0,3">
+                        <ComboBox x:Name="AdresaComboBox"
+                                  Width="280"
+                                  ItemsSource="{Binding Adrese}"
+                                  SelectedValuePath="Id"
+                                  SelectedValue="{Binding PosjetilacDto.AdresaId, UpdateSourceTrigger=PropertyChanged}"
+                                  SelectionChanged="Adresa_SelectionChanged"/>
+                        <Button Content="Dodaj adresu"
+                                Margin="6,0,0,0"
+                                Padding="8,2"
+                                Click="DodajAdresu_Click"/>
+                    </StackPanel>
 
-        <Label Grid.Row="6" Content="Broj članske karte:"/>
-        <TextBox Grid.Row="6" Grid.Column="1" Margin="0,3"
-                 Text="{Binding PosjetilacDto.BrojClanskeKarte, UpdateSourceTrigger=PropertyChanged}"/>
+                    <Label Grid.Row="4" Content="Kontakt telefon:"/>
+                    <TextBox Grid.Row="4" Grid.Column="1" Margin="0,3"
+                             Text="{Binding PosjetilacDto.KontaktTelefon, UpdateSourceTrigger=PropertyChanged}"/>
 
-        <Label Grid.Row="7" Content="Godina članstva:"/>
-        <TextBox Grid.Row="7" Grid.Column="1" Margin="0,3"
-                 Text="{Binding PosjetilacDto.TrenutnaGodinaClanstva, UpdateSourceTrigger=PropertyChanged}"/>
+                    <Label Grid.Row="5" Content="E-mejl:"/>
+                    <TextBox Grid.Row="5" Grid.Column="1" Margin="0,3"
+                             Text="{Binding PosjetilacDto.Email, UpdateSourceTrigger=PropertyChanged}"/>
 
-        <Label Grid.Row="8" Content="Status:"/>
-        <ComboBox Grid.Row="8" Grid.Column="1" Margin="0,3"
-                  ItemsSource="{Binding Statusi}"
-                  SelectedItem="{Binding PosjetilacDto.Status, UpdateSourceTrigger=PropertyChanged}"/>
+                    <Label Grid.Row="6" Content="Broj članske karte:"/>
+                    <TextBox Grid.Row="6" Grid.Column="1" Margin="0,3"
+                             Text="{Binding PosjetilacDto.BrojClanskeKarte, UpdateSourceTrigger=PropertyChanged}"/>
 
-        <Label Grid.Row="9" Content="Prosječna ocjena:"/>
-        <TextBox Grid.Row="9" Grid.Column="1" Margin="0,3"
-                 Text="{Binding PosjetilacDto.ProsecnaOcenaRecenzija, UpdateSourceTrigger=PropertyChanged}"/>
+                    <Label Grid.Row="7" Content="Godina članstva:"/>
+                    <TextBox Grid.Row="7" Grid.Column="1" Margin="0,3"
+                             Text="{Binding PosjetilacDto.TrenutnaGodinaClanstva, UpdateSourceTrigger=PropertyChanged}"/>
 
-        <StackPanel Grid.Row="11" Grid.ColumnSpan="2"
+                    <Label Grid.Row="8" Content="Status:"/>
+                    <ComboBox Grid.Row="8" Grid.Column="1" Margin="0,3"
+                              ItemsSource="{Binding Statusi}"
+                              SelectedItem="{Binding PosjetilacDto.Status, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <Label Grid.Row="9" Content="Prosječna ocjena:"/>
+                    <TextBox Grid.Row="9" Grid.Column="1" Margin="0,3"
+                             Text="{Binding PosjetilacDto.ProsecnaOcenaRecenzija, UpdateSourceTrigger=PropertyChanged}"/>
+                </Grid>
+            </TabItem>
+
+            <!-- Tab 2: Kupljene -->
+            <TabItem Header="Kupljene">
+                <Grid Margin="12">
+                    <DataGrid x:Name="KupljeneGrid"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              ItemsSource="{Binding KupljeneKnjige}"/>
+                </Grid>
+            </TabItem>
+
+            <!-- Tab 3: Želje -->
+            <TabItem Header="Želje">
+                <Grid Margin="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0"
+                                Orientation="Horizontal"
+                                Margin="0,0,0,10">
+                        <Button x:Name="DodajZeljuDugme"
+                                Content="Dodaj"
+                                Width="85"
+                                Margin="0,0,8,0"
+                                Click="DodajZelju_Click"/>
+                        <Button x:Name="ObrisiZeljuDugme"
+                                Content="Obriši"
+                                Width="85"
+                                Margin="0,0,8,0"
+                                Click="ObrisiZelju_Click"/>
+                        <Button x:Name="KupovinaZeljeDugme"
+                                Content="Kupovina"
+                                Width="95"
+                                Click="KupovinaZelje_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="ZeljeGrid"
+                              Grid.Row="1"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              SelectionMode="Single"
+                              ItemsSource="{Binding ZeljeKnjige}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn}" Width="110"/>
+                            <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="*"/>
+                            <DataGridTextColumn Header="Autor" Binding="{Binding Autor}" Width="140"/>
+                            <DataGridTextColumn Header="Izdavač" Binding="{Binding Izdavac}" Width="110"/>
+                            <DataGridTextColumn Header="Cena" Binding="{Binding Cena}" Width="75"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <StackPanel Grid.Row="1"
                     Orientation="Horizontal"
                     HorizontalAlignment="Right"
                     Margin="0,14,0,0">
@@ -95,4 +160,3 @@
         </StackPanel>
     </Grid>
 </Window>
-
