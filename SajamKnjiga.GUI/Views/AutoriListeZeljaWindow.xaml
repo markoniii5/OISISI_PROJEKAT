@@ -1,0 +1,59 @@
+﻿<Window x:Class="SajamKnjiga.GUI.Views.AutoriListeZeljaWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:SajamKnjiga.GUI.Localization"
+        Title="{loc:Loc WishlistAuthorsTitle}"
+        Width="640"
+        Height="420"
+        MinWidth="520"
+        MinHeight="320"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="10"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="12"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" LastChildFill="False">
+            <TextBox x:Name="PoljePretrage"
+                     Width="260"
+                     Padding="6,4"
+                     Text="{Binding TekstPretrage, Mode=TwoWay, UpdateSourceTrigger=Explicit}"
+                     KeyDown="PoljePretrage_KeyDown"/>  
+            <Button Margin="8,0,0,0"
+                    Padding="12,4"
+                    Click="Pretrazi_Click"
+                    Content="{loc:Loc BtnSearch}"/>
+            <Button Margin="6,0,0,0"
+                    Padding="12,4"
+                    Click="Ponisti_Click"
+                    Content="{loc:Loc BtnReset}"/>
+        </DockPanel>
+
+        <DataGrid Grid.Row="2"
+                  ItemsSource="{Binding PrikazaniAutori}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="{loc:Loc ColFirstName}" Binding="{Binding Ime}" Width="*"/>
+                <DataGridTextColumn Header="{loc:Loc ColLastName}" Binding="{Binding Prezime}" Width="*"/>
+                <DataGridTextColumn Header="{loc:Loc ColEmail}" Binding="{Binding Email}" Width="1.4*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Width="95"
+                    Padding="8,5"
+                    IsCancel="True"
+                    Click="Zatvori_Click"
+                    Content="{loc:Loc BtnClose}"/>
+        </StackPanel>
+    </Grid>
+</Window>

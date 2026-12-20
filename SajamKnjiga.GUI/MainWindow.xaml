@@ -51,6 +51,12 @@
                 <Button Click="Obrisi_Click" ToolTip="{loc:Loc DeleteTooltip}">
                     <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="16" Text="&#xE74D;" />
                 </Button>
+                <Separator/>
+                <Button Click="AutoriZelje_Click"
+            Content="{loc:Loc BtnWishlistAuthors}"
+            ToolTip="{loc:Loc BtnWishlistAuthors}"
+            Padding="8,2"
+            VerticalAlignment="Center"/>
             </ToolBar>
         </DockPanel>
 
@@ -97,6 +103,7 @@
                         <DataGridTextColumn Header="{loc:Loc ColAddress}" Binding="{Binding AdresaPrikaz}" Width="2*"/>
                         <DataGridTextColumn Header="{loc:Loc ColStatus}" Binding="{Binding Status}" Width="100"/>
                     </DataGrid.Columns>
+                    
                 </DataGrid>
             </TabItem>
             <TabItem Tag="Autori" Header="{loc:Loc TabAuthors}">

@@ -364,4 +364,59 @@ Team members: Marko Nikolić and Nikola Marčeta.</value>
 	<data name="MsgConfirmDeleteWishlist" xml:space="preserve">
   <value>Are you sure you want to remove this book from the wishlist?</value>
 </data>
+
+	<data name="WishlistAuthorsTitle" xml:space="preserve">
+  <value>Wishlist Authors</value>
+</data>
+	<data name="BtnWishlistAuthors" xml:space="preserve">
+  <value>Wishlist Authors</value>
+</data>
+	<data name="BtnSearch" xml:space="preserve">
+  <value>Search</value>
+</data>
+	<data name="BtnReset" xml:space="preserve">
+  <value>Reset</value>
+</data>
+	<data name="BtnClose" xml:space="preserve">
+  <value>Close</value>
+</data>
+	<data name="ColFirstName" xml:space="preserve">
+  <value>First Name</value>
+</data>
+	<data name="ColLastName" xml:space="preserve">
+  <value>Last Name</value>
+</data>
+	<data name="ColEmail" xml:space="preserve">
+  <value>Email</value>
+</data>
+	<data name="MsgSelectVisitorFirst" xml:space="preserve">
+  <value>Select a visitor from the table.</value>
+</data>
+	<data name="MsgWarningTitle" xml:space="preserve">
+  <value>Warning</value>
+</data>
+	<data name="PurchaseDialogTitle" xml:space="preserve">
+  <value>Book Purchase</value>
+</data>
+	<data name="FieldIsbn" xml:space="preserve">
+  <value>ISBN *</value>
+</data>
+	<data name="FieldBookTitle" xml:space="preserve">
+  <value>Title *</value>
+</data>
+	<data name="FieldRating" xml:space="preserve">
+  <value>Rating *</value>
+</data>
+	<data name="FieldPurchaseDate" xml:space="preserve">
+  <value>Purchase Date *</value>
+</data>
+	<data name="BtnCancel" xml:space="preserve">
+  <value>Cancel</value>
+</data>
+	<data name="BtnConfirm" xml:space="preserve">
+  <value>Confirm</value>
+</data>
+	<data name="MsgSelectBookForPurchase" xml:space="preserve">
+  <value>Select a book from the wishlist to purchase.</value>
+</data>
 </root>

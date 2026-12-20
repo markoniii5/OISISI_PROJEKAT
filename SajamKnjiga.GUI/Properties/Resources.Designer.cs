@@ -115,6 +115,15 @@ namespace SajamKnjiga.GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Zatvori.
+        /// </summary>
+        internal static string BtnClose {
+            get {
+                return ResourceManager.GetString("BtnClose", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Potvrdi.
         /// </summary>
         internal static string BtnConfirm {
@@ -151,6 +160,33 @@ namespace SajamKnjiga.GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Poništi.
+        /// </summary>
+        internal static string BtnReset {
+            get {
+                return ResourceManager.GetString("BtnReset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pretraži.
+        /// </summary>
+        internal static string BtnSearch {
+            get {
+                return ResourceManager.GetString("BtnSearch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Autori želja.
+        /// </summary>
+        internal static string BtnWishlistAuthors {
+            get {
+                return ResourceManager.GetString("BtnWishlistAuthors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Zatvori.
         /// </summary>
         internal static string Close {
@@ -178,7 +214,7 @@ namespace SajamKnjiga.GUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to E-mail adresa.
+        ///   Looks up a localized string similar to E-mail.
         /// </summary>
         internal static string ColEmail {
             get {
@@ -630,6 +666,15 @@ namespace SajamKnjiga.GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Izaberite posjetioca iz tabele..
+        /// </summary>
+        internal static string MsgSelectVisitorFirst {
+            get {
+                return ResourceManager.GetString("MsgSelectVisitorFirst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Upozorenje.
         /// </summary>
         internal static string MsgWarning {
@@ -869,6 +914,15 @@ namespace SajamKnjiga.GUI.Properties {
         internal static string TabWishlist {
             get {
                 return ResourceManager.GetString("TabWishlist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Autori sa liste želja.
+        /// </summary>
+        internal static string WishlistAuthorsTitle {
+            get {
+                return ResourceManager.GetString("WishlistAuthorsTitle", resourceCulture);
             }
         }
     }

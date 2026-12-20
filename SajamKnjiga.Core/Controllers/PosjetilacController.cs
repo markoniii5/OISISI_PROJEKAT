@@ -11,13 +11,14 @@ namespace SajamKnjiga.Core.Controllers
         private readonly PosjetilacDAO _posjetilacDAO;
         private readonly AdresaDAO _adresaDAO;
         private readonly KupovinaDAO _kupovinaDAO;
-
+        private readonly AutorKnjigaDAO _autorKnjigaDAO;
         private readonly PosjetilacZeljaDAO _zeljeDao = new();
         public PosjetilacController()
         {
             _posjetilacDAO = new PosjetilacDAO();
             _adresaDAO = new AdresaDAO();
             _kupovinaDAO = new KupovinaDAO();
+            _autorKnjigaDAO = new AutorKnjigaDAO();
         }
 
         public List<Posjetilac> GetAllPosjetioci()
@@ -79,6 +80,36 @@ namespace SajamKnjiga.Core.Controllers
         public void OsvjeziZeljeIzFajla()
         {
             _zeljeDao.Reload();
+        }
+
+        public List<Autor> GetAutoriIzListeZelja(
+            int posjetilacId,
+            IEnumerable<Knjiga> sveKnjige,
+            IEnumerable<Autor> sviAutori)
+        {
+            List<Knjiga> zeljeKnjige = GetZeljePosjetioca(posjetilacId, sveKnjige);
+            if (zeljeKnjige.Count == 0)
+                return new List<Autor>();
+
+            HashSet<int> autorIds = new();
+            foreach (Knjiga knjiga in zeljeKnjige)
+            {
+                foreach (int autorId in _autorKnjigaDAO.GetAllAutoreKnjige(knjiga.Id))
+                {
+                    autorIds.Add(autorId);
+                }
+            }
+
+            if (autorIds.Count == 0)
+                return new List<Autor>();
+
+            return sviAutori
+                .Where(a => autorIds.Contains(a.Id))
+                .GroupBy(a => a.Id)
+                .Select(g => g.First())
+                .OrderBy(a => a.Prezime, StringComparer.CurrentCultureIgnoreCase)
+                .ThenBy(a => a.Ime, StringComparer.CurrentCultureIgnoreCase)
+                .ToList();
         }
     }
 }

@@ -683,7 +683,37 @@ namespace SajamKnjiga.GUI
         private void JezikSrpski_Click(object sender, RoutedEventArgs e) => _app.ChangeLanguage(SRB);
         private void JezikEngleski_Click(object sender, RoutedEventArgs e) => _app.ChangeLanguage(ENG);
 
+        private void AutoriZelje_Click(object sender, RoutedEventArgs e)
+        {
+            if (SelectedPosjetilac == null)
+            {
+                MessageBox.Show(
+                    this,
+                    TranslationSource.Instance["MsgSelectVisitorFirst"],
+                    TranslationSource.Instance["MsgWarningTitle"],
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                return;
+            }
 
+            var sveKnjige = _knjigaController.SearchKnjige(string.Empty);
+            var sviAutori = _autorController.SearchAutori(string.Empty);
+
+            var autori = _posjetilacController.GetAutoriIzListeZelja(
+                SelectedPosjetilac.Id,
+                sveKnjige,
+                sviAutori);
+
+            var dialog = new AutoriListeZeljaWindow(
+                $"{SelectedPosjetilac.Ime} {SelectedPosjetilac.Prezime}",
+                autori)
+            {
+                Owner = this,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+
+            dialog.ShowDialog();
+        }
     }
 
 }
