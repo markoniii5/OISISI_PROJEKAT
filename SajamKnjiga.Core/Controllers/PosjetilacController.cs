@@ -2,6 +2,7 @@
 using SajamKnjiga.Core.DAO;
 using SajamKnjiga.Core.Models;
 using SajamKnjiga.Core.Observer;
+using System.Linq;
 
 namespace SajamKnjiga.Core.Controllers
 {
@@ -11,6 +12,7 @@ namespace SajamKnjiga.Core.Controllers
         private readonly AdresaDAO _adresaDAO;
         private readonly KupovinaDAO _kupovinaDAO;
 
+        private readonly PosjetilacZeljaDAO _zeljeDao = new();
         public PosjetilacController()
         {
             _posjetilacDAO = new PosjetilacDAO();
@@ -56,6 +58,27 @@ namespace SajamKnjiga.Core.Controllers
         public void Subscribe(IObserver observer)
         {
             _posjetilacDAO.PosjetilacSubject.Subscribe(observer);
+        }
+
+        public List<Knjiga> GetZeljePosjetioca(int posjetilacId, IEnumerable<Knjiga> sveKnjige)
+        {
+            var ids = _zeljeDao.GetKnjigaIdsByPosjetilac(posjetilacId).ToHashSet();
+            return sveKnjige.Where(k => ids.Contains(k.Id)).ToList();
+        }
+
+        public bool DodajKnjiguUListuZelja(int posjetilacId, int knjigaId)
+        {
+            return _zeljeDao.AddZelja(posjetilacId, knjigaId);
+        }
+
+        public bool UkloniKnjiguIzListeZelja(int posjetilacId, int knjigaId)
+        {
+            return _zeljeDao.RemoveZelja(posjetilacId, knjigaId);
+        }
+
+        public void OsvjeziZeljeIzFajla()
+        {
+            _zeljeDao.Reload();
         }
     }
 }

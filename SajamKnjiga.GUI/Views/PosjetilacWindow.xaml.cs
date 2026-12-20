@@ -7,6 +7,7 @@ using System.Windows.Controls;
 using SajamKnjiga.Core.Controllers;
 using SajamKnjiga.Core.Models;
 using SajamKnjiga.GUI.DTO;
+using System.IO;
 
 namespace SajamKnjiga.GUI.Views
 {
@@ -19,15 +20,18 @@ namespace SajamKnjiga.GUI.Views
         public Array Statusi { get; }
 
         private readonly PosjetilacController _posjetilacController;
-
+        private readonly Posjetilac? _posjetilacObj;
+        private readonly IEnumerable<Knjiga>? _sveKnjige;
         public PosjetilacWindow(
               PosjetilacController posjetilacController,
               IEnumerable<Adresa> adrese,
-              PosjetilacDTO? postojeciPosjetilac = null)
+              PosjetilacDTO? postojeciPosjetilac = null,
+              IEnumerable<Knjiga>? sveKnjige = null)
         {
             InitializeComponent();
 
             _posjetilacController = posjetilacController;
+            _sveKnjige = sveKnjige;
             Adrese = new ObservableCollection<Adresa>(adrese);
             Statusi = Enum.GetValues(typeof(StatusPosjetioca));
             PosjetilacDto = postojeciPosjetilac == null
@@ -58,6 +62,9 @@ namespace SajamKnjiga.GUI.Views
             PosjetilacDto.PropertyChanged += PosjetilacDto_PropertyChanged;
 
             ProvjeriValidnost();
+
+            if (postojeciPosjetilac != null && _sveKnjige != null)
+                UcitajZelje(_sveKnjige);
         }
 
         private void PosjetilacDto_PropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -122,6 +129,17 @@ namespace SajamKnjiga.GUI.Views
             ProvjeriValidnost();
         }
 
+        private void UcitajZelje(IEnumerable<Knjiga> sveKnjige)
+        {
+            ZeljeKnjige.Clear();
+            if (PosjetilacDto.Id < 0)
+                return;
+
+            foreach (var knjiga in _posjetilacController.GetZeljePosjetioca(PosjetilacDto.Id, sveKnjige))
+            {
+                ZeljeKnjige.Add(knjiga);
+            }
+        }
         private void DodajZelju_Click(object sender, RoutedEventArgs e)
         {
             
@@ -129,12 +147,38 @@ namespace SajamKnjiga.GUI.Views
 
         private void ObrisiZelju_Click(object sender, RoutedEventArgs e)
         {
-            
+            if (ZeljeGrid.SelectedItem is not Knjiga izabranaKnjiga)
+            {
+                MessageBox.Show(
+                    this,
+                    "Izaberite knjigu iz liste želja za uklanjanje.",
+                    "Upozorenje",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                return;
+            }
+
+            MessageBoxResult potvrda = MessageBox.Show(
+                this,
+                "Da li ste sigurni da želite da uklonite knjigu iz liste želja?",
+                "Uklanjanje knjige",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question,
+                MessageBoxResult.No);
+
+            if (potvrda != MessageBoxResult.Yes)
+                return;
+
+            _posjetilacController.UkloniKnjiguIzListeZelja(PosjetilacDto.Id, izabranaKnjiga.Id);
+            ZeljeKnjige.Remove(izabranaKnjiga);
+            _posjetilacObj?.Zelje.RemoveAll(k => k.Id == izabranaKnjiga.Id);
         }
 
         private void KupovinaZelje_Click(object sender, RoutedEventArgs e)
         {
             
         }
+
+
     }
 }

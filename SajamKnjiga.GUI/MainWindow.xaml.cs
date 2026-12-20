@@ -236,6 +236,7 @@ namespace SajamKnjiga.GUI
             }
             else if (aktivanTab.Equals("Knjige", StringComparison.OrdinalIgnoreCase))
             {
+
                 if (SelectedKnjiga == null)
                 {
                     MessageBox.Show("Izaberi knjigu iz tabele za izmjenu.", "Obavještenje",
@@ -267,9 +268,13 @@ namespace SajamKnjiga.GUI
                 }
 
                 var adrese = _posjetilacController.GetAllAdrese();
+                var sveKnjige = _knjigaController.SearchKnjige(string.Empty);
 
-                var dialog = new PosjetilacWindow(_posjetilacController, adrese, SelectedPosjetilac)
-
+                var dialog = new PosjetilacWindow(
+                    _posjetilacController,
+                    adrese,
+                    SelectedPosjetilac,
+                    sveKnjige)
                 {
                     Owner = this,
                     WindowStartupLocation = WindowStartupLocation.CenterOwner
