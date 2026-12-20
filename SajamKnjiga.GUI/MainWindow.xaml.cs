@@ -682,6 +682,8 @@ namespace SajamKnjiga.GUI
 
         private void JezikSrpski_Click(object sender, RoutedEventArgs e) => _app.ChangeLanguage(SRB);
         private void JezikEngleski_Click(object sender, RoutedEventArgs e) => _app.ChangeLanguage(ENG);
+
+
     }
 
 }

@@ -309,4 +309,59 @@ Team members: Marko Nikolić and Nikola Marčeta.</value>
 	<data name="LabelCena" xml:space="preserve"><value>Price:</value></data>
 	<data name="LabelGodinaIzdanja" xml:space="preserve"><value>Publication Year:</value></data>
 	<data name="LabelZanr" xml:space="preserve"><value>Genre:</value></data>
+
+	<data name="PurchaseDialogTitle" xml:space="preserve">
+  <value>Book Purchase</value>
+</data>
+	<data name="FieldIsbn" xml:space="preserve">
+  <value>ISBN *</value>
+</data>
+	<data name="FieldBookTitle" xml:space="preserve">
+  <value>Title *</value>
+</data>
+	<data name="FieldRating" xml:space="preserve">
+  <value>Rating *</value>
+</data>
+	<data name="FieldPurchaseDate" xml:space="preserve">
+  <value>Purchase Date *</value>
+</data>
+	<data name="BtnCancel" xml:space="preserve">
+  <value>Cancel</value>
+</data>
+	<data name="BtnConfirm" xml:space="preserve">
+  <value>Confirm</value>
+</data>
+	<data name="BtnAdd" xml:space="preserve">
+  <value>Add</value>
+</data>
+	<data name="BtnDelete" xml:space="preserve">
+  <value>Delete</value>
+</data>
+	<data name="BtnPurchase" xml:space="preserve">
+  <value>Purchase</value>
+</data>
+	<data name="TabWishlist" xml:space="preserve">
+  <value>Wishlist</value>
+</data>
+	<data name="TabPurchased" xml:space="preserve">
+  <value>Purchased</value>
+</data>
+	<data name="TabInfo" xml:space="preserve">
+  <value>Information</value>
+</data>
+	<data name="MsgWarningTitle" xml:space="preserve">
+  <value>Warning</value>
+</data>
+	<data name="MsgSelectBookForPurchase" xml:space="preserve">
+  <value>Select a book from the wishlist to purchase.</value>
+</data>
+	<data name="MsgSelectBookForDelete" xml:space="preserve">
+  <value>Select a book from the wishlist to remove.</value>
+</data>
+	<data name="MsgConfirmDeleteTitle" xml:space="preserve">
+  <value>Remove Book</value>
+</data>
+	<data name="MsgConfirmDeleteWishlist" xml:space="preserve">
+  <value>Are you sure you want to remove this book from the wishlist?</value>
+</data>
 </root>

@@ -1,0 +1,68 @@
+﻿<Window x:Class="SajamKnjiga.GUI.Views.KupovinaKnjigeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:SajamKnjiga.GUI.Localization"
+        Title="{Binding Source={x:Static loc:TranslationSource.Instance}, Path=[PurchaseDialogTitle]}"
+        SizeToContent="WidthAndHeight"
+        MinWidth="380"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="16"/>
+            <ColumnDefinition Width="210"/>
+        </Grid.ColumnDefinitions>
+
+        
+        <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Center"
+                   Text="{Binding Source={x:Static loc:TranslationSource.Instance}, Path=[FieldIsbn]}"/>
+        <TextBox Grid.Row="0" Grid.Column="2" Margin="0,4" Padding="6,4"
+                 IsReadOnly="True" IsTabStop="False"
+                 Background="#CFCFCF"
+                 Text="{Binding Isbn, Mode=OneWay}"/>
+
+        
+        <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center"
+                   Text="{Binding Source={x:Static loc:TranslationSource.Instance}, Path=[FieldBookTitle]}"/>
+        <TextBox Grid.Row="1" Grid.Column="2" Margin="0,4" Padding="6,4"
+                 IsReadOnly="True" IsTabStop="False"
+                 Background="#CFCFCF"
+                 Text="{Binding NazivKnjige, Mode=OneWay}"/>
+
+        
+        <TextBlock Grid.Row="2" Grid.Column="0" VerticalAlignment="Center"
+                   Text="{Binding Source={x:Static loc:TranslationSource.Instance}, Path=[FieldRating]}"/>
+        <TextBox x:Name="OcenaTextBox" Grid.Row="2" Grid.Column="2" Margin="0,4" Padding="6,4"
+                 Text="{Binding OcenaText, UpdateSourceTrigger=PropertyChanged}"/>
+
+       
+        <TextBlock Grid.Row="3" Grid.Column="0" VerticalAlignment="Center"
+                   Text="{Binding Source={x:Static loc:TranslationSource.Instance}, Path=[FieldPurchaseDate]}"/>
+        <DatePicker x:Name="DatumKupovinePicker" Grid.Row="3" Grid.Column="2" Margin="0,4"
+                    SelectedDate="{Binding DatumKupovine, UpdateSourceTrigger=PropertyChanged}"/>
+
+        
+        <StackPanel Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="3"
+                    Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Width="95" Margin="0,0,10,0" Padding="8,5"
+                    IsCancel="True"
+                    Click="Odustani_Click"
+                    Content="{Binding Source={x:Static loc:TranslationSource.Instance}, Path=[BtnCancel]}"/>
+            <Button x:Name="PotvrdiDugme" Width="95" Padding="8,5"
+                    IsDefault="True"
+                    IsEnabled="False"
+                    Click="Potvrdi_Click"
+                    Content="{Binding Source={x:Static loc:TranslationSource.Instance}, Path=[BtnConfirm]}"/>
+        </StackPanel>
+    </Grid>
+</Window>

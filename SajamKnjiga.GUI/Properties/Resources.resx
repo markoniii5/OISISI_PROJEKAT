@@ -181,4 +181,59 @@ Verzija 1.0
 	<data name="LabelCena" xml:space="preserve"><value>Cena:</value></data>
 	<data name="LabelGodinaIzdanja" xml:space="preserve"><value>Godina izdanja:</value></data>
 	<data name="LabelZanr" xml:space="preserve"><value>Žanr:</value></data>
+
+	<data name="PurchaseDialogTitle" xml:space="preserve">
+  <value>Kupovina knjige</value>
+</data>
+	<data name="FieldIsbn" xml:space="preserve">
+  <value>ISBN *</value>
+</data>
+	<data name="FieldBookTitle" xml:space="preserve">
+  <value>Naziv *</value>
+</data>
+	<data name="FieldRating" xml:space="preserve">
+  <value>Ocena *</value>
+</data>
+	<data name="FieldPurchaseDate" xml:space="preserve">
+  <value>Datum kupovine *</value>
+</data>
+	<data name="BtnCancel" xml:space="preserve">
+  <value>Odustani</value>
+</data>
+	<data name="BtnConfirm" xml:space="preserve">
+  <value>Potvrdi</value>
+</data>
+	<data name="BtnAdd" xml:space="preserve">
+  <value>Dodaj</value>
+</data>
+	<data name="BtnDelete" xml:space="preserve">
+  <value>Obriši</value>
+</data>
+	<data name="BtnPurchase" xml:space="preserve">
+  <value>Kupovina</value>
+</data>
+	<data name="TabWishlist" xml:space="preserve">
+  <value>Želje</value>
+</data>
+	<data name="TabPurchased" xml:space="preserve">
+  <value>Kupljene</value>
+</data>
+	<data name="TabInfo" xml:space="preserve">
+  <value>Informacije</value>
+</data>
+	<data name="MsgWarningTitle" xml:space="preserve">
+  <value>Upozorenje</value>
+</data>
+	<data name="MsgSelectBookForPurchase" xml:space="preserve">
+  <value>Izaberite knjigu iz liste želja za kupovinu.</value>
+</data>
+	<data name="MsgSelectBookForDelete" xml:space="preserve">
+  <value>Izaberite knjigu iz liste želja za uklanjanje.</value>
+</data>
+	<data name="MsgConfirmDeleteTitle" xml:space="preserve">
+  <value>Uklanjanje knjige</value>
+</data>
+	<data name="MsgConfirmDeleteWishlist" xml:space="preserve">
+  <value>Da li ste sigurni da želite da uklonite knjigu iz liste želja?</value>
+</data>
 </root>

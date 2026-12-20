@@ -1,13 +1,14 @@
-﻿using System;
+﻿using SajamKnjiga.Core.Controllers;
+using SajamKnjiga.Core.Models;
+using SajamKnjiga.GUI.DTO;
+using SajamKnjiga.GUI.Localization;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
-using SajamKnjiga.Core.Controllers;
-using SajamKnjiga.Core.Models;
-using SajamKnjiga.GUI.DTO;
-using System.IO;
 
 namespace SajamKnjiga.GUI.Views
 {
@@ -176,9 +177,39 @@ namespace SajamKnjiga.GUI.Views
 
         private void KupovinaZelje_Click(object sender, RoutedEventArgs e)
         {
-            
+            if (ZeljeGrid.SelectedItem is not Knjiga izabranaKnjiga)
+            {
+                MessageBox.Show(
+                    this,
+                    TranslationSource.Instance["MsgSelectBookForPurchase"],
+                    TranslationSource.Instance["MsgWarningTitle"],
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                return;
+            }
+
+            var dialog = new KupovinaKnjigeWindow(izabranaKnjiga)
+            {
+                Owner = this,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+
+            if (dialog.ShowDialog() != true)
+                return;
+
+            var novaKupovina = new Kupovina
+            {
+                PosjetilacId = PosjetilacDto.Id,
+                KnjigaId = izabranaKnjiga.Id,
+                Ocjena = dialog.RezultatOcena,
+                DatumKupovine = dialog.RezultatDatumKupovine
+            };
+
+            _posjetilacController.UkloniKnjiguIzListeZelja(PosjetilacDto.Id, izabranaKnjiga.Id);
+            ZeljeKnjige.Remove(izabranaKnjiga);
+            _posjetilacObj?.Zelje.RemoveAll(k => k.Id == izabranaKnjiga.Id);
+
+            KupljeneKnjige.Add(novaKupovina);
         }
-
-
     }
 }
