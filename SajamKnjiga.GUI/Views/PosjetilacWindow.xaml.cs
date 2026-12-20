@@ -6,6 +6,8 @@ using System.Windows;
 using System.Windows.Controls;
 using SajamKnjiga.Core.Models;
 using SajamKnjiga.GUI.DTO;
+using SajamKnjiga.Core.Controllers;
+
 
 namespace SajamKnjiga.GUI.Views
 {
@@ -15,15 +17,19 @@ namespace SajamKnjiga.GUI.Views
         public ObservableCollection<Adresa> Adrese { get; }
         public Array Statusi { get; }
 
+        private readonly PosjetilacController _posjetilacController;
+
+
         public PosjetilacWindow(
-            IEnumerable<Adresa> adrese,
-            PosjetilacDTO? postojeciPosjetilac = null)
+              PosjetilacController posjetilacController,
+              IEnumerable<Adresa> adrese,
+              PosjetilacDTO? postojeciPosjetilac = null)
         {
             InitializeComponent();
 
+            _posjetilacController = posjetilacController;
             Adrese = new ObservableCollection<Adresa>(adrese);
             Statusi = Enum.GetValues(typeof(StatusPosjetioca));
-
             PosjetilacDto = postojeciPosjetilac == null
                 ? new PosjetilacDTO()
                 : new PosjetilacDTO
@@ -99,6 +105,27 @@ namespace SajamKnjiga.GUI.Views
             DialogResult = true;
             Close();
         }
+
+        private void DodajAdresu_Click(object sender, RoutedEventArgs e)
+        {
+            var dialog = new AdresaWindow
+            {
+                Owner = this
+            };
+
+            if (dialog.ShowDialog() != true || dialog.NovaAdresa is null)
+                return;
+
+            Adresa sacuvanaAdresa =
+                _posjetilacController.AddAdresa(dialog.NovaAdresa);
+
+            Adrese.Add(sacuvanaAdresa);
+            AdresaComboBox.SelectedItem = sacuvanaAdresa;
+            PosjetilacDto.AdresaId = sacuvanaAdresa.Id;
+
+            ProvjeriValidnost();
+        }
+
     }
 }
 

@@ -154,7 +154,8 @@ namespace SajamKnjiga.GUI
                     return;
                 }
 
-                var dialog = new PosjetilacWindow(adrese)
+                var dialog = new PosjetilacWindow(_posjetilacController, adrese)
+
                 {
                     Owner = this,
                     WindowStartupLocation = WindowStartupLocation.CenterOwner
@@ -240,7 +241,8 @@ namespace SajamKnjiga.GUI
 
                 var adrese = _posjetilacController.GetAllAdrese();
 
-                var dialog = new PosjetilacWindow(adrese, SelectedPosjetilac)
+                var dialog = new PosjetilacWindow(_posjetilacController, adrese, SelectedPosjetilac)
+
                 {
                     Owner = this,
                     WindowStartupLocation = WindowStartupLocation.CenterOwner
@@ -416,6 +418,10 @@ namespace SajamKnjiga.GUI
             {
                 Pretrazi_Click(sender, e);
             }
+            else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.S)
+            {
+                Sacuvaj_Click(sender, e);
+            }
         }
         private void AzurirajSat()
         {
@@ -435,6 +441,46 @@ namespace SajamKnjiga.GUI
         {
             if (e.OriginalSource == Tabovi)
                 AzurirajStatusBar();
+        }
+        private void Sacuvaj_Click(object sender, RoutedEventArgs e)
+        {
+            // DAO čuva promjene odmah nakon svake operacije.
+            MessageBox.Show(
+                "Podaci se automatski čuvaju nakon svake izmjene.",
+                "Sajam knjiga",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
+        }
+
+        private void OtvoriPosjetioce_Click(object sender, RoutedEventArgs e)
+        {
+            Tabovi.SelectedIndex = 0;
+        }
+
+        private void OtvoriAutore_Click(object sender, RoutedEventArgs e)
+        {
+            Tabovi.SelectedIndex = 1;
+        }
+
+        private void OtvoriKnjige_Click(object sender, RoutedEventArgs e)
+        {
+            Tabovi.SelectedIndex = 2;
+        }
+
+        private void Zatvori_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
+        }
+
+        private void OProgramu_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show(
+                "Informacioni sistem uprave sajma knjiga.\n" +
+                "Verzija 1.0\n" +
+                "Članovi tima: Marko Nikolić i Nikola Marčeta.",
+                "O programu",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
         }
 
 

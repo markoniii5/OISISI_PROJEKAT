@@ -7,7 +7,28 @@
         mc:Ignorable="d"
         Title="Sajam knjiga" WindowStartupLocation = "CenterScreen" KeyDown="Window_KeyDown">
     <DockPanel>
-        <Menu x:Name="GlavniMeni" DockPanel.Dock="Top"/>
+        <Menu x:Name="GlavniMeni" DockPanel.Dock="Top">
+            <MenuItem Header="_File">
+                <MenuItem Header="_New" InputGestureText="Ctrl+N" Click="Novi_Click"/>
+                <MenuItem Header="_Save" InputGestureText="Ctrl+S" Click="Sacuvaj_Click"/>
+                <MenuItem Header="_Open">
+                    <MenuItem Header="_Visitors" Click="OtvoriPosjetioce_Click"/>
+                    <MenuItem Header="_Authors" Click="OtvoriAutore_Click"/>
+                    <MenuItem Header="_Books" Click="OtvoriKnjige_Click"/>
+                </MenuItem>
+                <Separator/>
+                <MenuItem Header="E_xit" InputGestureText="Alt+F4" Click="Zatvori_Click"/>
+            </MenuItem>
+
+            <MenuItem Header="_Edit">
+                <MenuItem Header="Edit selected" InputGestureText="Ctrl+E" Click="Izmjeni_Click"/>
+                <MenuItem Header="Delete selected" InputGestureText="Delete" Click="Obrisi_Click"/>
+            </MenuItem>
+
+            <MenuItem Header="_Help">
+                <MenuItem Header="_About" Click="OProgramu_Click"/>
+            </MenuItem>
+        </Menu>
 
         <DockPanel DockPanel.Dock="Top">
             <ToolBar DockPanel.Dock="Right" ToolBarTray.IsLocked="True">

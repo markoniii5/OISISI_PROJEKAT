@@ -27,6 +27,10 @@ namespace SajamKnjiga.Core.Controllers
         {
             return _adresaDAO.GetAllAdrese();
         }
+        public Adresa AddAdresa(Adresa adresa)
+        {
+            return _adresaDAO.AddAdresa(adresa);
+        }
 
         public void Add(Posjetilac posjetilac)
         {
