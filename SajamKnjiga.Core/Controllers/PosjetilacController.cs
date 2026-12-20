@@ -67,6 +67,26 @@ namespace SajamKnjiga.Core.Controllers
             return sveKnjige.Where(k => ids.Contains(k.Id)).ToList();
         }
 
+        public List<Knjiga> GetKnjigeZaListuZelja(
+           int posjetilacId,
+           IEnumerable<Knjiga> sveKnjige)
+        {
+            var zeljene = _zeljeDao
+                .GetKnjigaIdsByPosjetilac(posjetilacId)
+                .ToHashSet();
+
+            var kupljene = _kupovinaDAO.GetAllKupovine()
+                .Where(k => k.PosjetilacId == posjetilacId)
+                .Select(k => k.KnjigaId)
+                .ToHashSet();
+
+            return sveKnjige
+                .Where(k => !zeljene.Contains(k.Id) &&
+                            !kupljene.Contains(k.Id))
+                .ToList();
+        }
+
+
         public bool DodajKnjiguUListuZelja(int posjetilacId, int knjigaId)
         {
             return _zeljeDao.AddZelja(posjetilacId, knjigaId);

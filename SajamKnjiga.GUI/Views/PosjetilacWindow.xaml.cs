@@ -195,10 +195,66 @@ namespace SajamKnjiga.GUI.Views
             }
         }
 
-        private void DodajZelju_Click(object sender, RoutedEventArgs e)
+      
+            private void DodajZelju_Click(object sender, RoutedEventArgs e)
         {
-            // Dodavanje stavke liste želja povezaćemo u njenom posebnom koraku.
+            if (PosjetilacDto.Id <= 0)
+            {
+                MessageBox.Show(
+                    "Prvo sačuvajte posjetioca, pa onda dodajte knjige na listu želja.",
+                    "Obavještenje",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                return;
+            }
+
+            if (_sveKnjige == null)
+            {
+                MessageBox.Show(
+                    "Lista knjiga trenutno nije dostupna.",
+                    "Greška",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+                return;
+            }
+
+            List<Knjiga> dostupneKnjige =
+                _posjetilacController.GetKnjigeZaListuZelja(
+                    PosjetilacDto.Id,
+                    _sveKnjige);
+
+            if (dostupneKnjige.Count == 0)
+            {
+                MessageBox.Show(
+                    "Nema knjiga koje se mogu dodati na listu želja.",
+                    "Obavještenje",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                return;
+            }
+
+            var dialog = new OdaberiKnjiguWindow(dostupneKnjige)
+            {
+                Owner = this,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+
+            if (dialog.ShowDialog() != true ||
+                dialog.IzabranaKnjiga == null)
+            {
+                return;
+            }
+
+            bool dodata = _posjetilacController.DodajKnjiguUListuZelja(
+                PosjetilacDto.Id,
+                dialog.IzabranaKnjiga.Id);
+
+            if (dodata)
+                ZeljeKnjige.Add(dialog.IzabranaKnjiga);
         }
+
+
+        
 
         private void ObrisiZelju_Click(object sender, RoutedEventArgs e)
         {
