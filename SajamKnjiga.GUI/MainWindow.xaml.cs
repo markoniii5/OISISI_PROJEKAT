@@ -5,6 +5,7 @@ using SajamKnjiga.Core.Observer;
 using SajamKnjiga.GUI.DTO;
 using SajamKnjiga.GUI.Views;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -15,8 +16,8 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using System.Xml.Serialization;
 using System.Windows.Threading;
+using System.Xml.Serialization;
 
 
 namespace SajamKnjiga.GUI
@@ -39,7 +40,20 @@ namespace SajamKnjiga.GUI
         private readonly PosjetilacController _posjetilacController;
         private readonly DispatcherTimer _statusTimer;
 
+        private const int VelicinaStranice = 16;
 
+        private List<Autor> _filtriraniAutori = new();
+        private string _autorSortKolona = "Prezime";
+        private ListSortDirection _autorSortSmjer = ListSortDirection.Ascending;
+        private int _autorStranica = 1;
+        private bool _autorSortAktivno = false;
+        private List<Knjiga> _filtriraneKnjige = new();
+        private string _knjigaSortKolona = "Naziv";
+        private ListSortDirection _knjigaSortSmjer = ListSortDirection.Ascending;
+        private int _knjigaStranica = 1;
+        private bool _knjigaSortAktivno = false;
+        private int _autorUkupnoStrana = 1;
+        private int _knjigaUkupnoStrana = 1;
         public MainWindow()
         {
             InitializeComponent();
@@ -67,6 +81,7 @@ namespace SajamKnjiga.GUI
             _knjigaController.Subscribe(this);
             _posjetilacController.Subscribe(this);
 
+
             DataContext = this;
             Update();
         }
@@ -74,6 +89,14 @@ namespace SajamKnjiga.GUI
 
         public void Update()
         {
+            _filtriraniAutori = _autorController.SearchAutori(PoljePretrage.Text).ToList();
+            _filtriraneKnjige = _knjigaController.SearchKnjige(PoljePretrage.Text).ToList();
+
+            _autorStranica = 1;
+            _knjigaStranica = 1;
+
+            OsvjeziPrikaz();
+
             Posjetioci.Clear();
 
             var adrese = _posjetilacController.GetAllAdrese();
@@ -85,19 +108,6 @@ namespace SajamKnjiga.GUI
 
                 dto.AdresaPrikaz = adresa?.ToString() ?? string.Empty;
                 Posjetioci.Add(dto);
-            }
-
-
-            Autori.Clear();
-            foreach (Autor autor in _autorController.GetAllAutori())
-            {
-                Autori.Add(new AutorDTO(autor));
-            }
-
-            Knjige.Clear();
-            foreach (Knjiga knjiga in _knjigaController.GetAllKnjige())
-            {
-                Knjige.Add(new KnjigaDTO(knjiga));
             }
         }
 
@@ -377,25 +387,20 @@ namespace SajamKnjiga.GUI
 
         private void Pretrazi_Click(object sender, RoutedEventArgs e)
         {
-            string upit = PoljePretrage.Text;
             string aktivanTab = NazivAktivnogTaba();
 
             if (aktivanTab.Equals("Autori", StringComparison.OrdinalIgnoreCase))
             {
-                Autori.Clear();
-                foreach (Autor autor in _autorController.SearchAutori(upit))
-                {
-                    Autori.Add(new AutorDTO(autor));
-                }
+                _filtriraniAutori = _autorController.SearchAutori(PoljePretrage.Text).ToList();
+                _autorStranica = 1;
             }
             else if (aktivanTab.Equals("Knjige", StringComparison.OrdinalIgnoreCase))
             {
-                Knjige.Clear();
-                foreach (Knjiga knjiga in _knjigaController.SearchKnjige(upit))
-                {
-                    Knjige.Add(new KnjigaDTO(knjiga));
-                }
+                _filtriraneKnjige = _knjigaController.SearchKnjige(PoljePretrage.Text).ToList();
+                _knjigaStranica = 1;
             }
+
+            OsvjeziPrikaz();
         }
 
         private void Window_KeyDown(object sender, KeyEventArgs e)
@@ -434,10 +439,160 @@ namespace SajamKnjiga.GUI
             SelectionChangedEventArgs e)
         {
             if (e.OriginalSource == Tabovi)
+            {
                 AzurirajStatusBar();
+                OsvjeziPrikaz();
+            }
         }
 
+        private void TabelaAutora_Sorting(object sender, DataGridSortingEventArgs e)
+        {
+            e.Handled = true;
 
+            string? kolona = e.Column.SortMemberPath;
+            if (string.IsNullOrEmpty(kolona)) return;
+
+            if (_autorSortKolona == kolona)
+                _autorSortSmjer = _autorSortSmjer == ListSortDirection.Ascending
+                    ? ListSortDirection.Descending
+                    : ListSortDirection.Ascending;
+            else
+            {
+                _autorSortKolona = kolona;
+                _autorSortSmjer = ListSortDirection.Ascending;
+            }
+
+            e.Column.SortDirection = _autorSortSmjer;
+            _autorSortAktivno = true;
+            _autorStranica = 1;
+            OsvjeziPrikaz();
+        }
+
+        private void TabelaKnjiga_Sorting(object sender, DataGridSortingEventArgs e)
+        {
+            e.Handled = true;
+
+            string? kolona = e.Column.SortMemberPath;
+            if (string.IsNullOrEmpty(kolona)) return;
+
+            if (_knjigaSortKolona == kolona)
+                _knjigaSortSmjer = _knjigaSortSmjer == ListSortDirection.Ascending
+                    ? ListSortDirection.Descending
+                    : ListSortDirection.Ascending;
+            else
+            {
+                _knjigaSortKolona = kolona;
+                _knjigaSortSmjer = ListSortDirection.Ascending;
+            }
+
+            e.Column.SortDirection = _knjigaSortSmjer;
+            _knjigaSortAktivno = true;
+            _knjigaStranica = 1;
+            OsvjeziPrikaz();
+        }
+
+        private static IEnumerable<Autor> SortirajAutore(IEnumerable<Autor> izvor, string kolona, ListSortDirection smjer)
+        {
+            Func<Autor, string> keySelector = kolona switch
+            {
+                "Ime" => a => a.Ime ?? string.Empty,
+                "Prezime" => a => a.Prezime ?? string.Empty,
+                "Email" => a => a.Email ?? string.Empty,
+                _ => a => a.Prezime ?? string.Empty
+            };
+
+            return smjer == ListSortDirection.Ascending
+                ? izvor.OrderBy(keySelector, StringComparer.CurrentCultureIgnoreCase)
+                : izvor.OrderByDescending(keySelector, StringComparer.CurrentCultureIgnoreCase);
+        }
+
+        private static IEnumerable<Knjiga> SortirajKnjige(IEnumerable<Knjiga> izvor, string kolona, ListSortDirection smjer)
+        {
+            return (kolona, smjer) switch
+            {
+                ("Isbn", ListSortDirection.Ascending) => izvor.OrderBy(k => k.Isbn, StringComparer.OrdinalIgnoreCase),
+                ("Isbn", ListSortDirection.Descending) => izvor.OrderByDescending(k => k.Isbn, StringComparer.OrdinalIgnoreCase),
+
+                ("Naziv", ListSortDirection.Ascending) => izvor.OrderBy(k => k.Naziv, StringComparer.CurrentCultureIgnoreCase),
+                ("Naziv", ListSortDirection.Descending) => izvor.OrderByDescending(k => k.Naziv, StringComparer.CurrentCultureIgnoreCase),
+
+                ("Zanr", ListSortDirection.Ascending) => izvor.OrderBy(k => k.Zanr, StringComparer.CurrentCultureIgnoreCase),
+                ("Zanr", ListSortDirection.Descending) => izvor.OrderByDescending(k => k.Zanr, StringComparer.CurrentCultureIgnoreCase),
+
+                ("Cena", ListSortDirection.Ascending) => izvor.OrderBy(k => k.Cena),
+                ("Cena", ListSortDirection.Descending) => izvor.OrderByDescending(k => k.Cena),
+
+                ("GodinaIzdanja", ListSortDirection.Ascending) => izvor.OrderBy(k => k.GodinaIzdanja),
+                ("GodinaIzdanja", ListSortDirection.Descending) => izvor.OrderByDescending(k => k.GodinaIzdanja),
+
+                _ => izvor.OrderBy(k => k.Naziv, StringComparer.CurrentCultureIgnoreCase)
+            };
+        }
+
+        private void OsvjeziPrikaz()
+        {
+            // Autori
+            var sortiraniAutori = SortirajAutore(_filtriraniAutori, _autorSortKolona, _autorSortSmjer).ToList();
+            _autorUkupnoStrana = Math.Max(1, (int)Math.Ceiling(sortiraniAutori.Count / (double)VelicinaStranice));
+            _autorStranica = Math.Clamp(_autorStranica, 1, _autorUkupnoStrana);
+
+            Autori.Clear();
+            foreach (var a in sortiraniAutori.Skip((_autorStranica - 1) * VelicinaStranice).Take(VelicinaStranice))
+                Autori.Add(new AutorDTO(a));
+
+            // Knjige
+            var sortiraneKnjige = SortirajKnjige(_filtriraneKnjige, _knjigaSortKolona, _knjigaSortSmjer).ToList();
+            _knjigaUkupnoStrana = Math.Max(1, (int)Math.Ceiling(sortiraneKnjige.Count / (double)VelicinaStranice));
+            _knjigaStranica = Math.Clamp(_knjigaStranica, 1, _knjigaUkupnoStrana);
+
+            Knjige.Clear();
+            foreach (var k in sortiraneKnjige.Skip((_knjigaStranica - 1) * VelicinaStranice).Take(VelicinaStranice))
+                Knjige.Add(new KnjigaDTO(k));
+
+            // Dugmad i tekst za aktivni tab
+            string aktivanTab = NazivAktivnogTaba();
+
+            if (aktivanTab.Equals("Knjige", StringComparison.OrdinalIgnoreCase))
+            {
+                TxtStranica.Text = $"Stranica {_knjigaStranica} / {_knjigaUkupnoStrana}";
+                bool mozePaginirati = _knjigaSortAktivno && _knjigaUkupnoStrana > 1;
+                BtnPrethodna.IsEnabled = mozePaginirati && _knjigaStranica > 1;
+                BtnSljedeca.IsEnabled = mozePaginirati && _knjigaStranica < _knjigaUkupnoStrana;
+            }
+            else if (aktivanTab.Equals("Autori", StringComparison.OrdinalIgnoreCase))
+            {
+                TxtStranica.Text = $"Stranica {_autorStranica} / {_autorUkupnoStrana}";
+                bool mozePaginirati = _autorSortAktivno && _autorUkupnoStrana > 1;
+                BtnPrethodna.IsEnabled = mozePaginirati && _autorStranica > 1;
+                BtnSljedeca.IsEnabled = mozePaginirati && _autorStranica < _autorUkupnoStrana;
+            }
+            else
+            {
+                TxtStranica.Text = "Stranica 1 / 1";
+                BtnPrethodna.IsEnabled = false;
+                BtnSljedeca.IsEnabled = false;
+            }
+        }
+
+        private void PrethodnaStrana_Click(object sender, RoutedEventArgs e)
+        {
+            if (NazivAktivnogTaba().Equals("Knjige", StringComparison.OrdinalIgnoreCase))
+                _knjigaStranica--;
+            else
+                _autorStranica--;
+
+            OsvjeziPrikaz();
+        }
+
+        private void SljedecaStrana_Click(object sender, RoutedEventArgs e)
+        {
+            if (NazivAktivnogTaba().Equals("Knjige", StringComparison.OrdinalIgnoreCase))
+                _knjigaStranica++;
+            else
+                _autorStranica++;
+
+            OsvjeziPrikaz();
+        }
     }
 
 }
