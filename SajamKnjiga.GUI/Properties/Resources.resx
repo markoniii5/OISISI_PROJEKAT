@@ -355,4 +355,41 @@ Verzija 1.0
 	<data name="ColCode" xml:space="preserve"><value>Šifra</value></data>
 	<data name="ColName" xml:space="preserve"><value>Naziv</value></data>
 	<data name="ColChiefEditor" xml:space="preserve"><value>Šef izdavača</value></data>
+
+	<data name="BtnPublisherAuthors" xml:space="preserve">
+    <value>Autori izdavača</value>
+  </data>
+	<data name="PublisherAuthorsTitle" xml:space="preserve">
+    <value>Autori izdavača — {0}</value>
+  </data>
+	<data name="SearchLabel" xml:space="preserve">
+    <value>Pretraga:</value>
+  </data>
+	<data name="ColFirstName" xml:space="preserve">
+    <value>Ime</value>
+  </data>
+	<data name="ColLastName" xml:space="preserve">
+    <value>Prezime</value>
+  </data>
+	<data name="ColBirthDate" xml:space="preserve">
+    <value>Datum rođenja</value>
+  </data>
+	<data name="ColAddress" xml:space="preserve">
+    <value>Adresa</value>
+  </data>
+	<data name="ColPhone" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+	<data name="ColEmail" xml:space="preserve">
+    <value>E-mejl</value>
+  </data>
+	<data name="MsgSelectPublisherFirst" xml:space="preserve">
+    <value>Prvo izaberite izdavača.</value>
+  </data>
+	<data name="MsgWarningTitle" xml:space="preserve">
+    <value>Upozorenje</value>
+  </data>
+	<data name="Close" xml:space="preserve">
+    <value>Zatvori</value>
+  </data>
 </root>

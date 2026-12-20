@@ -63,6 +63,11 @@
                         ToolTip="{loc:Loc BtnPublisherBooks}"
                         Padding="8,2"
                         VerticalAlignment="Center"/>
+                <Button Click="AutoriIzdavaca_Click"
+                        Content="{loc:Loc BtnPublisherAuthors}"
+                        ToolTip="{loc:Loc BtnPublisherAuthors}"
+                        Padding="8,2"
+                        VerticalAlignment="Center"/>
             </ToolBar>
         </DockPanel>
 

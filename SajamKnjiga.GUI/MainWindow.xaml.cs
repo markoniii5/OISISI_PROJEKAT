@@ -61,7 +61,7 @@ namespace SajamKnjiga.GUI
         private static string Loc(string key) => TranslationSource.Instance[key];
         public ObservableCollection<IzdavacDTO> Izdavaci { get; set; }
         public IzdavacDTO? SelectedIzdavac { get; set; }
-
+        private readonly AdresaDAO _adresaDao = new();
         private readonly IzdavacController _izdavacController;
         public MainWindow()
         {
@@ -739,6 +739,52 @@ namespace SajamKnjiga.GUI
             var knjigeIzdavaca = _izdavacController.GetKnjigeIzdavaca(SelectedIzdavac.Model, sveKnjige);
 
             var dialog = new KnjigeIzdavacaWindow(SelectedIzdavac.Naziv, knjigeIzdavaca)
+            {
+                Owner = this,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+
+            dialog.ShowDialog();
+        }
+
+        private void AutoriIzdavaca_Click(object sender, RoutedEventArgs e)
+        {
+            if (SelectedIzdavac == null)
+            {
+                MessageBox.Show(
+                    this,
+                    TranslationSource.Instance["MsgSelectPublisherFirst"],
+                    TranslationSource.Instance["MsgWarningTitle"],
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                return;
+            }
+
+            var sveKnjige = _knjigaController.SearchKnjige(string.Empty);
+            var sviAutori = _autorController.SearchAutori(string.Empty);
+            var autoriIzdavaca = _izdavacController.GetAutoriIzdavaca(
+                SelectedIzdavac.Model,
+                sveKnjige,
+                sviAutori);
+
+            var adresePoId = _adresaDao.GetAllAdrese()
+                .GroupBy(a => a.Id)
+                .ToDictionary(g => g.Key, g => g.First());
+
+            string FormatAdresu(int adresaId)
+            {
+                if (!adresePoId.TryGetValue(adresaId, out var adr))
+                    return string.Empty;
+
+                var deoUlice = $"{adr.Ulica} {adr.Broj}".Trim();
+                var deoGrada = string.Join(", ", new[] { adr.Grad, adr.Drzava }.Where(s => !string.IsNullOrWhiteSpace(s)));
+                return string.Join(", ", new[] { deoUlice, deoGrada }.Where(s => !string.IsNullOrWhiteSpace(s)));
+            }
+
+            var dialog = new AutoriIzdavacaWindow(
+                SelectedIzdavac.Naziv,
+                autoriIzdavaca,
+                FormatAdresu)
             {
                 Owner = this,
                 WindowStartupLocation = WindowStartupLocation.CenterOwner

@@ -178,6 +178,15 @@ namespace SajamKnjiga.GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Autori izdavača.
+        /// </summary>
+        internal static string BtnPublisherAuthors {
+            get {
+                return ResourceManager.GetString("BtnPublisherAuthors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Knjige izdavača.
         /// </summary>
         internal static string BtnPublisherBooks {
@@ -268,7 +277,7 @@ namespace SajamKnjiga.GUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to E-mail.
+        ///   Looks up a localized string similar to E-mejl.
         /// </summary>
         internal static string ColEmail {
             get {
@@ -336,6 +345,15 @@ namespace SajamKnjiga.GUI.Properties {
         internal static string ColName {
             get {
                 return ResourceManager.GetString("ColName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Telefon.
+        /// </summary>
+        internal static string ColPhone {
+            get {
+                return ResourceManager.GetString("ColPhone", resourceCulture);
             }
         }
         
@@ -963,7 +981,7 @@ namespace SajamKnjiga.GUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Izaberite izdavača iz tabele..
+        ///   Looks up a localized string similar to Prvo izaberite izdavača..
         /// </summary>
         internal static string MsgSelectPublisherFirst {
             get {
@@ -1071,6 +1089,15 @@ namespace SajamKnjiga.GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Autori izdavača — {0}.
+        /// </summary>
+        internal static string PublisherAuthorsTitle {
+            get {
+                return ResourceManager.GetString("PublisherAuthorsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Knjige izdavača — {0}.
         /// </summary>
         internal static string PublisherBooksTitle {
@@ -1157,6 +1184,15 @@ namespace SajamKnjiga.GUI.Properties {
         internal static string SearchBtnTooltip {
             get {
                 return ResourceManager.GetString("SearchBtnTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pretraga:.
+        /// </summary>
+        internal static string SearchLabel {
+            get {
+                return ResourceManager.GetString("SearchLabel", resourceCulture);
             }
         }
         
