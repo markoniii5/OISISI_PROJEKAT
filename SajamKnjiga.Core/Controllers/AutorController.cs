@@ -47,5 +47,34 @@ namespace SajamKnjiga.Core.Controllers
         {
             return _knjigaDAO.ImaKnjigeAutora(autorId);
         }
+
+        public List<Autor> SearchAutori(string upit)
+        {
+            var sviAutori = _autorDAO.GetAllAutori();
+
+            if (string.IsNullOrWhiteSpace(upit))
+                return sviAutori;
+
+            string[] dijelovi = upit
+                .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+            if (dijelovi.Length == 1)
+            {
+                string prezime = dijelovi[0];
+                return sviAutori
+                    .Where(a => a.Prezime.Contains(prezime, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+            }
+
+            if (dijelovi.Length == 2)
+            {
+                string prezime = dijelovi[0];
+                string ime = dijelovi[1];
+                return sviAutori.Where(a => a.Prezime.Contains(prezime, StringComparison.OrdinalIgnoreCase) &&
+                                a.Ime.Contains(ime, StringComparison.OrdinalIgnoreCase)).ToList();
+            }
+
+            return new List<Autor>();
+        }
     }
 }

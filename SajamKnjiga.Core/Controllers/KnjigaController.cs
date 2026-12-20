@@ -47,5 +47,18 @@ namespace SajamKnjiga.Core.Controllers
         {
             return _knjigaDAO.ImaZavisnosti(knjigaId);
         }
+
+        public List<Knjiga> SearchKnjige(string upit)
+        {
+            var sveKnjige = _knjigaDAO.GetAllKnjige();
+
+            if (string.IsNullOrWhiteSpace(upit))
+                return sveKnjige;
+
+            string pojam = upit.Trim();
+
+            return sveKnjige.Where(k => k.Naziv.Contains(pojam, StringComparison.OrdinalIgnoreCase) ||
+                            k.Isbn.Contains(pojam, StringComparison.OrdinalIgnoreCase)).ToList();
+        }
     }
 }

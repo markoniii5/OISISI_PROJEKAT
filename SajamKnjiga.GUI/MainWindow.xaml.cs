@@ -377,7 +377,25 @@ namespace SajamKnjiga.GUI
 
         private void Pretrazi_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show($"Pretraga \" {PoljePretrage.Text} \" - tab: {NazivAktivnogTaba()}");
+            string upit = PoljePretrage.Text;
+            string aktivanTab = NazivAktivnogTaba();
+
+            if (aktivanTab.Equals("Autori", StringComparison.OrdinalIgnoreCase))
+            {
+                Autori.Clear();
+                foreach (Autor autor in _autorController.SearchAutori(upit))
+                {
+                    Autori.Add(new AutorDTO(autor));
+                }
+            }
+            else if (aktivanTab.Equals("Knjige", StringComparison.OrdinalIgnoreCase))
+            {
+                Knjige.Clear();
+                foreach (Knjiga knjiga in _knjigaController.SearchKnjige(upit))
+                {
+                    Knjige.Add(new KnjigaDTO(knjiga));
+                }
+            }
         }
 
         private void Window_KeyDown(object sender, KeyEventArgs e)
