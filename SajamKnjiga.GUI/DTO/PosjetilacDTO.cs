@@ -53,8 +53,6 @@ namespace SajamKnjiga.GUI.DTO
         }
 
         private int _adresaId;
-        public string AdresaPrikaz { get; set; } = string.Empty;
-
         public int AdresaId
         {
             get => _adresaId;
@@ -67,6 +65,22 @@ namespace SajamKnjiga.GUI.DTO
                 }
             }
         }
+
+        private string _adresaTekst = string.Empty;
+        public string AdresaTekst
+        {
+            get => _adresaTekst;
+            set
+            {
+                if (_adresaTekst != value)
+                {
+                    _adresaTekst = value;
+                    OnPropertyChanged(nameof(AdresaTekst));
+                }
+            }
+        }
+
+        public string AdresaPrikaz { get; set; } = string.Empty;
 
         private string _kontaktTelefon = string.Empty;
         public string KontaktTelefon
