@@ -419,4 +419,57 @@ Team members: Marko Nikolić and Nikola Marčeta.</value>
 	<data name="MsgSelectBookForPurchase" xml:space="preserve">
   <value>Select a book from the wishlist to purchase.</value>
 </data>
+
+<data name="EditBookTitle" xml:space="preserve"><value>Edit Book</value></data>
+<data name="SelectAuthorTitle" xml:space="preserve"><value>Select Author</value></data>
+<data name="FieldIsbnReq" xml:space="preserve"><value>ISBN *</value></data>
+<data name="FieldBookTitleReq" xml:space="preserve"><value>Title *</value></data>
+<data name="FieldPriceReq" xml:space="preserve"><value>Price *</value></data>
+<data name="FieldYearReq" xml:space="preserve"><value>Publication Year *</value></data>
+<data name="FieldGenreReq" xml:space="preserve"><value>Genre *</value></data>
+<data name="FieldAuthorReq" xml:space="preserve"><value>Author *</value></data>
+<data name="AddAuthorTooltip" xml:space="preserve"><value>Add Author</value></data>
+<data name="RemoveAuthorTooltip" xml:space="preserve"><value>Remove Author</value></data>
+<data name="MsgRequiredFields" xml:space="preserve"><value>Please fill in all required fields.</value></data>
+<data name="MsgInvalidPrice" xml:space="preserve"><value>Enter a valid price.</value></data>
+<data name="MsgInvalidYear" xml:space="preserve"><value>Enter a valid publication year.</value></data>
+<data name="MsgSelectAuthorFirst" xml:space="preserve"><value>Select an author from the list.</value></data>
+
+	<data name="AddAuthorTitle" xml:space="preserve"><value>Add Author</value></data>
+	<data name="EditAuthorTitle" xml:space="preserve"><value>Edit Author</value></data>
+	<data name="SelectAuthorTitle" xml:space="preserve"><value>Select Author</value></data>
+	<data name="AddBookTitle" xml:space="preserve"><value>Add Book</value></data>
+	<data name="EditBookTitle" xml:space="preserve"><value>Edit Book</value></data>
+	<data name="FieldIsbnReq" xml:space="preserve"><value>ISBN *</value></data>
+	<data name="FieldBookTitleReq" xml:space="preserve"><value>Title *</value></data>
+	<data name="FieldPriceReq" xml:space="preserve"><value>Price *</value></data>
+	<data name="FieldYearReq" xml:space="preserve"><value>Publication Year *</value></data>
+	<data name="FieldGenreReq" xml:space="preserve"><value>Genre *</value></data>
+	<data name="FieldAuthorReq" xml:space="preserve"><value>Author *</value></data>
+	<data name="AddAuthorTooltip" xml:space="preserve"><value>Add Author</value></data>
+	<data name="RemoveAuthorTooltip" xml:space="preserve"><value>Remove Author</value></data>
+	<data name="MsgRequiredFields" xml:space="preserve"><value>Please fill in all required fields.</value></data>
+	<data name="MsgInvalidPrice" xml:space="preserve"><value>Enter a valid price.</value></data>
+	<data name="MsgInvalidYear" xml:space="preserve"><value>Enter a valid publication year.</value></data>
+	<data name="MsgSelectAuthorFirst" xml:space="preserve"><value>Select an author from the list.</value></data>
+
+	<data name="MsgInfoTitle" xml:space="preserve"><value>Information</value></data>
+	<data name="MsgErrorTitle" xml:space="preserve"><value>Error</value></data>
+	<data name="MsgConfirmDeleteTitle" xml:space="preserve"><value>Confirm Deletion</value></data>
+	<data name="MsgDependencyTitle" xml:space="preserve"><value>Referential Integrity</value></data>
+	<data name="MsgSelectAuthorEdit" xml:space="preserve"><value>Select an author from the table to edit.</value></data>
+	<data name="MsgSelectBookEdit" xml:space="preserve"><value>Select a book from the table to edit.</value></data>
+	<data name="MsgSelectVisitorEdit" xml:space="preserve"><value>Select a visitor from the table to edit.</value></data>
+	<data name="MsgSelectAuthorDelete" xml:space="preserve"><value>Select an author from the table to delete.</value></data>
+	<data name="MsgSelectBookDelete" xml:space="preserve"><value>Select a book from the table to delete.</value></data>
+	<data name="MsgSelectVisitorDelete" xml:space="preserve"><value>Select a visitor from the table to delete.</value></data>
+	<data name="MsgConfirmDeleteAuthor" xml:space="preserve"><value>Are you sure you want to delete the author "{0}"?</value></data>
+	<data name="MsgConfirmDeleteBook" xml:space="preserve"><value>Are you sure you want to delete the book "{0}"?</value></data>
+	<data name="MsgConfirmDeleteVisitor" xml:space="preserve"><value>Are you sure you want to delete the visitor "{0}"?</value></data>
+	<data name="MsgAuthorHasBooks" xml:space="preserve"><value>Cannot delete the author because there are books linked to them.</value></data>
+	<data name="MsgBookHasDependencies" xml:space="preserve"><value>Cannot delete the book because it is linked to an author, purchase, or wishlist.</value></data>
+	<data name="MsgVisitorHasPurchases" xml:space="preserve"><value>Cannot delete the visitor because they have recorded purchases.</value></data>
+	<data name="MsgNoAddresses" xml:space="preserve"><value>No addresses found. Please add an address first.</value></data>
+	<data name="MsgAddressNotFound" xml:space="preserve"><value>Selected address was not found.</value></data>
+	<data name="MsgAutoSaveInfo" xml:space="preserve"><value>Data is saved automatically after every change.</value></data>
 </root>

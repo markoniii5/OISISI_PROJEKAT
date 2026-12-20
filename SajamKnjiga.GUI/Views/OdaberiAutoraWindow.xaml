@@ -1,0 +1,42 @@
+﻿<Window x:Class="SajamKnjiga.GUI.Views.OdaberiAutoraWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:SajamKnjiga.GUI.Localization"
+        Title="{loc:Loc SelectAuthorTitle}"
+        Width="360"
+        Height="320"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="12"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <ListBox x:Name="ListaAutora"
+                 Grid.Row="0"
+                 ItemsSource="{Binding Autori}"
+                 SelectedItem="{Binding SelektovaniAutor}"
+                 MouseDoubleClick="ListaAutora_MouseDoubleClick">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Padding="4,2">
+                        <TextBlock.Text>
+                            <MultiBinding StringFormat="{}{0} {1}">
+                                <Binding Path="Ime"/>
+                                <Binding Path="Prezime"/>
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Width="95" Padding="8,5" IsCancel="True" Content="{loc:Loc BtnCancel}" Click="Odustani_Click"/>
+            <Button Width="95" Padding="8,5" Margin="8,0,0,0" IsDefault="True" Content="{loc:Loc BtnConfirm}" Click="Potvrdi_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

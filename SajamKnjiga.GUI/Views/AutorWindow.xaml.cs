@@ -1,4 +1,5 @@
 ﻿using SajamKnjiga.GUI.DTO;
+using SajamKnjiga.GUI.Localization;
 using System;
 using System.ComponentModel;
 using System.Windows;
@@ -7,11 +8,15 @@ namespace SajamKnjiga.GUI.Views
 {
     public partial class AutorWindow : Window
     {
+        private readonly bool _jeIzmena;
+        private readonly PropertyChangedEventHandler _jezikPromijenjenHandler;
+
         public AutorDTO AutorDto { get; set; }
 
         public AutorWindow(AutorDTO? postojećiAutor = null)
         {
             InitializeComponent();
+            _jeIzmena = postojećiAutor != null;
 
             AutorDto = postojećiAutor != null
                 ? new AutorDTO
@@ -30,7 +35,23 @@ namespace SajamKnjiga.GUI.Views
 
             DataContext = this;
             AutorDto.PropertyChanged += AutorDto_PropertyChanged;
+
+            _jezikPromijenjenHandler = (_, _) => AzurirajNaslov();
+            TranslationSource.Instance.PropertyChanged += _jezikPromijenjenHandler;
+
+            Closed += (_, _) =>
+            {
+                AutorDto.PropertyChanged -= AutorDto_PropertyChanged;
+                TranslationSource.Instance.PropertyChanged -= _jezikPromijenjenHandler;
+            };
+
+            AzurirajNaslov();
             ProvjeriValidnost();
+        }
+
+        private void AzurirajNaslov()
+        {
+            Title = TranslationSource.Instance[_jeIzmena ? "EditAuthorTitle" : "AddAuthorTitle"];
         }
 
         private void AutorDto_PropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -48,6 +69,7 @@ namespace SajamKnjiga.GUI.Views
                 !string.IsNullOrWhiteSpace(AutorDto.BrojLicneKarte) &&
                 !string.IsNullOrWhiteSpace(AutorDto.Email);
         }
+
         private void Sacuvaj_Click(object sender, RoutedEventArgs e)
         {
             DialogResult = true;

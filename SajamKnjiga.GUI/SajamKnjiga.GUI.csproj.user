@@ -8,10 +8,16 @@
     <Compile Update="Views\AutorWindow.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Update="Views\IzmjeniKnjiguWindow.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Update="Views\KnjigaWindow.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
     <Compile Update="Views\KupovinaKnjige.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Views\OdaberiAutoraWindow.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
   </ItemGroup>

@@ -58,6 +58,7 @@ namespace SajamKnjiga.GUI
         private const string SRB = "sr-RS";
         private const string ENG = "en-US";
         private readonly App _app;
+        private static string Loc(string key) => TranslationSource.Instance[key];
         public MainWindow()
         {
             InitializeComponent();
@@ -174,15 +175,14 @@ namespace SajamKnjiga.GUI
                 if (adrese.Count == 0)
                 {
                     MessageBox.Show(
-                        "Nema unijetih adresa. Prvo dodaj adresu.",
-                        "Obavještenje",
+                        Loc("MsgNoAddresses"),
+                        Loc("MsgInfoTitle"),
                         MessageBoxButton.OK,
                         MessageBoxImage.Information);
                     return;
                 }
 
                 var dialog = new PosjetilacWindow(_posjetilacController, adrese)
-
                 {
                     Owner = this,
                     WindowStartupLocation = WindowStartupLocation.CenterOwner
@@ -190,24 +190,21 @@ namespace SajamKnjiga.GUI
 
                 if (dialog.ShowDialog() == true)
                 {
-                    Adresa? adresa = adrese.Find(
-                        a => a.Id == dialog.PosjetilacDto.AdresaId);
+                    Adresa? adresa = adrese.Find(a => a.Id == dialog.PosjetilacDto.AdresaId);
 
                     if (adresa == null)
                     {
                         MessageBox.Show(
-                            "Izabrana adresa nije pronađena.",
-                            "Greška",
+                            Loc("MsgAddressNotFound"),
+                            Loc("MsgErrorTitle"),
                             MessageBoxButton.OK,
                             MessageBoxImage.Error);
                         return;
                     }
 
-                    _posjetilacController.Add(
-                        dialog.PosjetilacDto.ToPosjetilac(adresa));
+                    _posjetilacController.Add(dialog.PosjetilacDto.ToPosjetilac(adresa));
                 }
             }
-
         }
 
         private void Izmjeni_Click(object sender, RoutedEventArgs e)
@@ -218,7 +215,7 @@ namespace SajamKnjiga.GUI
             {
                 if (SelectedAutor == null)
                 {
-                    MessageBox.Show("Izaberi autora iz tabele za izmjenu.", "Obavještenje",
+                    MessageBox.Show(Loc("MsgSelectAuthorEdit"), Loc("MsgInfoTitle"),
                         MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
@@ -236,34 +233,22 @@ namespace SajamKnjiga.GUI
             }
             else if (aktivanTab.Equals("Knjige", StringComparison.OrdinalIgnoreCase))
             {
-
                 if (SelectedKnjiga == null)
                 {
-                    MessageBox.Show("Izaberi knjigu iz tabele za izmjenu.", "Obavještenje",
+                    MessageBox.Show(Loc("MsgSelectBookEdit"), Loc("MsgInfoTitle"),
                         MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
 
-                var dialog = new KnjigaWindow(SelectedKnjiga)
-                {
-                    Owner = this,
-                    WindowStartupLocation = WindowStartupLocation.CenterOwner
-                };
-
-                if (dialog.ShowDialog() == true)
-                {
-                    _knjigaController.Update(dialog.KnjigaDto.ToKnjiga());
-                }
+                IzmjeniKnjigu();
+                return;
             }
             else if (aktivanTab.Equals("Posjetioci", StringComparison.OrdinalIgnoreCase))
             {
                 if (SelectedPosjetilac == null)
                 {
-                    MessageBox.Show(
-                        "Izaberi posjetioca iz tabele za izmjenu.",
-                        "Obavještenje",
-                        MessageBoxButton.OK,
-                        MessageBoxImage.Information);
+                    MessageBox.Show(Loc("MsgSelectVisitorEdit"), Loc("MsgInfoTitle"),
+                        MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
 
@@ -282,24 +267,18 @@ namespace SajamKnjiga.GUI
 
                 if (dialog.ShowDialog() == true)
                 {
-                    Adresa? adresa = adrese.Find(
-                        a => a.Id == dialog.PosjetilacDto.AdresaId);
+                    Adresa? adresa = adrese.Find(a => a.Id == dialog.PosjetilacDto.AdresaId);
 
                     if (adresa == null)
                     {
-                        MessageBox.Show(
-                            "Izabrana adresa nije pronađena.",
-                            "Greška",
-                            MessageBoxButton.OK,
-                            MessageBoxImage.Error);
+                        MessageBox.Show(Loc("MsgAddressNotFound"), Loc("MsgErrorTitle"),
+                            MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
 
-                    _posjetilacController.Update(
-                        dialog.PosjetilacDto.ToPosjetilac(adresa));
+                    _posjetilacController.Update(dialog.PosjetilacDto.ToPosjetilac(adresa));
                 }
             }
-
         }
 
         private void Obrisi_Click(object sender, RoutedEventArgs e)
@@ -310,17 +289,14 @@ namespace SajamKnjiga.GUI
             {
                 if (SelectedAutor == null)
                 {
-                    MessageBox.Show(
-                        "Izaberi autora iz tabele za brisanje.",
-                        "Obavještenje",
-                        MessageBoxButton.OK,
-                        MessageBoxImage.Information);
+                    MessageBox.Show(Loc("MsgSelectAuthorDelete"), Loc("MsgInfoTitle"),
+                        MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
 
                 MessageBoxResult potvrda = MessageBox.Show(
-                    $"Da li ste sigurni da želite da obrišete autora \"{SelectedAutor.Ime} {SelectedAutor.Prezime}\"?",
-                    "Potvrda brisanja",
+                    string.Format(Loc("MsgConfirmDeleteAuthor"), $"{SelectedAutor.Ime} {SelectedAutor.Prezime}"),
+                    Loc("MsgConfirmDeleteTitle"),
                     MessageBoxButton.YesNo,
                     MessageBoxImage.Question);
 
@@ -329,11 +305,8 @@ namespace SajamKnjiga.GUI
 
                 if (_autorController.HasRelatedBooks(SelectedAutor.Id))
                 {
-                    MessageBox.Show(
-                        "Nije moguće obrisati autora jer postoje knjige povezane sa njim.",
-                        "Referencijalna zavisnost",
-                        MessageBoxButton.OK,
-                        MessageBoxImage.Warning);
+                    MessageBox.Show(Loc("MsgAuthorHasBooks"), Loc("MsgDependencyTitle"),
+                        MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
 
@@ -343,17 +316,14 @@ namespace SajamKnjiga.GUI
             {
                 if (SelectedKnjiga == null)
                 {
-                    MessageBox.Show(
-                        "Izaberi knjigu iz tabele za brisanje.",
-                        "Obavještenje",
-                        MessageBoxButton.OK,
-                        MessageBoxImage.Information);
+                    MessageBox.Show(Loc("MsgSelectBookDelete"), Loc("MsgInfoTitle"),
+                        MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
 
                 MessageBoxResult potvrda = MessageBox.Show(
-                    $"Da li ste sigurni da želite da obrišete knjigu \"{SelectedKnjiga.Naziv}\"?",
-                    "Potvrda brisanja",
+                    string.Format(Loc("MsgConfirmDeleteBook"), SelectedKnjiga.Naziv),
+                    Loc("MsgConfirmDeleteTitle"),
                     MessageBoxButton.YesNo,
                     MessageBoxImage.Question);
 
@@ -362,11 +332,8 @@ namespace SajamKnjiga.GUI
 
                 if (_knjigaController.HasDependencies(SelectedKnjiga.Id))
                 {
-                    MessageBox.Show(
-                        "Nije moguće obrisati knjigu jer je povezana sa autorom, kupovinom ili listom želja.",
-                        "Referencijalna zavisnost",
-                        MessageBoxButton.OK,
-                        MessageBoxImage.Warning);
+                    MessageBox.Show(Loc("MsgBookHasDependencies"), Loc("MsgDependencyTitle"),
+                        MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
 
@@ -376,18 +343,14 @@ namespace SajamKnjiga.GUI
             {
                 if (SelectedPosjetilac == null)
                 {
-                    MessageBox.Show(
-                        "Izaberi posjetioca iz tabele za brisanje.",
-                        "Obavještenje",
-                        MessageBoxButton.OK,
-                        MessageBoxImage.Information);
+                    MessageBox.Show(Loc("MsgSelectVisitorDelete"), Loc("MsgInfoTitle"),
+                        MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
 
                 MessageBoxResult potvrda = MessageBox.Show(
-                    $"Da li ste sigurni da želite da obrišete posjetioca " +
-                    $"\"{SelectedPosjetilac.Ime} {SelectedPosjetilac.Prezime}\"?",
-                    "Potvrda brisanja",
+                    string.Format(Loc("MsgConfirmDeleteVisitor"), $"{SelectedPosjetilac.Ime} {SelectedPosjetilac.Prezime}"),
+                    Loc("MsgConfirmDeleteTitle"),
                     MessageBoxButton.YesNo,
                     MessageBoxImage.Question);
 
@@ -396,17 +359,13 @@ namespace SajamKnjiga.GUI
 
                 if (_posjetilacController.HasRelatedPurchases(SelectedPosjetilac.Id))
                 {
-                    MessageBox.Show(
-                        "Nije moguće obrisati posjetioca jer ima evidentirane kupovine.",
-                        "Referencijalna zavisnost",
-                        MessageBoxButton.OK,
-                        MessageBoxImage.Warning);
+                    MessageBox.Show(Loc("MsgVisitorHasPurchases"), Loc("MsgDependencyTitle"),
+                        MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
 
                 _posjetilacController.Delete(SelectedPosjetilac.Id);
             }
-
         }
 
         private void Pretrazi_Click(object sender, RoutedEventArgs e)
@@ -491,12 +450,8 @@ namespace SajamKnjiga.GUI
         }
         private void Sacuvaj_Click(object sender, RoutedEventArgs e)
         {
-            // DAO čuva promjene odmah nakon svake operacije.
-            MessageBox.Show(
-                "Podaci se automatski čuvaju nakon svake izmjene.",
-                "Sajam knjiga",
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
+            MessageBox.Show(Loc("MsgAutoSaveInfo"), Loc("AppTitle"),
+                MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         private void OtvoriPosjetioce_Click(object sender, RoutedEventArgs e)
@@ -713,6 +668,51 @@ namespace SajamKnjiga.GUI
             };
 
             dialog.ShowDialog();
+        }
+
+        private void IzmjeniKnjigu()
+        {
+            if (SelectedKnjiga == null) return;
+
+            var knjigaModel = SelectedKnjiga.ToKnjiga();
+            var sviAutori = _autorController.SearchAutori(string.Empty).ToList();
+
+            var autorKnjigaDao = new AutorKnjigaDAO();
+            var trenutneVeze = autorKnjigaDao.GetAll()
+                .Where(ak => ak.KnjigaId == knjigaModel.Id)
+                .ToList();
+
+            var prviLink = trenutneVeze.FirstOrDefault();
+            var trenutniAutor = prviLink != null
+                ? sviAutori.FirstOrDefault(a => a.Id == prviLink.AutorId)
+                : null;
+
+            var dialog = new IzmeniKnjiguWindow(knjigaModel, sviAutori, trenutniAutor)
+            {
+                Owner = this,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+
+            if (dialog.ShowDialog() == true)
+            {
+                _knjigaController.Update(dialog.Knjiga);
+
+                if (dialog.AutorPromijenjen)
+                {
+                    autorKnjigaDao.RemoveAllByKnjiga(dialog.Knjiga.Id);
+
+                    if (dialog.IzabraniAutor != null)
+                    {
+                        autorKnjigaDao.AddAutorKnjiga(new AutorKnjiga
+                        {
+                            AutorId = dialog.IzabraniAutor.Id,
+                            KnjigaId = dialog.Knjiga.Id
+                        });
+                    }
+                }
+
+                Update();
+            }
         }
     }
 

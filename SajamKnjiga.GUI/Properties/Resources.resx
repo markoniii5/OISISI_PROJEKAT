@@ -291,4 +291,57 @@ Verzija 1.0
 	<data name="MsgSelectBookForPurchase" xml:space="preserve">
   <value>Izaberite knjigu iz liste želja za kupovinu.</value>
 </data>
+
+<data name="EditBookTitle" xml:space="preserve"><value>Izmeni knjigu</value></data>
+<data name="SelectAuthorTitle" xml:space="preserve"><value>Izaberi autora</value></data>
+<data name="FieldIsbnReq" xml:space="preserve"><value>ISBN *</value></data>
+<data name="FieldBookTitleReq" xml:space="preserve"><value>Naziv *</value></data>
+<data name="FieldPriceReq" xml:space="preserve"><value>Cena *</value></data>
+<data name="FieldYearReq" xml:space="preserve"><value>Godina izdanja *</value></data>
+<data name="FieldGenreReq" xml:space="preserve"><value>Žanr *</value></data>
+<data name="FieldAuthorReq" xml:space="preserve"><value>Autor *</value></data>
+<data name="AddAuthorTooltip" xml:space="preserve"><value>Dodaj autora</value></data>
+<data name="RemoveAuthorTooltip" xml:space="preserve"><value>Ukloni autora</value></data>
+<data name="MsgRequiredFields" xml:space="preserve"><value>Popunite sva obavezna polja.</value></data>
+<data name="MsgInvalidPrice" xml:space="preserve"><value>Unesite ispravnu cenu.</value></data>
+<data name="MsgInvalidYear" xml:space="preserve"><value>Unesite ispravnu godinu izdanja.</value></data>
+<data name="MsgSelectAuthorFirst" xml:space="preserve"><value>Izaberite autora iz liste.</value></data>
+
+	<data name="AddAuthorTitle" xml:space="preserve"><value>Dodaj autora</value></data>
+	<data name="EditAuthorTitle" xml:space="preserve"><value>Izmeni autora</value></data>
+	<data name="SelectAuthorTitle" xml:space="preserve"><value>Izaberi autora</value></data>
+	<data name="AddBookTitle" xml:space="preserve"><value>Dodaj knjigu</value></data>
+	<data name="EditBookTitle" xml:space="preserve"><value>Izmeni knjigu</value></data>
+	<data name="FieldIsbnReq" xml:space="preserve"><value>ISBN *</value></data>
+	<data name="FieldBookTitleReq" xml:space="preserve"><value>Naziv *</value></data>
+	<data name="FieldPriceReq" xml:space="preserve"><value>Cena *</value></data>
+	<data name="FieldYearReq" xml:space="preserve"><value>Godina izdanja *</value></data>
+	<data name="FieldGenreReq" xml:space="preserve"><value>Žanr *</value></data>
+	<data name="FieldAuthorReq" xml:space="preserve"><value>Autor *</value></data>
+	<data name="AddAuthorTooltip" xml:space="preserve"><value>Dodaj autora</value></data>
+	<data name="RemoveAuthorTooltip" xml:space="preserve"><value>Ukloni autora</value></data>
+	<data name="MsgRequiredFields" xml:space="preserve"><value>Popunite sva obavezna polja.</value></data>
+	<data name="MsgInvalidPrice" xml:space="preserve"><value>Unesite ispravnu cenu.</value></data>
+	<data name="MsgInvalidYear" xml:space="preserve"><value>Unesite ispravnu godinu izdanja.</value></data>
+	<data name="MsgSelectAuthorFirst" xml:space="preserve"><value>Izaberite autora iz liste.</value></data>
+
+	<data name="MsgInfoTitle" xml:space="preserve"><value>Obavještenje</value></data>
+	<data name="MsgErrorTitle" xml:space="preserve"><value>Greška</value></data>
+	<data name="MsgConfirmDeleteTitle" xml:space="preserve"><value>Potvrda brisanja</value></data>
+	<data name="MsgDependencyTitle" xml:space="preserve"><value>Referencijalna zavisnost</value></data>
+	<data name="MsgSelectAuthorEdit" xml:space="preserve"><value>Izaberi autora iz tabele za izmjenu.</value></data>
+	<data name="MsgSelectBookEdit" xml:space="preserve"><value>Izaberi knjigu iz tabele za izmjenu.</value></data>
+	<data name="MsgSelectVisitorEdit" xml:space="preserve"><value>Izaberi posjetioca iz tabele za izmjenu.</value></data>
+	<data name="MsgSelectAuthorDelete" xml:space="preserve"><value>Izaberi autora iz tabele za brisanje.</value></data>
+	<data name="MsgSelectBookDelete" xml:space="preserve"><value>Izaberi knjigu iz tabele za brisanje.</value></data>
+	<data name="MsgSelectVisitorDelete" xml:space="preserve"><value>Izaberi posjetioca iz tabele za brisanje.</value></data>
+	<data name="MsgConfirmDeleteAuthor" xml:space="preserve"><value>Da li ste sigurni da želite da obrišete autora "{0}"?</value></data>
+	<data name="MsgConfirmDeleteBook" xml:space="preserve"><value>Da li ste sigurni da želite da obrišete knjigu "{0}"?</value></data>
+	<data name="MsgConfirmDeleteVisitor" xml:space="preserve"><value>Da li ste sigurni da želite da obrišete posjetioca "{0}"?</value></data>
+	<data name="MsgAuthorHasBooks" xml:space="preserve"><value>Nije moguće obrisati autora jer postoje knjige povezane sa njim.</value></data>
+	<data name="MsgBookHasDependencies" xml:space="preserve"><value>Nije moguće obrisati knjigu jer je povezana sa autorom, kupovinom ili listom želja.</value></data>
+	<data name="MsgVisitorHasPurchases" xml:space="preserve"><value>Nije moguće obrisati posjetioca jer ima evidentirane kupovine.</value></data>
+	<data name="MsgNoAddresses" xml:space="preserve"><value>Nema unijetih adresa. Prvo dodaj adresu.</value></data>
+	<data name="MsgAddressNotFound" xml:space="preserve"><value>Izabrana adresa nije pronađena.</value></data>
+	<data name="MsgAutoSaveInfo" xml:space="preserve"><value>Podaci se automatski čuvaju nakon svake izmjene.</value></data>
 </root>
