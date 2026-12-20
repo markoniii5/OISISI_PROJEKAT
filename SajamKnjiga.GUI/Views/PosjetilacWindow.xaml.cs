@@ -6,9 +6,9 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.IO;
+using System.Linq;
 using System.Windows;
-using System.Windows.Controls;
+using SajamKnjiga.GUI.Views;
 
 namespace SajamKnjiga.GUI.Views
 {
@@ -21,13 +21,15 @@ namespace SajamKnjiga.GUI.Views
         public Array Statusi { get; }
 
         private readonly PosjetilacController _posjetilacController;
-        private readonly Posjetilac? _posjetilacObj;
         private readonly IEnumerable<Knjiga>? _sveKnjige;
+        private readonly int? _pocetnaAdresaId;
+        private readonly string _pocetniTekstAdrese;
+
         public PosjetilacWindow(
-              PosjetilacController posjetilacController,
-              IEnumerable<Adresa> adrese,
-              PosjetilacDTO? postojeciPosjetilac = null,
-              IEnumerable<Knjiga>? sveKnjige = null)
+            PosjetilacController posjetilacController,
+            IEnumerable<Adresa> adrese,
+            PosjetilacDTO? postojeciPosjetilac = null,
+            IEnumerable<Knjiga>? sveKnjige = null)
         {
             InitializeComponent();
 
@@ -35,6 +37,7 @@ namespace SajamKnjiga.GUI.Views
             _sveKnjige = sveKnjige;
             Adrese = new ObservableCollection<Adresa>(adrese);
             Statusi = Enum.GetValues(typeof(StatusPosjetioca));
+
             PosjetilacDto = postojeciPosjetilac == null
                 ? new PosjetilacDTO()
                 : new PosjetilacDTO
@@ -52,6 +55,17 @@ namespace SajamKnjiga.GUI.Views
                     ProsecnaOcenaRecenzija = postojeciPosjetilac.ProsecnaOcenaRecenzija
                 };
 
+            _pocetnaAdresaId = postojeciPosjetilac?.AdresaId;
+
+            Adresa? postojecaAdresa =
+                Adrese.FirstOrDefault(a => a.Id == PosjetilacDto.AdresaId);
+
+            PosjetilacDto.AdresaTekst = postojecaAdresa == null
+                ? string.Empty
+                : FormatAdresa(postojecaAdresa);
+
+            _pocetniTekstAdrese = PosjetilacDto.AdresaTekst;
+
             Title = postojeciPosjetilac == null
                 ? "Dodavanje posjetioca"
                 : "Izmjena posjetioca";
@@ -68,12 +82,50 @@ namespace SajamKnjiga.GUI.Views
                 UcitajZelje(_sveKnjige);
         }
 
-        private void PosjetilacDto_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+        private static string FormatAdresa(Adresa adresa)
         {
-            ProvjeriValidnost();
+            string ulicaIBroj = $"{adresa.Ulica} {adresa.Broj}".Trim();
+
+            return string.Join(
+                ", ",
+                new[] { ulicaIBroj, adresa.Grad, adresa.Drzava }
+                    .Where(dio => !string.IsNullOrWhiteSpace(dio)));
         }
 
-        private void Adresa_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private static bool TryParseAdresa(string tekst, out Adresa adresa)
+        {
+            adresa = null!;
+
+            string[] dijelovi = tekst.Split(
+                ',',
+                StringSplitOptions.TrimEntries |
+                StringSplitOptions.RemoveEmptyEntries);
+
+            // Format: "Ulica i broj, Grad" ili "Ulica i broj, Grad, Država".
+            if (dijelovi.Length < 2 || dijelovi.Length > 3)
+                return false;
+
+            int razmak = dijelovi[0].LastIndexOf(' ');
+            if (razmak <= 0 || razmak == dijelovi[0].Length - 1)
+                return false;
+
+            string ulica = dijelovi[0][..razmak].Trim();
+            string broj = dijelovi[0][(razmak + 1)..].Trim();
+            string grad = dijelovi[1].Trim();
+            string drzava = dijelovi.Length == 3 ? dijelovi[2].Trim() : string.Empty;
+
+            if (string.IsNullOrWhiteSpace(ulica) ||
+                string.IsNullOrWhiteSpace(broj) ||
+                string.IsNullOrWhiteSpace(grad))
+                return false;
+
+            adresa = new Adresa(ulica, broj, grad, drzava);
+            return true;
+        }
+
+        private void PosjetilacDto_PropertyChanged(
+            object? sender,
+            PropertyChangedEventArgs e)
         {
             ProvjeriValidnost();
         }
@@ -92,7 +144,7 @@ namespace SajamKnjiga.GUI.Views
                 !string.IsNullOrWhiteSpace(PosjetilacDto.Ime) &&
                 !string.IsNullOrWhiteSpace(PosjetilacDto.Prezime) &&
                 PosjetilacDto.DatumRodjenja != default &&
-                AdresaComboBox.SelectedItem is Adresa &&
+                TryParseAdresa(PosjetilacDto.AdresaTekst, out _) &&
                 !string.IsNullOrWhiteSpace(PosjetilacDto.KontaktTelefon) &&
                 PosjetilacDto.Email.Contains('@') &&
                 !string.IsNullOrWhiteSpace(PosjetilacDto.BrojClanskeKarte) &&
@@ -106,44 +158,46 @@ namespace SajamKnjiga.GUI.Views
             if (!PotvrdiDugme.IsEnabled)
                 return;
 
+            if (_pocetnaAdresaId.HasValue &&
+                PosjetilacDto.AdresaTekst == _pocetniTekstAdrese)
+            {
+                PosjetilacDto.AdresaId = _pocetnaAdresaId.Value;
+            }
+            else
+            {
+                if (!TryParseAdresa(PosjetilacDto.AdresaTekst, out Adresa novaAdresa))
+                    return;
+
+                Adresa? postojecaAdresa = Adrese.FirstOrDefault(a =>
+                    string.Equals(a.Ulica, novaAdresa.Ulica, StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(a.Broj, novaAdresa.Broj, StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(a.Grad, novaAdresa.Grad, StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(a.Drzava, novaAdresa.Drzava, StringComparison.OrdinalIgnoreCase));
+
+                Adresa sacuvanaAdresa = postojecaAdresa
+                    ?? _posjetilacController.AddAdresa(novaAdresa);
+
+                PosjetilacDto.AdresaId = sacuvanaAdresa.Id;
+            }
+
             DialogResult = true;
             Close();
-        }
-
-        private void DodajAdresu_Click(object sender, RoutedEventArgs e)
-        {
-            var dialog = new AdresaWindow
-            {
-                Owner = this
-            };
-
-            if (dialog.ShowDialog() != true || dialog.NovaAdresa is null)
-                return;
-
-            Adresa sacuvanaAdresa =
-                _posjetilacController.AddAdresa(dialog.NovaAdresa);
-
-            Adrese.Add(sacuvanaAdresa);
-            AdresaComboBox.SelectedItem = sacuvanaAdresa;
-            PosjetilacDto.AdresaId = sacuvanaAdresa.Id;
-
-            ProvjeriValidnost();
         }
 
         private void UcitajZelje(IEnumerable<Knjiga> sveKnjige)
         {
             ZeljeKnjige.Clear();
-            if (PosjetilacDto.Id < 0)
-                return;
 
-            foreach (var knjiga in _posjetilacController.GetZeljePosjetioca(PosjetilacDto.Id, sveKnjige))
+            foreach (Knjiga knjiga in
+                     _posjetilacController.GetZeljePosjetioca(PosjetilacDto.Id, sveKnjige))
             {
                 ZeljeKnjige.Add(knjiga);
             }
         }
+
         private void DodajZelju_Click(object sender, RoutedEventArgs e)
         {
-            
+            // Dodavanje stavke liste želja povezaćemo u njenom posebnom koraku.
         }
 
         private void ObrisiZelju_Click(object sender, RoutedEventArgs e)
@@ -170,9 +224,11 @@ namespace SajamKnjiga.GUI.Views
             if (potvrda != MessageBoxResult.Yes)
                 return;
 
-            _posjetilacController.UkloniKnjiguIzListeZelja(PosjetilacDto.Id, izabranaKnjiga.Id);
+            _posjetilacController.UkloniKnjiguIzListeZelja(
+                PosjetilacDto.Id,
+                izabranaKnjiga.Id);
+
             ZeljeKnjige.Remove(izabranaKnjiga);
-            _posjetilacObj?.Zelje.RemoveAll(k => k.Id == izabranaKnjiga.Id);
         }
 
         private void KupovinaZelje_Click(object sender, RoutedEventArgs e)
@@ -205,10 +261,11 @@ namespace SajamKnjiga.GUI.Views
                 DatumKupovine = dialog.RezultatDatumKupovine
             };
 
-            _posjetilacController.UkloniKnjiguIzListeZelja(PosjetilacDto.Id, izabranaKnjiga.Id);
-            ZeljeKnjige.Remove(izabranaKnjiga);
-            _posjetilacObj?.Zelje.RemoveAll(k => k.Id == izabranaKnjiga.Id);
+            _posjetilacController.UkloniKnjiguIzListeZelja(
+                PosjetilacDto.Id,
+                izabranaKnjiga.Id);
 
+            ZeljeKnjige.Remove(izabranaKnjiga);
             KupljeneKnjige.Add(novaKupovina);
         }
     }
