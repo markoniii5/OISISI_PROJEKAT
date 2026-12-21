@@ -18,13 +18,12 @@ Svaki tip entiteta ima svoj fajl, a vrijednosti u jednom redu su odvojene znakom
 
 ## Podjela posla
 
-### Student 1 – Marko Nikolić
+Student 1 – Marko Nikolić
+Modeli: `Posjetilac`, `Kupovina`, `Izdavac`
+DAO i serijalizacija: `PosjetilacDAO`, `KupovinaDAO`, `IzdavacDAO`
+GUI/MVC: `PosjetilacDTO`, `PosjetilacController`, `PosjetilacWindow`
+Funkcionalnosti: prikaz, dodavanje, izmjena i brisanje posjetilaca; lista želja i kupovine; pretraga i sortiranje posjetilaca; statusna i meni traka; postavljanje šefa izdavača; poređenje posjetilaca po knjigama
 
-- Modeli: `Posjetilac`, `Kupovina`, `Izdavac`
-- Serijalizacija i čuvanje podataka: CSV serijalizacija modela `Posjetilac`, `Kupovina` i `Izdavac`
-- DAO : `IzdavacDAO`, `PosjetilacDAO`, `KupovinaDAO`
-- Konzola: `PosetilacConsoleView`, `IzdavacConsoleView`, `KupovinaConsoleView`
-- Glavni meni : `Program.cs`
 
 ### Student 2 – Nikola Marčeta
 
