@@ -80,6 +80,7 @@ namespace SajamKnjiga.GUI.Views
 
             if (postojeciPosjetilac != null && _sveKnjige != null)
                 UcitajZelje(_sveKnjige);
+                UcitajKupovine(_sveKnjige);
         }
 
         private static string FormatAdresa(Adresa adresa)
@@ -195,26 +196,16 @@ namespace SajamKnjiga.GUI.Views
             }
         }
 
-      
-            private void DodajZelju_Click(object sender, RoutedEventArgs e)
-        {
-            if (PosjetilacDto.Id <= 0)
-            {
-                MessageBox.Show(
-                    "Prvo sačuvajte posjetioca, pa onda dodajte knjige na listu želja.",
-                    "Obavještenje",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Information);
-                return;
-            }
 
+        private void DodajZelju_Click(object sender, RoutedEventArgs e)
+        {
             if (_sveKnjige == null)
             {
                 MessageBox.Show(
-                    "Lista knjiga trenutno nije dostupna.",
-                    "Greška",
+                    "Otvorite izmjenu sačuvanog posjetioca da biste dodali knjigu na listu želja.",
+                    "Obavještenje",
                     MessageBoxButton.OK,
-                    MessageBoxImage.Error);
+                    MessageBoxImage.Information);
                 return;
             }
 
@@ -239,11 +230,8 @@ namespace SajamKnjiga.GUI.Views
                 WindowStartupLocation = WindowStartupLocation.CenterOwner
             };
 
-            if (dialog.ShowDialog() != true ||
-                dialog.IzabranaKnjiga == null)
-            {
+            if (dialog.ShowDialog() != true || dialog.IzabranaKnjiga == null)
                 return;
-            }
 
             bool dodata = _posjetilacController.DodajKnjiguUListuZelja(
                 PosjetilacDto.Id,
@@ -254,7 +242,8 @@ namespace SajamKnjiga.GUI.Views
         }
 
 
-        
+
+
 
         private void ObrisiZelju_Click(object sender, RoutedEventArgs e)
         {
@@ -321,6 +310,19 @@ namespace SajamKnjiga.GUI.Views
                 PosjetilacDto.Id,
                 izabranaKnjiga.Id);
 
+            var novKupovina = new Kupovina
+            {
+                PosjetilacId = PosjetilacDto.Id,
+                KnjigaId = izabranaKnjiga.Id,
+                KnjigaObj = izabranaKnjiga,
+                Ocjena = dialog.RezultatOcena,
+                DatumKupovine = dialog.RezultatDatumKupovine
+            };
+
+            _posjetilacController.AddKupovina(novaKupovina);
+
+
+
             ZeljeKnjige.Remove(izabranaKnjiga);
             KupljeneKnjige.Add(novaKupovina);
         }
@@ -365,6 +367,23 @@ namespace SajamKnjiga.GUI.Views
                 ZeljeKnjige.Add(knjiga);
             }
         }
+
+        private void UcitajKupovine(IEnumerable<Knjiga> sveKnjige)
+        {
+            KupljeneKnjige.Clear();
+
+            foreach (Kupovina kupovina in
+                     _posjetilacController.GetKupovinePosjetioca(PosjetilacDto.Id))
+            {
+                Knjiga? knjiga = sveKnjige.FirstOrDefault(k => k.Id == kupovina.KnjigaId);
+                if (knjiga == null)
+                    continue;
+
+                kupovina.KnjigaObj = knjiga;
+                KupljeneKnjige.Add(kupovina);
+            }
+        }
+
 
     }
 }
