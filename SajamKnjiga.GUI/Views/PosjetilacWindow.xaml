@@ -85,12 +85,46 @@
 
             <TabItem Header="Kupljene">
                 <Grid Margin="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Button Grid.Row="0"
+                Content="Poništi kupovinu"
+                Width="150"
+                Height="30"
+                HorizontalAlignment="Left"
+                Margin="0,0,0,8"
+                Click="PonistiKupovinu_Click"/>
+
                     <DataGrid x:Name="KupljeneGrid"
-                              AutoGenerateColumns="False"
-                              IsReadOnly="True"
-                              ItemsSource="{Binding KupljeneKnjige}"/>
+                  Grid.Row="1"
+                  MinHeight="250"
+                  RowHeight="28"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  CanUserAddRows="False"
+                  ItemsSource="{Binding KupljeneKnjige}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Knjiga"
+                                    Binding="{Binding KnjigaObj.Naziv}"
+                                    Width="*"/>
+                            <DataGridTextColumn Header="Datum kupovine"
+                                    Binding="{Binding DatumKupovine, StringFormat=dd.MM.yyyy}"
+                                    Width="130"/>
+                            <DataGridTextColumn Header="Ocjena"
+                                    Binding="{Binding Ocjena}"
+                                    Width="90"/>
+                            <DataGridTextColumn Header="Komentar"
+                                    Binding="{Binding Komentar}"
+                                    Width="2*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
                 </Grid>
             </TabItem>
+
 
             <TabItem Header="Želje">
                 <Grid Margin="12">

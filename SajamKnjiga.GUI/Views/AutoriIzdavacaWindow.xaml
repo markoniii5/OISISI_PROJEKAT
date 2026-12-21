@@ -23,7 +23,7 @@
                    FontWeight="SemiBold"/>
 
         <DockPanel Grid.Row="2" LastChildFill="True">
-            <TextBlock Text="{loc:Loc SearchLabel}"
+            <TextBlock Text="{loc:LocExtension SearchLabel}"
                        VerticalAlignment="Center"
                        Margin="0,0,8,0"/>
             <TextBox x:Name="PretragaTextBox"
@@ -39,12 +39,12 @@
                   CanUserAddRows="False"
                   SelectionMode="Single">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="{loc:Loc ColFirstName}" Binding="{Binding Ime}" Width="120"/>
-                <DataGridTextColumn Header="{loc:Loc ColLastName}" Binding="{Binding Prezime}" Width="130"/>
-                <DataGridTextColumn Header="{loc:Loc ColBirthDate}" Binding="{Binding DatumRodjenja, StringFormat=dd.MM.yyyy}" Width="125"/>
-                <DataGridTextColumn Header="{loc:Loc ColAddress}" Binding="{Binding AdresaPrikaz}" Width="*"/>
-                <DataGridTextColumn Header="{loc:Loc ColPhone}" Binding="{Binding Telefon}" Width="130"/>
-                <DataGridTextColumn Header="{loc:Loc ColEmail}" Binding="{Binding Email}" Width="190"/>
+                <DataGridTextColumn Header="{loc:LocExtension ColFirstName}" Binding="{Binding Ime}" Width="120"/>
+                <DataGridTextColumn Header="{loc:LocExtension ColLastName}" Binding="{Binding Prezime}" Width="130"/>
+                <DataGridTextColumn Header="{loc:LocExtension ColBirthDate}" Binding="{Binding DatumRodjenja, StringFormat=dd.MM.yyyy}" Width="125"/>
+                <DataGridTextColumn Header="{loc:LocExtension ColAddress}" Binding="{Binding AdresaPrikaz}" Width="*"/>
+                <DataGridTextColumn Header="{loc:LocExtension ColPhone}" Binding="{Binding Telefon}" Width="130"/>
+                <DataGridTextColumn Header="{loc:LocExtension ColEmail}" Binding="{Binding Email}" Width="190"/>
             </DataGrid.Columns>
         </DataGrid>
 
@@ -52,7 +52,7 @@
                 Width="100"
                 HorizontalAlignment="Right"
                 IsCancel="True"
-                Content="{loc:Loc Close}"
+                Content="{loc:LocExtension Close}"
                 Click="Zatvori_Click"/>
     </Grid>
 </Window>

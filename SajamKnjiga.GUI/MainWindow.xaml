@@ -108,13 +108,39 @@
                           ItemsSource="{Binding Posjetioci}"
                           SelectedItem="{Binding SelectedPosjetilac}">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="{loc:Loc ColMembershipCard}" Binding="{Binding BrojClanskeKarte}" Width="150"/>
-                        <DataGridTextColumn Header="{loc:Loc ColFirstName}" Binding="{Binding Ime}" Width="*"/>
-                        <DataGridTextColumn Header="{loc:Loc ColLastName}" Binding="{Binding Prezime}" Width="*"/>
-                        <DataGridTextColumn Header="{loc:Loc ColAddress}" Binding="{Binding AdresaPrikaz}" Width="2*"/>
-                        <DataGridTextColumn Header="{loc:Loc ColStatus}" Binding="{Binding Status}" Width="100"/>
+                        <DataGridTextColumn Header="ID"
+                        Binding="{Binding Id}"
+                        Width="55"/>
+
+                        <DataGridTextColumn Header="{loc:Loc ColMembershipCard}"
+                        Binding="{Binding BrojClanskeKarte}"
+                        Width="150"/>
+
+                        <DataGridTextColumn Header="{loc:Loc ColFirstName}"
+                        Binding="{Binding Ime}"
+                        Width="*"/>
+
+                        <DataGridTextColumn Header="{loc:Loc ColLastName}"
+                        Binding="{Binding Prezime}"
+                        Width="*"/>
+
+                        <DataGridTextColumn Header="{loc:Loc ColAddress}"
+                        Binding="{Binding AdresaPrikaz}"
+                        Width="2*"/>
+
+                        <DataGridTextColumn Header="Godina članstva"
+                        Binding="{Binding TrenutnaGodinaClanstva}"
+                        Width="120"/>
+
+                        <DataGridTextColumn Header="{loc:Loc ColStatus}"
+                        Binding="{Binding Status}"
+                        Width="100"/>
+
+                        <DataGridTextColumn Header="Prosječna ocjena"
+                        Binding="{Binding ProsecnaOcenaRecenzija}"
+                        Width="130"/>
                     </DataGrid.Columns>
-                    
+
                 </DataGrid>
             </TabItem>
             <TabItem Tag="Autori" Header="{loc:Loc TabAuthors}">

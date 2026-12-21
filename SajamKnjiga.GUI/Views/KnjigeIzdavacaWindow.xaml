@@ -27,11 +27,11 @@
                   CanUserAddRows="False"
                   SelectionMode="Single">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="{loc:Loc ColIsbn}" Binding="{Binding Isbn}" Width="140"/>
-                <DataGridTextColumn Header="{loc:Loc ColTitle}" Binding="{Binding Naziv}" Width="*"/>
-                <DataGridTextColumn Header="{loc:Loc ColPrice}" Binding="{Binding Cena, StringFormat=0.00}" Width="100"/>
-                <DataGridTextColumn Header="{loc:Loc ColYear}" Binding="{Binding GodinaIzdanja}" Width="115"/>
-                <DataGridTextColumn Header="{loc:Loc ColGenre}" Binding="{Binding Zanr}" Width="135"/>
+                <DataGridTextColumn Header="{loc:LocExtension ColIsbn}" Binding="{Binding Isbn}" Width="140"/>
+                <DataGridTextColumn Header="{loc:LocExtension ColTitle}" Binding="{Binding Naziv}" Width="*"/>
+                <DataGridTextColumn Header="{loc:LocExtension ColPrice}" Binding="{Binding Cena, StringFormat=0.00}" Width="100"/>
+                <DataGridTextColumn Header="{loc:LocExtension ColYear}" Binding="{Binding GodinaIzdanja}" Width="115"/>
+                <DataGridTextColumn Header="{loc:LocExtension ColGenre}" Binding="{Binding Zanr}" Width="135"/>
             </DataGrid.Columns>
         </DataGrid>
 
@@ -39,7 +39,7 @@
                 Width="100"
                 HorizontalAlignment="Right"
                 IsCancel="True"
-                Content="{loc:Loc Close}"
+                Content="{loc:LocExtension Close}"
                 Click="Zatvori_Click"/>
     </Grid>
 </Window>

@@ -117,6 +117,44 @@ namespace SajamKnjiga.Core.Controllers
                 .ToList();
         }
 
+        public List<Posjetilac> GetPosjetiociKojiZeleObjeKnjige(
+    int prvaKnjigaId,
+    int drugaKnjigaId,
+    IEnumerable<Knjiga> sveKnjige)
+        {
+            return GetAllPosjetioci()
+                .Where(posjetilac =>
+                {
+                    HashSet<int> zeljeneKnjige = GetZeljePosjetioca(
+                            posjetilac.Id,
+                            sveKnjige)
+                        .Select(knjiga => knjiga.Id)
+                        .ToHashSet();
+
+                    return zeljeneKnjige.Contains(prvaKnjigaId) &&
+                           zeljeneKnjige.Contains(drugaKnjigaId);
+                })
+                .ToList();
+        }
+
+        public List<Posjetilac> GetPosjetiociKojiSuKupiliPrvuAliNeDrugu(
+            int prvaKnjigaId,
+            int drugaKnjigaId)
+        {
+            return GetAllPosjetioci()
+                .Where(posjetilac =>
+                {
+                    HashSet<int> kupljeneKnjige = GetKupovinePosjetioca(posjetilac.Id)
+                        .Select(kupovina => kupovina.KnjigaId)
+                        .ToHashSet();
+
+                    return kupljeneKnjige.Contains(prvaKnjigaId) &&
+                           !kupljeneKnjige.Contains(drugaKnjigaId);
+                })
+                .ToList();
+        }
+
+
         public Kupovina AddKupovina(Kupovina kupovina)
         {
             return _kupovinaDAO.AddKupovina(kupovina);

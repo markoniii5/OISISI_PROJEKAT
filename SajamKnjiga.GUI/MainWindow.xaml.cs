@@ -126,7 +126,9 @@ namespace SajamKnjiga.GUI
                 PosjetilacDTO dto = new PosjetilacDTO(posjetilac);
                 Adresa? adresa = adrese.Find(a => a.Id == posjetilac.AdresaId);
 
-                dto.AdresaPrikaz = adresa?.ToString() ?? string.Empty;
+                dto.AdresaPrikaz = adresa == null
+                    ? string.Empty
+                    : $"{adresa.Ulica} {adresa.Broj}, {adresa.Grad}, {adresa.Drzava}";
                 Posjetioci.Add(dto);
             }
 
@@ -377,20 +379,69 @@ namespace SajamKnjiga.GUI
         private void Pretrazi_Click(object sender, RoutedEventArgs e)
         {
             string aktivanTab = NazivAktivnogTaba();
+            string upit = PoljePretrage.Text.Trim();
+
+            if (aktivanTab.Equals("Posjetioci", StringComparison.OrdinalIgnoreCase))
+            {
+                string[] rijeci = upit.Split(
+                    ',',
+                    StringSplitOptions.TrimEntries |
+                    StringSplitOptions.RemoveEmptyEntries);
+
+                IEnumerable<Posjetilac> rezultat = _posjetilacController.GetAllPosjetioci();
+
+                if (rijeci.Length == 1)
+                {
+                    rezultat = rezultat.Where(p =>
+                        p.Prezime.Contains(rijeci[0], StringComparison.OrdinalIgnoreCase));
+                }
+                else if (rijeci.Length == 2)
+                {
+                    rezultat = rezultat.Where(p =>
+                        p.Prezime.Contains(rijeci[0], StringComparison.OrdinalIgnoreCase) &&
+                        p.Ime.Contains(rijeci[1], StringComparison.OrdinalIgnoreCase));
+                }
+                else if (rijeci.Length == 3)
+                {
+                    rezultat = rezultat.Where(p =>
+                        p.BrojClanskeKarte.Contains(rijeci[0], StringComparison.OrdinalIgnoreCase) &&
+                        p.Ime.Contains(rijeci[1], StringComparison.OrdinalIgnoreCase) &&
+                        p.Prezime.Contains(rijeci[2], StringComparison.OrdinalIgnoreCase));
+                }
+                else if (rijeci.Length > 3)
+                {
+                    rezultat = Enumerable.Empty<Posjetilac>();
+                }
+
+                List<Adresa> adrese = _posjetilacController.GetAllAdrese();
+                Posjetioci.Clear();
+
+                foreach (Posjetilac posjetilac in rezultat)
+                {
+                    PosjetilacDTO dto = new PosjetilacDTO(posjetilac);
+                    dto.AdresaPrikaz = adrese
+                        .Find(a => a.Id == posjetilac.AdresaId)?.ToString()
+                        ?? string.Empty;
+                    Posjetioci.Add(dto);
+                }
+
+                return;
+            }
 
             if (aktivanTab.Equals("Autori", StringComparison.OrdinalIgnoreCase))
             {
-                _filtriraniAutori = _autorController.SearchAutori(PoljePretrage.Text).ToList();
+                _filtriraniAutori = _autorController.SearchAutori(upit).ToList();
                 _autorStranica = 1;
             }
             else if (aktivanTab.Equals("Knjige", StringComparison.OrdinalIgnoreCase))
             {
-                _filtriraneKnjige = _knjigaController.SearchKnjige(PoljePretrage.Text).ToList();
+                _filtriraneKnjige = _knjigaController.SearchKnjige(upit).ToList();
                 _knjigaStranica = 1;
             }
 
             OsvjeziPrikaz();
         }
+
 
         private void Window_KeyDown(object sender, KeyEventArgs e)
         {
@@ -792,6 +843,8 @@ namespace SajamKnjiga.GUI
 
             dialog.ShowDialog();
         }
+
+
     }
 
 }

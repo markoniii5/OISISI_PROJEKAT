@@ -324,5 +324,47 @@ namespace SajamKnjiga.GUI.Views
             ZeljeKnjige.Remove(izabranaKnjiga);
             KupljeneKnjige.Add(novaKupovina);
         }
+        private void PonistiKupovinu_Click(object sender, RoutedEventArgs e)
+        {
+            if (KupljeneGrid.SelectedItem is not Kupovina kupovina)
+            {
+                MessageBox.Show(
+                    this,
+                    "Izaberite kupovinu koju želite poništiti.",
+                    "Obavještenje",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                return;
+            }
+
+            MessageBoxResult potvrda = MessageBox.Show(
+                this,
+                "Poništiti kupovinu i vratiti knjigu na listu želja?",
+                "Potvrda",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
+
+            if (potvrda != MessageBoxResult.Yes)
+                return;
+
+            if (!_posjetilacController.UkloniKupovinu(kupovina.Id))
+                return;
+
+            _posjetilacController.DodajKnjiguUListuZelja(
+                PosjetilacDto.Id,
+                kupovina.KnjigaId);
+
+            KupljeneKnjige.Remove(kupovina);
+
+            Knjiga? knjiga = _sveKnjige?.FirstOrDefault(
+                k => k.Id == kupovina.KnjigaId);
+
+            if (knjiga != null &&
+                !ZeljeKnjige.Any(k => k.Id == knjiga.Id))
+            {
+                ZeljeKnjige.Add(knjiga);
+            }
+        }
+
     }
 }

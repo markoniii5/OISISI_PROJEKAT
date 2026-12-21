@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:SajamKnjiga.GUI.Views"
         xmlns:loc="clr-namespace:SajamKnjiga.GUI.Localization"
         mc:Ignorable="d"
-        Title="{loc:Loc KnjigaWindowTitle}" Height="320" Width="380"
+        Title="{loc:LocExtension KnjigaWindowTitle}" Height="320" Width="380"
         WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize">
     <Grid Margin="16">
@@ -24,29 +24,29 @@
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
-        <Label Grid.Row="0" Grid.Column="0" Content="{loc:Loc LabelIsbn}" />
+        <Label Grid.Row="0" Grid.Column="0" Content="{loc:LocExtension LabelIsbn}" />
         <TextBox Grid.Row="0" Grid.Column="1" Margin="0,2"
                  Text="{Binding Path=KnjigaDto.Isbn, UpdateSourceTrigger=PropertyChanged}" />
 
-        <Label Grid.Row="1" Grid.Column="0" Content="{loc:Loc LabelNaziv}" />
+        <Label Grid.Row="1" Grid.Column="0" Content="{loc:LocExtension LabelNaziv}" />
         <TextBox Grid.Row="1" Grid.Column="1" Margin="0,2"
                  Text="{Binding Path=KnjigaDto.Naziv, UpdateSourceTrigger=PropertyChanged}" />
 
-        <Label Grid.Row="2" Grid.Column="0" Content="{loc:Loc LabelCena}" />
+        <Label Grid.Row="2" Grid.Column="0" Content="{loc:LocExtension LabelCena}" />
         <TextBox Grid.Row="2" Grid.Column="1" Margin="0,2"
                  Text="{Binding Path=KnjigaDto.Cena, UpdateSourceTrigger=PropertyChanged}" />
 
-        <Label Grid.Row="3" Grid.Column="0" Content="{loc:Loc LabelGodinaIzdanja}" />
+        <Label Grid.Row="3" Grid.Column="0" Content="{loc:LocExtension LabelGodinaIzdanja}" />
         <TextBox Grid.Row="3" Grid.Column="1" Margin="0,2"
                  Text="{Binding Path=KnjigaDto.GodinaIzdanja, UpdateSourceTrigger=PropertyChanged}" />
 
-        <Label Grid.Row="4" Grid.Column="0" Content="{loc:Loc LabelZanr}" />
+        <Label Grid.Row="4" Grid.Column="0" Content="{loc:LocExtension LabelZanr}" />
         <TextBox Grid.Row="4" Grid.Column="1" Margin="0,2"
                  Text="{Binding Path=KnjigaDto.Zanr, UpdateSourceTrigger=PropertyChanged}" />
 
         <StackPanel Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
-            <Button Content="{loc:Loc BtnCancel}" Width="85" IsCancel="True" />
-            <Button x:Name="PotvrdiDugme" Content="{loc:Loc BtnOk}" Width="85" Margin="8,0,0,0" IsDefault="True" Click="Sacuvaj_Click" />
+            <Button Content="{loc:LocExtension BtnCancel}" Width="85" IsCancel="True" />
+            <Button x:Name="PotvrdiDugme" Content="{loc:LocExtension BtnOk}" Width="85" Margin="8,0,0,0" IsDefault="True" Click="Sacuvaj_Click" />
         </StackPanel>
     </Grid>
 </Window>

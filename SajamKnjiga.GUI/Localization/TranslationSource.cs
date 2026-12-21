@@ -1,19 +1,20 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.ComponentModel;
 using System.Globalization;
 using System.Resources;
-using System.Text;
 using System.Windows.Data;
+using System.Windows.Markup;
 
 namespace SajamKnjiga.GUI.Localization
 {
     public sealed class TranslationSource : INotifyPropertyChanged
     {
-        public static TranslationSource Instance { get; } = new TranslationSource();
+        public static TranslationSource Instance { get; } = new();
 
-        private readonly ResourceManager _resourceManager = Properties.Resources.ResourceManager;
-        private CultureInfo _currentCulture = new CultureInfo("sr-RS");
+        private readonly ResourceManager _resourceManager =
+            Properties.Resources.ResourceManager;
+
+        private CultureInfo _currentCulture = new("sr-RS");
 
         public string this[string key]
         {
@@ -29,26 +30,42 @@ namespace SajamKnjiga.GUI.Localization
             get => _currentCulture;
             set
             {
-                if (!Equals(_currentCulture, value))
-                {
-                    _currentCulture = value;
-                    CultureInfo.DefaultThreadCurrentCulture = value;
-                    CultureInfo.DefaultThreadCurrentUICulture = value;
-                    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string.Empty));
-                }
+                if (Equals(_currentCulture, value))
+                    return;
+
+                _currentCulture = value;
+                CultureInfo.DefaultThreadCurrentCulture = value;
+                CultureInfo.DefaultThreadCurrentUICulture = value;
+                PropertyChanged?.Invoke(
+                    this,
+                    new PropertyChangedEventArgs(string.Empty));
             }
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;
     }
 
-    public sealed class LocExtension : Binding
+    [MarkupExtensionReturnType(typeof(string))]
+    public sealed class LocExtension : MarkupExtension
     {
-        public LocExtension(string name)
-            : base($"[{name}]")
+        public string Key { get; set; } = string.Empty;
+
+        public LocExtension()
         {
-            Mode = BindingMode.OneWay;
-            Source = TranslationSource.Instance;
+        }
+
+        public LocExtension(string key)
+        {
+            Key = key;
+        }
+
+        public override object ProvideValue(IServiceProvider serviceProvider)
+        {
+            return new Binding($"[{Key}]")
+            {
+                Source = TranslationSource.Instance,
+                Mode = BindingMode.OneWay
+            };
         }
     }
 }

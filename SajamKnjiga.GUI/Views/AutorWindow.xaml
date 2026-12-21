@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:SajamKnjiga.GUI.Views"
         xmlns:loc="clr-namespace:SajamKnjiga.GUI.Localization"
         mc:Ignorable="d"
-        Title="{loc:Loc AutorWindowTitle}" Height="320" Width="380"
+        Title="{loc:LocExtension AutorWindowTitle}" Height="320" Width="380"
         WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize">
 
@@ -26,29 +26,29 @@
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
-        <Label Grid.Row="0" Grid.Column="0" Content="{loc:Loc LabelIme}" />
+        <Label Grid.Row="0" Grid.Column="0" Content="{loc:LocExtension LabelIme}" />
         <TextBox Grid.Row="0" Grid.Column="1" Margin="0,2"
                  Text="{Binding Path=AutorDto.Ime, UpdateSourceTrigger=PropertyChanged}" />
 
-        <Label Grid.Row="1" Grid.Column="0" Content="{loc:Loc LabelPrezime}" />
+        <Label Grid.Row="1" Grid.Column="0" Content="{loc:LocExtension LabelPrezime}" />
         <TextBox Grid.Row="1" Grid.Column="1" Margin="0,2"
                  Text="{Binding Path=AutorDto.Prezime, UpdateSourceTrigger=PropertyChanged}" />
 
-        <Label Grid.Row="2" Grid.Column="0" Content="{loc:Loc LabelBrojLicneKarte}" />
+        <Label Grid.Row="2" Grid.Column="0" Content="{loc:LocExtension LabelBrojLicneKarte}" />
         <TextBox Grid.Row="2" Grid.Column="1" Margin="0,2"
                  Text="{Binding Path=AutorDto.BrojLicneKarte, UpdateSourceTrigger=PropertyChanged}" />
 
-        <Label Grid.Row="3" Grid.Column="0" Content="{loc:Loc LabelDatumRodjenja}" />
+        <Label Grid.Row="3" Grid.Column="0" Content="{loc:LocExtension LabelDatumRodjenja}" />
         <DatePicker Grid.Row="3" Grid.Column="1" Margin="0,2"
                     SelectedDate="{Binding Path=AutorDto.DatumRodjenja, UpdateSourceTrigger=PropertyChanged}" />
 
-        <Label Grid.Row="4" Grid.Column="0" Content="{loc:Loc LabelEmail}" />
+        <Label Grid.Row="4" Grid.Column="0" Content="{loc:LocExtension LabelEmail}" />
         <TextBox Grid.Row="4" Grid.Column="1" Margin="0,2"
                  Text="{Binding Path=AutorDto.Email, UpdateSourceTrigger=PropertyChanged}" />
 
         <StackPanel Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
-            <Button Content="{loc:Loc BtnCancel}" Width="85" IsCancel="True" />
-            <Button x:Name="PotvrdiDugme" Content="{loc:Loc BtnOk}" Width="85" Margin="8,0,0,0" IsDefault="True" Click="Sacuvaj_Click" />
+            <Button Content="{loc:LocExtension BtnCancel}" Width="85" IsCancel="True" />
+            <Button x:Name="PotvrdiDugme" Content="{loc:LocExtension BtnOk}" Width="85" Margin="8,0,0,0" IsDefault="True" Click="Sacuvaj_Click" />
         </StackPanel>
     </Grid>
 </Window>
