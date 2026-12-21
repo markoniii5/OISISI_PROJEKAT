@@ -86,8 +86,10 @@ namespace SajamKnjiga.GUI.Views
             ProvjeriValidnost();
 
             if (postojeciPosjetilac != null && _sveKnjige != null)
+            {
                 UcitajZelje(_sveKnjige);
                 UcitajKupovine(_sveKnjige);
+            }
         }
 
         private static string FormatAdresa(Adresa adresa)
