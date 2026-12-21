@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:SajamKnjiga.GUI"
         xmlns:loc="clr-namespace:SajamKnjiga.GUI.Localization"
         mc:Ignorable="d"
-        Title="{loc:Loc AppTitle}"
+        Title="Sajam knjiga"
         WindowStartupLocation="CenterScreen"
         KeyDown="Window_KeyDown">
     <DockPanel>
@@ -14,6 +14,33 @@
             <MenuItem Header="{loc:Loc MenuFile}">
                 <MenuItem Header="{loc:Loc New}" Click="Novi_Click" InputGestureText="Ctrl+N"/>
                 <MenuItem Header="{loc:Loc Save}" Click="Sacuvaj_Click" InputGestureText="Ctrl+S"/>
+                <MenuItem Header="Otvori">
+                    <MenuItem Header="{loc:Loc TabVisitors}"
+              Click="OtvoriPosjetioce_Click"/>
+                    <MenuItem Header="{loc:Loc TabBooks}"
+              Click="OtvoriKnjige_Click"/>
+                    <MenuItem Header="{loc:Loc TabAuthors}"
+              Click="OtvoriAutore_Click"/>
+                    <MenuItem Header="{loc:Loc TabPublishers}"
+              Click="OtvoriIzdavace_Click"/>
+                </MenuItem>
+
+                <MenuItem Header="Otvori">
+                    <MenuItem Header="{loc:Loc TabVisitors}"
+              InputGestureText="Ctrl+1"
+              Click="OtvoriPosjetioce_Click"/>
+                    <MenuItem Header="{loc:Loc TabBooks}"
+              InputGestureText="Ctrl+2"
+              Click="OtvoriKnjige_Click"/>
+                    <MenuItem Header="{loc:Loc TabAuthors}"
+              InputGestureText="Ctrl+3"
+              Click="OtvoriAutore_Click"/>
+                    <MenuItem Header="{loc:Loc TabPublishers}"
+              InputGestureText="Ctrl+4"
+              Click="OtvoriIzdavace_Click"/>
+                </MenuItem>
+
+
                 <Separator/>
                 <MenuItem Header="{loc:Loc Close}" Click="Zatvori_Click"/>
             </MenuItem>
@@ -68,6 +95,12 @@
                         ToolTip="{loc:Loc BtnPublisherAuthors}"
                         Padding="8,2"
                         VerticalAlignment="Center"/>
+                <Button Click="PostaviSefaIzdavaca_Click"
+                        Content="Postavi šefa"
+                        ToolTip="Postavi šefa izabranog izdavača"
+                        Padding="8,2"
+                        VerticalAlignment="Center"/>
+
             </ToolBar>
         </DockPanel>
 
@@ -101,47 +134,54 @@
         <TabControl x:Name="Tabovi" SelectionChanged="Tabovi_SelectionChanged">
             <TabItem Tag="Posjetioci" Header="{loc:Loc TabVisitors}">
                 <DataGrid x:Name="TabelaPosjetilaca"
-                          AutoGenerateColumns="False"
-                          IsReadOnly="True"
-                          SelectionMode="Single"
-                          CanUserAddRows="False"
-                          ItemsSource="{Binding Posjetioci}"
-                          SelectedItem="{Binding SelectedPosjetilac}">
+          AutoGenerateColumns="False"
+          IsReadOnly="True"
+          SelectionMode="Single"
+          CanUserAddRows="False"
+          Sorting="TabelaPosjetilaca_Sorting"
+          ItemsSource="{Binding Posjetioci}"
+          SelectedItem="{Binding SelectedPosjetilac}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="ID"
-                        Binding="{Binding Id}"
-                        Width="55"/>
+                            Binding="{Binding Id}"
+                            Width="55"/>
 
                         <DataGridTextColumn Header="{loc:Loc ColMembershipCard}"
-                        Binding="{Binding BrojClanskeKarte}"
-                        Width="150"/>
+                            Binding="{Binding BrojClanskeKarte}"
+                            SortMemberPath="BrojClanskeKarte"
+                            Width="150"/>
 
                         <DataGridTextColumn Header="{loc:Loc ColFirstName}"
-                        Binding="{Binding Ime}"
-                        Width="*"/>
+                            Binding="{Binding Ime}"
+                            SortMemberPath="Ime"
+                            Width="*"/>
 
                         <DataGridTextColumn Header="{loc:Loc ColLastName}"
-                        Binding="{Binding Prezime}"
-                        Width="*"/>
+                            Binding="{Binding Prezime}"
+                            SortMemberPath="Prezime"
+                            Width="*"/>
 
                         <DataGridTextColumn Header="{loc:Loc ColAddress}"
-                        Binding="{Binding AdresaPrikaz}"
-                        Width="2*"/>
+                            Binding="{Binding AdresaPrikaz}"
+                            Width="2*"/>
 
                         <DataGridTextColumn Header="Godina članstva"
-                        Binding="{Binding TrenutnaGodinaClanstva}"
-                        Width="120"/>
+                            Binding="{Binding TrenutnaGodinaClanstva}"
+                            SortMemberPath="TrenutnaGodinaClanstva"
+                            Width="120"/>
 
                         <DataGridTextColumn Header="{loc:Loc ColStatus}"
-                        Binding="{Binding Status}"
-                        Width="100"/>
+                            Binding="{Binding Status}"
+                            SortMemberPath="Status"
+                            Width="100"/>
 
                         <DataGridTextColumn Header="Prosječna ocjena"
-                        Binding="{Binding ProsecnaOcenaRecenzija}"
-                        Width="130"/>
+                            Binding="{Binding ProsecnaOcenaRecenzija}"
+                            SortMemberPath="ProsecnaOcenaRecenzija"
+                            Width="130"/>
                     </DataGrid.Columns>
-
                 </DataGrid>
+
             </TabItem>
             <TabItem Tag="Autori" Header="{loc:Loc TabAuthors}">
                 <DataGrid x:Name="TabelaAutora"

@@ -11,6 +11,10 @@ namespace SajamKnjiga.Core.Controllers
         private readonly IzdavacDAO _izdavacDao = new();
         private readonly IzdavacKnjigaDAO _vezeDao = new();
         private readonly AutorKnjigaDAO _autorKnjigaDao = new();
+
+        private readonly AutorDAO _autorDao = new();
+        private readonly KnjigaDAO _knjigaDao = new();
+
         public List<Izdavac> GetAllIzdavaci()
         {
             return _izdavacDao.GetAllIzdavaci();
@@ -85,5 +89,36 @@ namespace SajamKnjiga.Core.Controllers
                 .ThenBy(a => a.Ime)
                 .ToList();
         }
+
+
+        public bool PostaviSefaIzdavaca(int izdavacId, int autorId)
+        {
+            Izdavac? izdavac = _izdavacDao.GetAllIzdavaci()
+                .FirstOrDefault(i => i.Id == izdavacId);
+
+            Autor? autor = _autorDao.GetAllAutori()
+                .FirstOrDefault(a => a.Id == autorId);
+
+            if (izdavac == null || autor == null || autor.GodineIskustva < 5)
+                return false;
+
+            List<Autor> autoriIzdavaca = GetAutoriIzdavaca(
+                izdavac,
+                _knjigaDao.GetAllKnjige(),
+                _autorDao.GetAllAutori());
+
+            if (!autoriIzdavaca.Any(a => a.Id == autorId))
+                return false;
+
+            izdavac.SefIzdavaca = autor;
+            izdavac.SefIzdavacaId = autor.Id;
+
+            if (_izdavacDao.UpdateIzdavac(izdavac) == null)
+                return false;
+
+            NotifyObservers();
+            return true;
+        }
+
     }
 }

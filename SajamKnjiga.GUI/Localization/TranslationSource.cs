@@ -3,24 +3,27 @@ using System.ComponentModel;
 using System.Globalization;
 using System.Resources;
 using System.Windows.Data;
-using System.Windows.Markup;
 
 namespace SajamKnjiga.GUI.Localization
 {
     public sealed class TranslationSource : INotifyPropertyChanged
     {
-        public static TranslationSource Instance { get; } = new();
+        public static TranslationSource Instance { get; } =
+            new TranslationSource();
 
         private readonly ResourceManager _resourceManager =
             Properties.Resources.ResourceManager;
 
-        private CultureInfo _currentCulture = new("sr-RS");
+        private CultureInfo _currentCulture =
+            new CultureInfo("sr-RS");
 
         public string this[string key]
         {
             get
             {
-                string? value = _resourceManager.GetString(key, _currentCulture);
+                string? value =
+                    _resourceManager.GetString(key, _currentCulture);
+
                 return value ?? $"!{key}!";
             }
         }
@@ -36,6 +39,7 @@ namespace SajamKnjiga.GUI.Localization
                 _currentCulture = value;
                 CultureInfo.DefaultThreadCurrentCulture = value;
                 CultureInfo.DefaultThreadCurrentUICulture = value;
+
                 PropertyChanged?.Invoke(
                     this,
                     new PropertyChangedEventArgs(string.Empty));
@@ -45,27 +49,13 @@ namespace SajamKnjiga.GUI.Localization
         public event PropertyChangedEventHandler? PropertyChanged;
     }
 
-    [MarkupExtensionReturnType(typeof(string))]
-    public sealed class LocExtension : MarkupExtension
+    public sealed class LocExtension : Binding
     {
-        public string Key { get; set; } = string.Empty;
-
-        public LocExtension()
-        {
-        }
-
         public LocExtension(string key)
+            : base($"[{key}]")
         {
-            Key = key;
-        }
-
-        public override object ProvideValue(IServiceProvider serviceProvider)
-        {
-            return new Binding($"[{Key}]")
-            {
-                Source = TranslationSource.Instance,
-                Mode = BindingMode.OneWay
-            };
+            Mode = BindingMode.OneWay;
+            Source = TranslationSource.Instance;
         }
     }
 }

@@ -473,6 +473,23 @@ namespace SajamKnjiga.GUI
             {
                 JezikEngleski_Click(sender, e);
             }
+            else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.D1)
+            {
+                OtvoriPosjetioce_Click(sender, e);
+            }
+            else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.D2)
+            {
+                OtvoriKnjige_Click(sender, e);
+            }
+            else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.D3)
+            {
+                OtvoriAutore_Click(sender, e);
+            }
+            else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.D4)
+            {
+                OtvoriIzdavace_Click(sender, e);
+            }
+
         }
         private void AzurirajSat()
         {
@@ -535,13 +552,16 @@ namespace SajamKnjiga.GUI
         private void OProgramu_Click(object sender, RoutedEventArgs e)
         {
             MessageBox.Show(
-                "Informacioni sistem uprave sajma knjiga.\n" +
-                "Verzija 1.0\n" +
-                "Članovi tima: Marko Nikolić i Nikola Marčeta.",
+                "Sajam knjiga — informacioni sistem za upravu sajma.\n\n" +
+                "Marko Nikolić — student 1; radio je modele i funkcionalnosti " +
+                "za posjetioce, kupovine i izdavače.\n\n" +
+                "Nikola Marčeta — student 2; radio je modele i funkcionalnosti " +
+                "za autore, knjige i adrese.",
                 "O programu",
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);
         }
+
 
         private void TabelaAutora_Sorting(object sender, DataGridSortingEventArgs e)
         {
@@ -843,7 +863,122 @@ namespace SajamKnjiga.GUI
 
             dialog.ShowDialog();
         }
+        private void PostaviSefaIzdavaca_Click(object sender, RoutedEventArgs e)
+        {
+            if (SelectedIzdavac == null)
+            {
+                MessageBox.Show(
+                    "Prvo izaberite izdavača.",
+                    "Obavještenje",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                return;
+            }
 
+            Izdavac izdavac = SelectedIzdavac.Model;
+
+            List<Autor> kandidati = _izdavacController.GetAutoriIzdavaca(
+                    izdavac,
+                    _knjigaController.SearchKnjige(string.Empty),
+                    _autorController.SearchAutori(string.Empty))
+                .Where(a => a.GodineIskustva >= 5)
+                .ToList();
+
+            if (kandidati.Count == 0)
+            {
+                MessageBox.Show(
+                    "Ovaj izdavač nema autora sa najmanje 5 godina iskustva.",
+                    "Obavještenje",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                return;
+            }
+
+            var dialog = new OdaberiAutoraWindow(kandidati)
+            {
+                Owner = this,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+
+            if (dialog.ShowDialog() != true || dialog.SelektovaniAutor == null)
+                return;
+
+            bool uspjesno = _izdavacController.PostaviSefaIzdavaca(
+                izdavac.Id,
+                dialog.SelektovaniAutor.Id);
+
+            if (!uspjesno)
+            {
+                MessageBox.Show(
+                    "Šef nije postavljen. Provjerite da autor ima najmanje 5 godina iskustva.",
+                    "Greška",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                return;
+            }
+
+            Update();
+        }
+
+        private void TabelaPosjetilaca_Sorting(
+    object sender,
+    DataGridSortingEventArgs e)
+        {
+            e.Handled = true;
+
+            string kolona = e.Column.SortMemberPath;
+            if (string.IsNullOrWhiteSpace(kolona))
+                return;
+
+            ListSortDirection smjer =
+                e.Column.SortDirection == ListSortDirection.Ascending
+                    ? ListSortDirection.Descending
+                    : ListSortDirection.Ascending;
+
+            foreach (var c in TabelaPosjetilaca.Columns)
+                c.SortDirection = null;
+
+            e.Column.SortDirection = smjer;
+
+            IEnumerable<PosjetilacDTO> sortirani = kolona switch
+            {
+                "BrojClanskeKarte" => smjer == ListSortDirection.Ascending
+                    ? Posjetioci.OrderBy(p => p.BrojClanskeKarte, StringComparer.CurrentCultureIgnoreCase)
+                    : Posjetioci.OrderByDescending(p => p.BrojClanskeKarte, StringComparer.CurrentCultureIgnoreCase),
+
+                "Ime" => smjer == ListSortDirection.Ascending
+                    ? Posjetioci.OrderBy(p => p.Ime, StringComparer.CurrentCultureIgnoreCase)
+                    : Posjetioci.OrderByDescending(p => p.Ime, StringComparer.CurrentCultureIgnoreCase),
+
+                "Prezime" => smjer == ListSortDirection.Ascending
+                    ? Posjetioci.OrderBy(p => p.Prezime, StringComparer.CurrentCultureIgnoreCase)
+                    : Posjetioci.OrderByDescending(p => p.Prezime, StringComparer.CurrentCultureIgnoreCase),
+
+                "TrenutnaGodinaClanstva" => smjer == ListSortDirection.Ascending
+                    ? Posjetioci.OrderBy(p => p.TrenutnaGodinaClanstva)
+                    : Posjetioci.OrderByDescending(p => p.TrenutnaGodinaClanstva),
+
+                "Status" => smjer == ListSortDirection.Ascending
+                    ? Posjetioci.OrderBy(p => p.Status)
+                    : Posjetioci.OrderByDescending(p => p.Status),
+
+                "ProsecnaOcenaRecenzija" => smjer == ListSortDirection.Ascending
+                    ? Posjetioci.OrderBy(p => p.ProsecnaOcenaRecenzija)
+                    : Posjetioci.OrderByDescending(p => p.ProsecnaOcenaRecenzija),
+
+                _ => Posjetioci
+            };
+
+            List<PosjetilacDTO> rezultat = sortirani.ToList();
+            Posjetioci.Clear();
+
+            foreach (PosjetilacDTO posjetilac in rezultat)
+                Posjetioci.Add(posjetilac);
+        }
+        private void OtvoriIzdavace_Click(object sender, RoutedEventArgs e)
+        {
+            Tabovi.SelectedIndex = 3;
+        }
 
     }
 
