@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:SajamKnjiga.GUI"
         xmlns:loc="clr-namespace:SajamKnjiga.GUI.Localization"
         mc:Ignorable="d"
-        Title="Sajam knjiga"
+        Title="{Binding [AppTitle], Source={x:Static loc:TranslationSource.Instance}}"
         WindowStartupLocation="CenterScreen"
         KeyDown="Window_KeyDown">
     <DockPanel>

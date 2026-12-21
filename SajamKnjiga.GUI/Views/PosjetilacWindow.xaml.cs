@@ -16,7 +16,10 @@ namespace SajamKnjiga.GUI.Views
     {
         public PosjetilacDTO PosjetilacDto { get; }
         public ObservableCollection<Adresa> Adrese { get; }
-        public ObservableCollection<Knjiga> ZeljeKnjige { get; } = new();
+        public ObservableCollection<ZeljaPrikazRow> ZeljeKnjige { get; } = new();
+
+        private readonly Func<int, string>? _resolveAutori;
+        private readonly Func<Knjiga, string>? _resolveIzdavac;
         public ObservableCollection<Kupovina> KupljeneKnjige { get; } = new();
         public Array Statusi { get; }
 
@@ -29,12 +32,16 @@ namespace SajamKnjiga.GUI.Views
             PosjetilacController posjetilacController,
             IEnumerable<Adresa> adrese,
             PosjetilacDTO? postojeciPosjetilac = null,
-            IEnumerable<Knjiga>? sveKnjige = null)
+            IEnumerable<Knjiga>? sveKnjige = null,
+            Func<int, string>? resolveAutori = null,
+            Func<Knjiga, string>? resolveIzdavac = null)
         {
             InitializeComponent();
 
             _posjetilacController = posjetilacController;
             _sveKnjige = sveKnjige;
+            _resolveAutori = resolveAutori;
+            _resolveIzdavac = resolveIzdavac;
             Adrese = new ObservableCollection<Adresa>(adrese);
             Statusi = Enum.GetValues(typeof(StatusPosjetioca));
 
@@ -185,6 +192,13 @@ namespace SajamKnjiga.GUI.Views
             Close();
         }
 
+        private ZeljaPrikazRow NapraviZeljaRow(Knjiga knjiga)
+        {
+            string autori = _resolveAutori?.Invoke(knjiga.Id) ?? string.Empty;
+            string izdavac = _resolveIzdavac?.Invoke(knjiga) ?? string.Empty;
+            return new ZeljaPrikazRow(knjiga, autori, izdavac);
+        }
+
         private void UcitajZelje(IEnumerable<Knjiga> sveKnjige)
         {
             ZeljeKnjige.Clear();
@@ -192,7 +206,7 @@ namespace SajamKnjiga.GUI.Views
             foreach (Knjiga knjiga in
                      _posjetilacController.GetZeljePosjetioca(PosjetilacDto.Id, sveKnjige))
             {
-                ZeljeKnjige.Add(knjiga);
+                ZeljeKnjige.Add(NapraviZeljaRow(knjiga));
             }
         }
 
@@ -238,7 +252,7 @@ namespace SajamKnjiga.GUI.Views
                 dialog.IzabranaKnjiga.Id);
 
             if (dodata)
-                ZeljeKnjige.Add(dialog.IzabranaKnjiga);
+                ZeljeKnjige.Add(NapraviZeljaRow(dialog.IzabranaKnjiga));
         }
 
 
@@ -247,7 +261,7 @@ namespace SajamKnjiga.GUI.Views
 
         private void ObrisiZelju_Click(object sender, RoutedEventArgs e)
         {
-            if (ZeljeGrid.SelectedItem is not Knjiga izabranaKnjiga)
+            if (ZeljeGrid.SelectedItem is not ZeljaPrikazRow red)
             {
                 MessageBox.Show(
                     this,
@@ -271,14 +285,14 @@ namespace SajamKnjiga.GUI.Views
 
             _posjetilacController.UkloniKnjiguIzListeZelja(
                 PosjetilacDto.Id,
-                izabranaKnjiga.Id);
+                red.Knjiga.Id);
 
-            ZeljeKnjige.Remove(izabranaKnjiga);
+            ZeljeKnjige.Remove(red);
         }
 
         private void KupovinaZelje_Click(object sender, RoutedEventArgs e)
         {
-            if (ZeljeGrid.SelectedItem is not Knjiga izabranaKnjiga)
+            if (ZeljeGrid.SelectedItem is not ZeljaPrikazRow red)
             {
                 MessageBox.Show(
                     this,
@@ -288,6 +302,8 @@ namespace SajamKnjiga.GUI.Views
                     MessageBoxImage.Warning);
                 return;
             }
+
+            Knjiga izabranaKnjiga = red.Knjiga;
 
             var dialog = new KupovinaKnjigeWindow(izabranaKnjiga)
             {
@@ -302,6 +318,7 @@ namespace SajamKnjiga.GUI.Views
             {
                 PosjetilacId = PosjetilacDto.Id,
                 KnjigaId = izabranaKnjiga.Id,
+                KnjigaObj = izabranaKnjiga,
                 Ocjena = dialog.RezultatOcena,
                 DatumKupovine = dialog.RezultatDatumKupovine
             };
@@ -310,20 +327,9 @@ namespace SajamKnjiga.GUI.Views
                 PosjetilacDto.Id,
                 izabranaKnjiga.Id);
 
-            var novKupovina = new Kupovina
-            {
-                PosjetilacId = PosjetilacDto.Id,
-                KnjigaId = izabranaKnjiga.Id,
-                KnjigaObj = izabranaKnjiga,
-                Ocjena = dialog.RezultatOcena,
-                DatumKupovine = dialog.RezultatDatumKupovine
-            };
-
             _posjetilacController.AddKupovina(novaKupovina);
 
-
-
-            ZeljeKnjige.Remove(izabranaKnjiga);
+            ZeljeKnjige.Remove(red);
             KupljeneKnjige.Add(novaKupovina);
         }
         private void PonistiKupovinu_Click(object sender, RoutedEventArgs e)
@@ -361,10 +367,9 @@ namespace SajamKnjiga.GUI.Views
             Knjiga? knjiga = _sveKnjige?.FirstOrDefault(
                 k => k.Id == kupovina.KnjigaId);
 
-            if (knjiga != null &&
-                !ZeljeKnjige.Any(k => k.Id == knjiga.Id))
+            if (knjiga != null && !ZeljeKnjige.Any(r => r.Knjiga.Id == knjiga.Id))
             {
-                ZeljeKnjige.Add(knjiga);
+                ZeljeKnjige.Add(NapraviZeljaRow(knjiga));
             }
         }
 
@@ -384,6 +389,24 @@ namespace SajamKnjiga.GUI.Views
             }
         }
 
+        public sealed class ZeljaPrikazRow
+        {
+            public Knjiga Knjiga { get; }
+            public int Id => Knjiga.Id;
+            public string Isbn => Knjiga.Isbn;
+            public string Naziv => Knjiga.Naziv;
+            public string Zanr => Knjiga.Zanr;
+            public int GodinaIzdanja => Knjiga.GodinaIzdanja;
+            public decimal Cena => Knjiga.Cena;
+            public string AutoriPrikaz { get; }
+            public string IzdavacPrikaz { get; }
 
+            public ZeljaPrikazRow(Knjiga knjiga, string autoriPrikaz, string izdavacPrikaz)
+            {
+                Knjiga = knjiga;
+                AutoriPrikaz = autoriPrikaz;
+                IzdavacPrikaz = izdavacPrikaz;
+            }
+        }
     }
 }

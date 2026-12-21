@@ -260,14 +260,49 @@ namespace SajamKnjiga.GUI
                     return;
                 }
 
-                var adrese = _posjetilacController.GetAllAdrese();
-                var sveKnjige = _knjigaController.SearchKnjige(string.Empty);
+                var autorKnjigaDao = new AutorKnjigaDAO();
+                var autoriPoId = _autorController.SearchAutori(string.Empty)
+                    .GroupBy(a => a.Id)
+                    .ToDictionary(g => g.Key, g => g.First());
+
+                var izdavaciPoId = _izdavacController.GetAllIzdavaci()
+                    .GroupBy(i => i.Id)
+                    .ToDictionary(g => g.Key, g => g.First());
+
+                string ResolveAutori(int knjigaId)
+                {
+                    var imena = autorKnjigaDao.GetAllAutoreKnjige(knjigaId)
+                        .Select(id => autoriPoId.TryGetValue(id, out var a)
+                            ? $"{a.Ime} {a.Prezime}".Trim()
+                            : null)
+                        .Where(s => !string.IsNullOrWhiteSpace(s));
+
+                    return string.Join(", ", imena);
+                }
+
+                var izdavacKnjigaDao = new IzdavacKnjigaDAO();
+                var sviIzdavaci = _izdavacController.GetAllIzdavaci();
+
+                string ResolveIzdavac(Knjiga knjiga)
+                {
+                    var izdavac = sviIzdavaci.FirstOrDefault(i =>
+                        izdavacKnjigaDao.GetKnjigaIdsByIzdavac(i.Id).Contains(knjiga.Id));
+
+                    if (izdavac != null)
+                        return izdavac.Naziv;
+
+                    return izdavaciPoId.TryGetValue(knjiga.IzdavacId, out var izd)
+                        ? izd.Naziv
+                        : string.Empty;
+                }
 
                 var dialog = new PosjetilacWindow(
                     _posjetilacController,
-                    adrese,
+                    _posjetilacController.GetAllAdrese(),
                     SelectedPosjetilac,
-                    sveKnjige)
+                    _knjigaController.SearchKnjige(string.Empty),
+                    ResolveAutori,
+                    ResolveIzdavac)
                 {
                     Owner = this,
                     WindowStartupLocation = WindowStartupLocation.CenterOwner
@@ -979,6 +1014,7 @@ namespace SajamKnjiga.GUI
         {
             Tabovi.SelectedIndex = 3;
         }
+
 
     }
 

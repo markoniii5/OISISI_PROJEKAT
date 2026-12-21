@@ -148,17 +148,18 @@
                     </StackPanel>
 
                     <DataGrid x:Name="ZeljeGrid"
-                              Grid.Row="1"
-                              AutoGenerateColumns="False"
-                              IsReadOnly="True"
-                              SelectionMode="Single"
-                              ItemsSource="{Binding ZeljeKnjige}">
+                          Grid.Row="1"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          SelectionMode="Single"
+                          CanUserAddRows="False"
+                          ItemsSource="{Binding ZeljeKnjige}">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn}" Width="110"/>
+                            <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn}" Width="135"/>
                             <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="*"/>
-                            <DataGridTextColumn Header="Autor" Binding="{Binding Autor}" Width="140"/>
-                            <DataGridTextColumn Header="Izdavač" Binding="{Binding Izdavac}" Width="110"/>
-                            <DataGridTextColumn Header="Cena" Binding="{Binding Cena}" Width="75"/>
+                            <DataGridTextColumn Header="Autor" Binding="{Binding AutoriPrikaz}" Width="*"/>
+                            <DataGridTextColumn Header="Izdavač" Binding="{Binding IzdavacPrikaz}" Width="*"/>
+                            <DataGridTextColumn Header="Cena" Binding="{Binding Cena, StringFormat={}{0:0.00}}" Width="80"/>
                         </DataGrid.Columns>
                     </DataGrid>
                 </Grid>
