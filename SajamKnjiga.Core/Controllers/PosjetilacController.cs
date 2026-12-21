@@ -1,8 +1,8 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using SajamKnjiga.Core.DAO;
 using SajamKnjiga.Core.Models;
 using SajamKnjiga.Core.Observer;
-using System.Linq;
 
 namespace SajamKnjiga.Core.Controllers
 {
@@ -13,6 +13,7 @@ namespace SajamKnjiga.Core.Controllers
         private readonly KupovinaDAO _kupovinaDAO;
         private readonly AutorKnjigaDAO _autorKnjigaDAO;
         private readonly PosjetilacZeljaDAO _zeljeDao = new();
+
         public PosjetilacController()
         {
             _posjetilacDAO = new PosjetilacDAO();
@@ -30,6 +31,7 @@ namespace SajamKnjiga.Core.Controllers
         {
             return _adresaDAO.GetAllAdrese();
         }
+
         public Adresa AddAdresa(Adresa adresa)
         {
             return _adresaDAO.AddAdresa(adresa);
@@ -61,21 +63,28 @@ namespace SajamKnjiga.Core.Controllers
             _posjetilacDAO.PosjetilacSubject.Subscribe(observer);
         }
 
-        public List<Knjiga> GetZeljePosjetioca(int posjetilacId, IEnumerable<Knjiga> sveKnjige)
+        public List<Knjiga> GetZeljePosjetioca(
+            int posjetilacId,
+            IEnumerable<Knjiga> sveKnjige)
         {
-            var ids = _zeljeDao.GetKnjigaIdsByPosjetilac(posjetilacId).ToHashSet();
-            return sveKnjige.Where(k => ids.Contains(k.Id)).ToList();
-        }
-
-        public List<Knjiga> GetKnjigeZaListuZelja(
-           int posjetilacId,
-           IEnumerable<Knjiga> sveKnjige)
-        {
-            var zeljene = _zeljeDao
+            HashSet<int> ids = _zeljeDao
                 .GetKnjigaIdsByPosjetilac(posjetilacId)
                 .ToHashSet();
 
-            var kupljene = _kupovinaDAO.GetAllKupovine()
+            return sveKnjige
+                .Where(k => ids.Contains(k.Id))
+                .ToList();
+        }
+
+        public List<Knjiga> GetKnjigeZaListuZelja(
+            int posjetilacId,
+            IEnumerable<Knjiga> sveKnjige)
+        {
+            HashSet<int> zeljene = _zeljeDao
+                .GetKnjigaIdsByPosjetilac(posjetilacId)
+                .ToHashSet();
+
+            HashSet<int> kupljene = _kupovinaDAO.GetAllKupovine()
                 .Where(k => k.PosjetilacId == posjetilacId)
                 .Select(k => k.KnjigaId)
                 .ToHashSet();
@@ -85,7 +94,6 @@ namespace SajamKnjiga.Core.Controllers
                             !kupljene.Contains(k.Id))
                 .ToList();
         }
-
 
         public bool DodajKnjiguUListuZelja(int posjetilacId, int knjigaId)
         {
@@ -102,33 +110,55 @@ namespace SajamKnjiga.Core.Controllers
             _zeljeDao.Reload();
         }
 
+        public List<Kupovina> GetKupovinePosjetioca(int posjetilacId)
+        {
+            return _kupovinaDAO.GetAllKupovine()
+                .Where(k => k.PosjetilacId == posjetilacId)
+                .ToList();
+        }
+
+        public Kupovina AddKupovina(Kupovina kupovina)
+        {
+            return _kupovinaDAO.AddKupovina(kupovina);
+        }
+
+        public bool UkloniKupovinu(int kupovinaId)
+        {
+            return _kupovinaDAO.RemoveKupovina(kupovinaId) != null;
+        }
+
         public List<Autor> GetAutoriIzListeZelja(
             int posjetilacId,
             IEnumerable<Knjiga> sveKnjige,
             IEnumerable<Autor> sviAutori)
         {
-            List<Knjiga> zeljeKnjige = GetZeljePosjetioca(posjetilacId, sveKnjige);
+            List<Knjiga> zeljeKnjige =
+                GetZeljePosjetioca(posjetilacId, sveKnjige);
+
             if (zeljeKnjige.Count == 0)
                 return new List<Autor>();
 
             HashSet<int> autorIds = new();
+
             foreach (Knjiga knjiga in zeljeKnjige)
             {
-                foreach (int autorId in _autorKnjigaDAO.GetAllAutoreKnjige(knjiga.Id))
+                foreach (int autorId in
+                         _autorKnjigaDAO.GetAllAutoreKnjige(knjiga.Id))
                 {
                     autorIds.Add(autorId);
                 }
             }
 
-            if (autorIds.Count == 0)
-                return new List<Autor>();
-
             return sviAutori
                 .Where(a => autorIds.Contains(a.Id))
                 .GroupBy(a => a.Id)
                 .Select(g => g.First())
-                .OrderBy(a => a.Prezime, StringComparer.CurrentCultureIgnoreCase)
-                .ThenBy(a => a.Ime, StringComparer.CurrentCultureIgnoreCase)
+                .OrderBy(
+                    a => a.Prezime,
+                    System.StringComparer.CurrentCultureIgnoreCase)
+                .ThenBy(
+                    a => a.Ime,
+                    System.StringComparer.CurrentCultureIgnoreCase)
                 .ToList();
         }
     }
